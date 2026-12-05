@@ -172,21 +172,23 @@ scripts/                   build-fonts.py, build-icon-sprite.mjs
 ## Performance
 
 Measured with Lighthouse 12.8 (mobile: simulated slow 4G and 4× CPU slowdown) on
-a production build served over HTTP/2 with brotli, as on Vercel:
+a production build served over HTTP/2 with pre-compressed brotli files, as a CDN
+serves them:
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| `/` mobile | 98–99 | 100 | 100 | 100 |
-| `/ru` mobile | 99 | 100 | 100 | 100 |
-| `/work/*` mobile | 100 | 100 | 100 | 100 |
+| `/` mobile | 94–98 | 100 | 100 | 100 |
+| `/ru` mobile | 95–98 | 100 | 100 | 100 |
+| `/work/*` mobile | 99 | 100 | 100 | 100 |
 | any page, desktop | 100 | 100 | 100 | 100 |
 
-Mobile LCP is about 1.4 s, CLS is 0 and TBT is 60–170 ms.
+On mobile, FCP is about 0.9 s and CLS is 0. LCP (1.7–2.3 s) and TBT
+(90–240 ms) vary from run to run: when the scripts finish loading before the
+first frame is shown, Lighthouse charges their download to LCP.
 
-> Measure the deployed site (e.g. PageSpeed Insights). A local `next start`
-> serves files over HTTP/1.1 from the same machine, so the scripts can finish
-> loading before the first frame is shown. Lighthouse then charges their
-> download to LCP, and the mobile score varies from run to run (about 90–98).
+> Measure the deployed site (e.g. PageSpeed Insights) and look at several
+> runs. A local `next start` serves files over HTTP/1.1 with gzip and shows
+> about 90–98 on mobile.
 
 What keeps it fast:
 - **Progressive WebGL.**
