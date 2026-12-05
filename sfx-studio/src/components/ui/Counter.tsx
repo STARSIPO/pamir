@@ -2,32 +2,38 @@
 
 import { useEffect, useRef } from 'react';
 
-const formatters = new Map<string, Intl.NumberFormat>();
-function formatter(locale: string, decimals: number) {
-  const key = `${locale}|${decimals}`;
-  let fmt = formatters.get(key);
-  if (!fmt) {
-    fmt = new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    formatters.set(key, fmt);
-  }
-  return fmt;
+type Props = {
+  value: number;
+  /** The final value as the server formatted it, suffix included. */
+  text: string;
+  decimals?: number;
+  suffix?: string;
+  /** The locale's separators, for the frames in between. */
+  decimal: string;
+  group: string;
+};
+
+function format(n: number, decimals: number, decimal: string, group: string) {
+  const [int, frac] = n.toFixed(decimals).split('.');
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, group);
+  return frac ? grouped + decimal + frac : grouped;
 }
 
 /**
  * Counts up to `value` the first time it scrolls into view. The HTML always
  * contains the final number; numbers that start on screen are left as they
- * are. Frames are written straight to the DOM — no React re-render per frame.
+ * are. Frames are written straight to the DOM (no React re-render per frame),
+ * and the formatting is done on the server, so the browser needs no Intl data
+ * during start-up.
  */
-export function Counter({ value, decimals = 0, suffix = '', locale }: { value: number; decimals?: number; suffix?: string; locale: string }) {
+export function Counter({ value, text, decimals = 0, suffix = '', decimal, group }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  const text = formatter(locale, decimals).format(value) + suffix;
 
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const fmt = formatter(locale, decimals);
     const write = (n: number) => {
-      el.textContent = fmt.format(n) + suffix;
+      el.textContent = format(n, decimals, decimal, group) + suffix;
     };
     let raf = 0;
     let first = true;
@@ -48,8 +54,12 @@ export function Counter({ value, decimals = 0, suffix = '', locale }: { value: n
         const start = performance.now();
         const step = (now: number) => {
           const p = Math.min(1, (now - start) / 1800);
-          write(value * (1 - Math.pow(1 - p, 4)));
-          if (p < 1) raf = requestAnimationFrame(step);
+          if (p < 1) {
+            write(value * (1 - Math.pow(1 - p, 4)));
+            raf = requestAnimationFrame(step);
+          } else {
+            el.textContent = text;
+          }
         };
         raf = requestAnimationFrame(step);
       },
@@ -59,9 +69,9 @@ export function Counter({ value, decimals = 0, suffix = '', locale }: { value: n
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
-      write(value);
+      el.textContent = text;
     };
-  }, [value, decimals, suffix, locale]);
+  }, [value, text, decimals, suffix, decimal, group]);
 
   return (
     <span>

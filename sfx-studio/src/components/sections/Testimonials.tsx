@@ -9,6 +9,7 @@ import { testimonials } from '@/data/testimonials';
 import { t as tr } from '@/data/types';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { EASE_OUT_EXPO, usePrefersReducedMotion } from '@/lib/motion';
+import { MotionProvider } from '@/components/ui/MotionProvider';
 import { cn } from '@/lib/cn';
 
 const AUTOPLAY_MS = 7000;
@@ -75,47 +76,49 @@ export function Testimonials() {
           </span>
 
           <div className="relative min-h-[380px] md:min-h-[320px]" aria-live={paused ? 'polite' : 'off'}>
-            <AnimatePresence mode="wait" custom={dir} initial={false}>
-              <m.div
-                key={index}
-                custom={dir}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} / ${count}`}
-                initial={{ opacity: 0, x: dir * 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -40 }}
-                transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-                drag={reduced ? false : 'x'}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.2}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -60) go(1);
-                  else if (info.offset.x > 60) go(-1);
-                }}
-                className="h-full cursor-grab active:cursor-grabbing"
-              >
-                <figure className="flex h-full flex-col">
-                <div className="flex gap-1 text-accent-2" role="img" aria-label={t('rating', { rating: item.rating })}>
-                  {Array.from({ length: item.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
-                  ))}
-                </div>
-                <blockquote className="mt-8 max-w-4xl text-xl leading-[1.4] tracking-[-0.02em] text-fg md:text-3xl lg:text-[2.1rem]">
-                  <p>{tr(item.text, locale)}</p>
-                </blockquote>
-                <figcaption className="mt-10 flex items-center gap-4 md:mt-14">
-                  <Avatar name={item.name} photo={item.photo} hue={item.hue} />
-                  <div>
-                    <p className="font-medium text-fg">{item.name}</p>
-                    <p className="mt-1 text-sm text-fg-2">
-                      {tr(item.role, locale)}, {item.company} · <span aria-hidden="true">{item.flag}</span> {tr(item.country, locale)}
-                    </p>
+            <MotionProvider>
+              <AnimatePresence mode="wait" custom={dir} initial={false}>
+                <m.div
+                  key={index}
+                  custom={dir}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} / ${count}`}
+                  initial={{ opacity: 0, x: dir * 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: dir * -40 }}
+                  transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+                  drag={reduced ? false : 'x'}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.2}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -60) go(1);
+                    else if (info.offset.x > 60) go(-1);
+                  }}
+                  className="h-full cursor-grab active:cursor-grabbing"
+                >
+                  <figure className="flex h-full flex-col">
+                  <div className="flex gap-1 text-accent-2" role="img" aria-label={t('rating', { rating: item.rating })}>
+                    {Array.from({ length: item.rating }).map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
+                    ))}
                   </div>
-                </figcaption>
-                </figure>
-              </m.div>
-            </AnimatePresence>
+                  <blockquote className="mt-8 max-w-4xl text-xl leading-[1.4] tracking-[-0.02em] text-fg md:text-3xl lg:text-[2.1rem]">
+                    <p>{tr(item.text, locale)}</p>
+                  </blockquote>
+                  <figcaption className="mt-10 flex items-center gap-4 md:mt-14">
+                    <Avatar name={item.name} photo={item.photo} hue={item.hue} />
+                    <div>
+                      <p className="font-medium text-fg">{item.name}</p>
+                      <p className="mt-1 text-sm text-fg-2">
+                        {tr(item.role, locale)}, {item.company} · <span aria-hidden="true">{item.flag}</span> {tr(item.country, locale)}
+                      </p>
+                    </div>
+                  </figcaption>
+                  </figure>
+                </m.div>
+              </AnimatePresence>
+            </MotionProvider>
           </div>
 
           <div className="relative mt-10 flex items-center justify-between gap-4 border-t border-line pt-8">

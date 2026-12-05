@@ -132,7 +132,7 @@ src/
   proxy.ts                 locale routing (Next.js 16 name for middleware)
 messages/                  UI copy: en.json, ru.json
 public/fonts · public/icons
-scripts/                   build-fonts.py, build-icon-sprite.mjs
+scripts/                   build-fonts.py, build-icons.mjs
 ```
 
 ### Adding a language
@@ -173,22 +173,24 @@ scripts/                   build-fonts.py, build-icon-sprite.mjs
 
 Measured with Lighthouse 12.8 (mobile: simulated slow 4G and 4× CPU slowdown) on
 a production build served over HTTP/2 with pre-compressed brotli files, as a CDN
-serves them:
+serves them. Five runs per page:
 
-| Page | Performance | Accessibility | Best Practices | SEO |
+| Page | Performance (median) | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| `/` mobile | 94–98 | 100 | 100 | 100 |
-| `/ru` mobile | 95–98 | 100 | 100 | 100 |
-| `/work/*` mobile | 99 | 100 | 100 | 100 |
+| `/` mobile | 97–99 (98) | 100 | 100 | 100 |
+| `/ru` mobile | 94–99 (98) | 100 | 100 | 100 |
+| `/work/*` mobile | 97–100 (99) | 100 | 100 | 100 |
 | any page, desktop | 100 | 100 | 100 | 100 |
 
-On mobile, FCP is about 0.9 s and CLS is 0. LCP (1.7–2.3 s) and TBT
-(90–240 ms) vary from run to run: when the scripts finish loading before the
-first frame is shown, Lighthouse charges their download to LCP.
+On mobile, FCP is about 0.9 s and CLS is 0. LCP (1.5–2.3 s) and TBT
+(60–220 ms) vary from run to run:
+- when the scripts finish loading before the first frame is shown, Lighthouse
+  charges their download to LCP;
+- most of TBT is one start-up task: compiling React and the Next.js runtime.
 
 > Measure the deployed site (e.g. PageSpeed Insights) and look at several
 > runs. A local `next start` serves files over HTTP/1.1 with gzip and shows
-> about 90–98 on mobile.
+> about 92–98 on mobile.
 
 What keeps it fast:
 - **Progressive WebGL.**
@@ -204,16 +206,22 @@ What keeps it fast:
 - **Lazy loading.**
   - `content-visibility: auto` on sections below the fold.
   - GSAP loads only near the process section.
-  - Framer Motion features load after the first interaction, or once the page
-    is idle.
+  - Framer Motion is used only by the testimonials slider and the lead form.
+    Both are still server-rendered, but load as separate chunks that are
+    compiled after the first paint (`src/components/sections/lazy.tsx`). The
+    animation features load after the first interaction, or once the page is
+    idle.
   - Case mock-ups on the home page render as they approach the viewport.
+  - Brand icons are small files drawn with a CSS mask. Each file is requested
+    only when its icon is rendered.
 - **Mostly server-rendered markup.** Client JavaScript is limited to the
   interactive parts. Only the message namespaces the client needs are sent to
   the browser.
 - **Cheap effects.**
   - Glows are radial gradients rather than `filter: blur()`.
   - The film grain turns on after load.
-  - Brand icons come from one cached SVG sprite.
+  - The counters are formatted on the server, so the browser loads no `Intl`
+    data for them.
 
 ## Accessibility
 
@@ -247,7 +255,10 @@ File names carry a content hash, so they are cached for a year
 ## Icons
 
 UI icons come from `lucide-react`. Brand icons (tech stack, socials) come from
-[Simple Icons](https://simpleicons.org) (CC0) and are collected into
-`public/icons/brands.svg`. To add one, append it to `ICONS` in
-`scripts/build-icon-sprite.mjs`, run `npm run icons`, and use
-`<BrandIcon name="…" />`.
+[Simple Icons](https://simpleicons.org) (CC0). `npm run icons` writes one SVG
+per icon to `public/icons/` (the names carry a content hash, so they are cached
+for a year), plus `src/app/brand-icons.css` and `src/components/ui/brand-icons.ts`.
+`<BrandIcon>` draws an icon as a CSS mask in `currentColor`.
+
+To add an icon, append it to `ICONS` in `scripts/build-icons.mjs`, run
+`npm run icons`, and use `<BrandIcon name="…" />`.

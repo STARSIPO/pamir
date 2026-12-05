@@ -37,8 +37,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
-      // Font file names carry a content hash (scripts/build-fonts.py): cache them for good.
+      // Font and icon file names carry a content hash (scripts/build-fonts.py,
+      // scripts/build-icons.mjs): cache them for good.
       { source: '/fonts/:file*.woff2', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/icons/:file*.svg', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },
 };

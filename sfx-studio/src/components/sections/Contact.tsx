@@ -12,6 +12,7 @@ import { Magnetic } from '@/components/ui/Magnetic';
 import { ACCEPT_ATTR, BUDGETS, PROJECT_TYPES, fileError, leadErrors, type LeadField } from '@/lib/lead';
 import { site, telegramUrl, whatsappUrl, mailtoUrl } from '@/lib/site';
 import { EASE_OUT_EXPO } from '@/lib/motion';
+import { MotionProvider } from '@/components/ui/MotionProvider';
 import { cn } from '@/lib/cn';
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'rate';
@@ -181,240 +182,242 @@ export function Contact() {
 
         <div className="lg:col-span-7">
           <div className="glass relative overflow-hidden rounded-[2rem] p-6 md:p-10">
-            <AnimatePresence mode="wait" initial={false}>
-              {status === 'success' ? (
-                <m.div
-                  key="ok"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-                  className="flex min-h-[560px] flex-col items-start justify-center"
-                  role="status"
-                >
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-accent text-white shadow-[0_0_40px_rgb(124_92_255/0.7)]">
-                    <Check className="h-8 w-8" aria-hidden="true" />
-                  </span>
-                  <h3 className="display-md mt-8 max-w-md">{f('successTitle')}</h3>
-                  <p className="mt-4 max-w-md text-fg-2">{f('successText')}</p>
-                  <button type="button" onClick={() => setStatus('idle')} className={cn(buttonClass('ghost', 'md'), 'mt-10')}>
-                    {f('again')}
-                  </button>
-                </m.div>
-              ) : (
-                <m.form
-                  key="form"
-                  ref={formRef}
-                  onSubmit={onSubmit}
-                  noValidate
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="space-y-8"
-                  aria-describedby={status === 'error' || status === 'rate' ? 'form-status' : undefined}
-                >
-                  {/* Honeypot: hidden from people and AT, bots fill it */}
-                  <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-                    <label>
-                      Website
-                      <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-                    </label>
-                  </div>
-
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div>
-                      <label htmlFor="lead-name" className="mb-3 block text-sm font-medium text-fg-2">
-                        {f('name')} <span className="text-accent-2" aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        id="lead-name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        aria-required="true"
-                        placeholder={f('namePlaceholder')}
-                        aria-invalid={errors.name || undefined}
-                        aria-describedby={err('name')}
-                        onChange={() => errors.name && setErrors((e) => ({ ...e, name: false }))}
-                        className={fieldBase}
-                      />
-                      {errors.name && <p id="err-name" className="mt-2 text-sm text-red-300">{f('errors.name')}</p>}
-                    </div>
-                    <div>
-                      <label htmlFor="lead-contact" className="mb-3 block text-sm font-medium text-fg-2">
-                        {f('contact')} <span className="text-accent-2" aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        id="lead-contact"
-                        name="contact"
-                        type="text"
-                        inputMode="email"
-                        autoComplete="email"
-                        autoCapitalize="off"
-                        spellCheck={false}
-                        required
-                        aria-required="true"
-                        placeholder={f('contactPlaceholder')}
-                        aria-invalid={errors.contact || undefined}
-                        aria-describedby={err('contact')}
-                        onChange={() => errors.contact && setErrors((e) => ({ ...e, contact: false }))}
-                        className={fieldBase}
-                      />
-                      {errors.contact && <p id="err-contact" className="mt-2 text-sm text-red-300">{f('errors.contact')}</p>}
-                    </div>
-                  </div>
-
-                  <fieldset data-invalid={errors.type || undefined} aria-describedby={err('type')}>
-                    <legend className="mb-4 text-sm font-medium text-fg-2">
-                      {f('type')} <span className="text-accent-2" aria-hidden="true">*</span>
-                    </legend>
-                    <div className="flex flex-wrap gap-2">
-                      {PROJECT_TYPES.map((v) => (
-                        <Chip
-                          key={v}
-                          type="checkbox"
-                          name="types"
-                          value={v}
-                          checked={types.includes(v)}
-                          onChange={() => {
-                            toggleType(v);
-                            if (errors.type) setErrors((e) => ({ ...e, type: false }));
-                          }}
-                        >
-                          {f(`types.${v}`)}
-                        </Chip>
-                      ))}
-                    </div>
-                    {errors.type && <p id="err-type" className="mt-3 text-sm text-red-300">{f('errors.type')}</p>}
-                  </fieldset>
-
-                  <fieldset>
-                    <legend className="mb-4 text-sm font-medium text-fg-2">{f('budget')}</legend>
-                    <div className="flex flex-wrap gap-2">
-                      {BUDGETS.map((v) => (
-                        <Chip key={v} type="radio" name="budget" value={v} checked={budget === v} onChange={() => setBudget(v)}>
-                          {f(`budgets.${v}`)}
-                        </Chip>
-                      ))}
-                    </div>
-                  </fieldset>
-
-                  <div>
-                    <label htmlFor="lead-message" className="mb-3 block text-sm font-medium text-fg-2">
-                      {f('message')} <span className="text-accent-2" aria-hidden="true">*</span>
-                    </label>
-                    <textarea
-                      id="lead-message"
-                      name="message"
-                      rows={5}
-                      required
-                      aria-required="true"
-                      placeholder={f('messagePlaceholder')}
-                      aria-invalid={errors.message || undefined}
-                      aria-describedby={err('message')}
-                      onChange={() => errors.message && setErrors((e) => ({ ...e, message: false }))}
-                      className={cn(fieldBase, 'min-h-36 resize-y')}
-                      data-lenis-prevent
-                    />
-                    {errors.message && <p id="err-message" className="mt-2 text-sm text-red-300">{f('errors.message')}</p>}
-                  </div>
-
-                  <div>
-                    <span id="lead-file-label" className="mb-3 block text-sm font-medium text-fg-2">
-                      {f('file')}
+            <MotionProvider>
+              <AnimatePresence mode="wait" initial={false}>
+                {status === 'success' ? (
+                  <m.div
+                    key="ok"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+                    className="flex min-h-[560px] flex-col items-start justify-center"
+                    role="status"
+                  >
+                    <span className="grid h-16 w-16 place-items-center rounded-full bg-accent text-white shadow-[0_0_40px_rgb(124_92_255/0.7)]">
+                      <Check className="h-8 w-8" aria-hidden="true" />
                     </span>
-                    {file ? (
-                      <div className="flex items-center justify-between gap-4 rounded-2xl border border-accent/50 bg-accent/10 px-5 py-4">
-                        <span className="flex min-w-0 items-center gap-3">
-                          <Paperclip className="h-5 w-5 shrink-0 text-accent-2" aria-hidden="true" />
-                          <span className="truncate text-sm">{file.name}</span>
-                          <span className="shrink-0 text-xs text-fg-3">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setFile(null);
-                            if (fileRef.current) fileRef.current.value = '';
-                          }}
-                          aria-label={f('fileRemove')}
-                          className="grid h-9 w-9 shrink-0 place-items-center rounded-full hover:bg-white/10"
-                        >
-                          <X className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      </div>
-                    ) : (
-                      <label
-                        onDragOver={(e) => {
-                          e.preventDefault();
-                          setDragOver(true);
-                        }}
-                        onDragLeave={() => setDragOver(false)}
-                        onDrop={(e) => {
-                          e.preventDefault();
-                          setDragOver(false);
-                          pickFile(e.dataTransfer.files?.[0] ?? null);
-                        }}
-                        className={cn(
-                          'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-5 py-8 text-center transition-colors',
-                          'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-2',
-                          dragOver ? 'border-accent bg-accent/10' : 'border-line-strong hover:border-fg-3 hover:bg-white/[0.02]',
-                        )}
-                      >
-                        <input
-                          ref={fileRef}
-                          type="file"
-                          name="file"
-                          accept={ACCEPT_ATTR}
-                          className="sr-only"
-                          aria-labelledby="lead-file-label"
-                          aria-describedby={errors.fileSize ? 'err-fileSize' : errors.fileType ? 'err-fileType' : 'lead-file-hint'}
-                          onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
-                        />
-                        <Paperclip className="h-5 w-5 text-accent-2" aria-hidden="true" />
-                        <span className="text-sm text-fg">{f('file')}</span>
-                        <span id="lead-file-hint" className="text-xs text-fg-3">{f('fileHint')}</span>
+                    <h3 className="display-md mt-8 max-w-md">{f('successTitle')}</h3>
+                    <p className="mt-4 max-w-md text-fg-2">{f('successText')}</p>
+                    <button type="button" onClick={() => setStatus('idle')} className={cn(buttonClass('ghost', 'md'), 'mt-10')}>
+                      {f('again')}
+                    </button>
+                  </m.div>
+                ) : (
+                  <m.form
+                    key="form"
+                    ref={formRef}
+                    onSubmit={onSubmit}
+                    noValidate
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="space-y-8"
+                    aria-describedby={status === 'error' || status === 'rate' ? 'form-status' : undefined}
+                  >
+                    {/* Honeypot: hidden from people and AT, bots fill it */}
+                    <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                      <label>
+                        Website
+                        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
                       </label>
-                    )}
-                    {errors.fileSize && <p id="err-fileSize" className="mt-2 text-sm text-red-300">{f('errors.fileSize')}</p>}
-                    {errors.fileType && <p id="err-fileType" className="mt-2 text-sm text-red-300">{f('errors.fileType')}</p>}
-                  </div>
+                    </div>
 
-                  <div className="flex flex-col-reverse gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
-                    <p className="max-w-xs text-xs leading-relaxed text-fg-3">
-                      {f('consent')}{' '}
-                      <Link href="/privacy" prefetch={false} className="text-fg-2 underline decoration-line-strong underline-offset-4 hover:text-fg">
-                        {f('privacy')}
-                      </Link>
-                      .
-                    </p>
-                    <Magnetic>
-                      <button type="submit" disabled={status === 'sending'} className={buttonClass('primary', 'lg')} aria-busy={status === 'sending'}>
-                        {status === 'sending' ? (
-                          <>
-                            <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-                            {f('sending')}
-                          </>
-                        ) : (
-                          <ButtonLabel>{f('submit')}</ButtonLabel>
-                        )}
-                      </button>
-                    </Magnetic>
-                  </div>
+                    <div className="grid gap-6 md:grid-cols-2">
+                      <div>
+                        <label htmlFor="lead-name" className="mb-3 block text-sm font-medium text-fg-2">
+                          {f('name')} <span className="text-accent-2" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="lead-name"
+                          name="name"
+                          type="text"
+                          autoComplete="name"
+                          required
+                          aria-required="true"
+                          placeholder={f('namePlaceholder')}
+                          aria-invalid={errors.name || undefined}
+                          aria-describedby={err('name')}
+                          onChange={() => errors.name && setErrors((e) => ({ ...e, name: false }))}
+                          className={fieldBase}
+                        />
+                        {errors.name && <p id="err-name" className="mt-2 text-sm text-red-300">{f('errors.name')}</p>}
+                      </div>
+                      <div>
+                        <label htmlFor="lead-contact" className="mb-3 block text-sm font-medium text-fg-2">
+                          {f('contact')} <span className="text-accent-2" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="lead-contact"
+                          name="contact"
+                          type="text"
+                          inputMode="email"
+                          autoComplete="email"
+                          autoCapitalize="off"
+                          spellCheck={false}
+                          required
+                          aria-required="true"
+                          placeholder={f('contactPlaceholder')}
+                          aria-invalid={errors.contact || undefined}
+                          aria-describedby={err('contact')}
+                          onChange={() => errors.contact && setErrors((e) => ({ ...e, contact: false }))}
+                          className={fieldBase}
+                        />
+                        {errors.contact && <p id="err-contact" className="mt-2 text-sm text-red-300">{f('errors.contact')}</p>}
+                      </div>
+                    </div>
 
-                  <div id="form-status" role="alert" aria-live="assertive">
-                    {(status === 'error' || status === 'rate') && (
-                      <p className="rounded-2xl border border-red-400/30 bg-red-400/10 px-5 py-4 text-sm text-red-200">
-                        {status === 'rate' ? f('rateLimited') : f('error')}{' '}
-                        <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                          Telegram
-                        </a>
+                    <fieldset data-invalid={errors.type || undefined} aria-describedby={err('type')}>
+                      <legend className="mb-4 text-sm font-medium text-fg-2">
+                        {f('type')} <span className="text-accent-2" aria-hidden="true">*</span>
+                      </legend>
+                      <div className="flex flex-wrap gap-2">
+                        {PROJECT_TYPES.map((v) => (
+                          <Chip
+                            key={v}
+                            type="checkbox"
+                            name="types"
+                            value={v}
+                            checked={types.includes(v)}
+                            onChange={() => {
+                              toggleType(v);
+                              if (errors.type) setErrors((e) => ({ ...e, type: false }));
+                            }}
+                          >
+                            {f(`types.${v}`)}
+                          </Chip>
+                        ))}
+                      </div>
+                      {errors.type && <p id="err-type" className="mt-3 text-sm text-red-300">{f('errors.type')}</p>}
+                    </fieldset>
+
+                    <fieldset>
+                      <legend className="mb-4 text-sm font-medium text-fg-2">{f('budget')}</legend>
+                      <div className="flex flex-wrap gap-2">
+                        {BUDGETS.map((v) => (
+                          <Chip key={v} type="radio" name="budget" value={v} checked={budget === v} onChange={() => setBudget(v)}>
+                            {f(`budgets.${v}`)}
+                          </Chip>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <div>
+                      <label htmlFor="lead-message" className="mb-3 block text-sm font-medium text-fg-2">
+                        {f('message')} <span className="text-accent-2" aria-hidden="true">*</span>
+                      </label>
+                      <textarea
+                        id="lead-message"
+                        name="message"
+                        rows={5}
+                        required
+                        aria-required="true"
+                        placeholder={f('messagePlaceholder')}
+                        aria-invalid={errors.message || undefined}
+                        aria-describedby={err('message')}
+                        onChange={() => errors.message && setErrors((e) => ({ ...e, message: false }))}
+                        className={cn(fieldBase, 'min-h-36 resize-y')}
+                        data-lenis-prevent
+                      />
+                      {errors.message && <p id="err-message" className="mt-2 text-sm text-red-300">{f('errors.message')}</p>}
+                    </div>
+
+                    <div>
+                      <span id="lead-file-label" className="mb-3 block text-sm font-medium text-fg-2">
+                        {f('file')}
+                      </span>
+                      {file ? (
+                        <div className="flex items-center justify-between gap-4 rounded-2xl border border-accent/50 bg-accent/10 px-5 py-4">
+                          <span className="flex min-w-0 items-center gap-3">
+                            <Paperclip className="h-5 w-5 shrink-0 text-accent-2" aria-hidden="true" />
+                            <span className="truncate text-sm">{file.name}</span>
+                            <span className="shrink-0 text-xs text-fg-3">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setFile(null);
+                              if (fileRef.current) fileRef.current.value = '';
+                            }}
+                            aria-label={f('fileRemove')}
+                            className="grid h-9 w-9 shrink-0 place-items-center rounded-full hover:bg-white/10"
+                          >
+                            <X className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </div>
+                      ) : (
+                        <label
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            setDragOver(true);
+                          }}
+                          onDragLeave={() => setDragOver(false)}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            setDragOver(false);
+                            pickFile(e.dataTransfer.files?.[0] ?? null);
+                          }}
+                          className={cn(
+                            'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-5 py-8 text-center transition-colors',
+                            'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-2',
+                            dragOver ? 'border-accent bg-accent/10' : 'border-line-strong hover:border-fg-3 hover:bg-white/[0.02]',
+                          )}
+                        >
+                          <input
+                            ref={fileRef}
+                            type="file"
+                            name="file"
+                            accept={ACCEPT_ATTR}
+                            className="sr-only"
+                            aria-labelledby="lead-file-label"
+                            aria-describedby={errors.fileSize ? 'err-fileSize' : errors.fileType ? 'err-fileType' : 'lead-file-hint'}
+                            onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
+                          />
+                          <Paperclip className="h-5 w-5 text-accent-2" aria-hidden="true" />
+                          <span className="text-sm text-fg">{f('file')}</span>
+                          <span id="lead-file-hint" className="text-xs text-fg-3">{f('fileHint')}</span>
+                        </label>
+                      )}
+                      {errors.fileSize && <p id="err-fileSize" className="mt-2 text-sm text-red-300">{f('errors.fileSize')}</p>}
+                      {errors.fileType && <p id="err-fileType" className="mt-2 text-sm text-red-300">{f('errors.fileType')}</p>}
+                    </div>
+
+                    <div className="flex flex-col-reverse gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+                      <p className="max-w-xs text-xs leading-relaxed text-fg-3">
+                        {f('consent')}{' '}
+                        <Link href="/privacy" prefetch={false} className="text-fg-2 underline decoration-line-strong underline-offset-4 hover:text-fg">
+                          {f('privacy')}
+                        </Link>
+                        .
                       </p>
-                    )}
-                  </div>
-                </m.form>
-              )}
-            </AnimatePresence>
+                      <Magnetic>
+                        <button type="submit" disabled={status === 'sending'} className={buttonClass('primary', 'lg')} aria-busy={status === 'sending'}>
+                          {status === 'sending' ? (
+                            <>
+                              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                              {f('sending')}
+                            </>
+                          ) : (
+                            <ButtonLabel>{f('submit')}</ButtonLabel>
+                          )}
+                        </button>
+                      </Magnetic>
+                    </div>
+
+                    <div id="form-status" role="alert" aria-live="assertive">
+                      {(status === 'error' || status === 'rate') && (
+                        <p className="rounded-2xl border border-red-400/30 bg-red-400/10 px-5 py-4 text-sm text-red-200">
+                          {status === 'rate' ? f('rateLimited') : f('error')}{' '}
+                          <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                            Telegram
+                          </a>
+                        </p>
+                      )}
+                    </div>
+                  </m.form>
+                )}
+              </AnimatePresence>
+            </MotionProvider>
           </div>
         </div>
       </div>

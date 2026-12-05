@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "icons": "node scripts/build-icon-sprite.mjs"
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

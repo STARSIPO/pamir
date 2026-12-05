@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import './brand-icons.css';
 
 /* ─────────────────────────────────────────────────────────────
    Design tokens
@@ -225,6 +226,22 @@ html.has-cursor textarea {
 
 @utility hairline {
   border-color: var(--color-line);
+}
+
+/* Brand icons (components/ui/BrandIcon.tsx): the icon file masks a block of
+   currentColor. The file loads when the icon is rendered, not with the page. */
+.brand-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .brand-icon {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
 }
 
 /* Film grain over the whole page. Turned on after load (html.noise-on): the

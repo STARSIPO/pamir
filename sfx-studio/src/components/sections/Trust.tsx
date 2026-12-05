@@ -21,11 +21,18 @@ export function Trust() {
   const t = useTranslations('trust');
   const locale = useLocale();
   const stats = [
-    { value: site.stats.projects, suffix: '+', label: t('projects') },
-    { value: site.stats.years, suffix: '', label: t('years') },
-    { value: site.stats.countries, suffix: '', label: t('countries') },
+    { value: site.stats.projects, suffix: '+', decimals: 0, label: t('projects') },
+    { value: site.stats.years, suffix: '', decimals: 0, label: t('years') },
+    { value: site.stats.countries, suffix: '', decimals: 0, label: t('countries') },
     { value: site.stats.rating, suffix: '/5', decimals: 1, label: t('rating') },
   ];
+  // Formatted here, on the server: the counters get the final text and the
+  // locale's separators, so the browser loads no Intl data for them.
+  const format = (value: number, decimals: number) =>
+    new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
+  const decimal = parts.find((p) => p.type === 'decimal')?.value ?? '.';
+  const group = parts.find((p) => p.type === 'group')?.value ?? ',';
 
   return (
     <section aria-label={t('label')} className="relative py-20 md:py-28">
@@ -50,7 +57,14 @@ export function Trust() {
             >
               <dt className="text-sm text-fg-2 md:text-base">{s.label}</dt>
               <dd className="font-display text-[2.6rem] leading-none font-medium tracking-[-0.05em] sm:text-5xl md:text-7xl">
-                <Counter value={s.value} suffix={s.suffix} decimals={s.decimals} locale={locale} />
+                <Counter
+                  value={s.value}
+                  text={format(s.value, s.decimals) + s.suffix}
+                  decimals={s.decimals}
+                  suffix={s.suffix}
+                  decimal={decimal}
+                  group={group}
+                />
               </dd>
             </Reveal>
           ))}
