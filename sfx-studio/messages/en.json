@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "title": "SFX Studio — Web, Mobile & Telegram Development Studio",
+    "titleTemplate": "%s — SFX Studio",
+    "description": "SFX Studio is a product development studio from Chișinău, Moldova. We design and build websites, web apps, iOS & Android apps, Telegram bots and Mini Apps for clients across the EU, US and CIS.",
+    "ogTagline": "Web · Mobile · Telegram bots & Mini Apps · UI/UX — Chișinău → worldwide"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "mainNav": "Main navigation",
+    "home": "SFX Studio — home"
+  },
+  "nav": {
+    "services": "Services",
+    "work": "Work",
+    "process": "Process",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "cta": "Start a project"
+  },
+  "hero": {
+    "eyebrow": "Product studio · Chișinău → worldwide",
+    "titleA": "We build digital",
+    "titleB": "products that",
+    "titleAccent": "scale",
+    "subtitle": "Websites, web apps, mobile apps and Telegram Mini Apps — designed with care, engineered for growth and shipped on time by a senior team.",
+    "ctaPrimary": "Start a project",
+    "ctaSecondary": "View work",
+    "availability": "Taking on 2 new projects in Q1",
+    "scroll": "Scroll"
+  },
+  "trust": {
+    "label": "Trusted by teams in fintech, retail, healthcare and logistics",
+    "projects": "projects shipped",
+    "years": "years on the market",
+    "countries": "countries served",
+    "rating": "average client rating"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Everything you need to launch and grow a digital product",
+    "lead": "One team from first sketch to production — no hand-offs between agencies, no lost context.",
+    "items": {
+      "web": {
+        "title": "Web Development",
+        "text": "Fast marketing sites, SaaS platforms and dashboards on React/Next.js and Vue/Nuxt. Core Web Vitals in the green by default.",
+        "tags": "Next.js · Nuxt · SSR · SEO"
+      },
+      "mobile": {
+        "title": "Mobile Apps",
+        "text": "iOS and Android apps from one codebase or fully native. Subscriptions, offline mode, push and store release included.",
+        "tags": "React Native · Flutter · Swift"
+      },
+      "telegram": {
+        "title": "Telegram Bots & Mini Apps",
+        "text": "Bots, shops and services that live inside Telegram — payments, notifications, CRM integrations and native-feeling Mini Apps.",
+        "tags": "aiogram · grammY · TWA"
+      },
+      "design": {
+        "title": "UI/UX Design",
+        "text": "Research, user flows, interfaces and design systems that look premium and are built to be implemented — not just admired.",
+        "tags": "Figma · Prototypes · Design systems"
+      },
+      "backend": {
+        "title": "Backend & API",
+        "text": "Reliable APIs, integrations and data pipelines on Node.js/NestJS and Python/FastAPI with PostgreSQL, MongoDB and Redis.",
+        "tags": "NestJS · FastAPI · PostgreSQL"
+      },
+      "support": {
+        "title": "Support & Growth",
+        "text": "Monitoring, SLA-backed support, performance tuning and a steady stream of improvements after launch.",
+        "tags": "SLA · Monitoring · Iterations"
+      }
+    }
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "title": "Products that moved the numbers",
+    "lead": "A few projects we’re proud of. Full case studies cover the problem, our approach and measurable results.",
+    "viewCase": "View case study",
+    "all": "Discuss your project"
+  },
+  "case": {
+    "back": "All work",
+    "client": "Client",
+    "industry": "Industry",
+    "country": "Country",
+    "year": "Year",
+    "duration": "Timeline",
+    "team": "Team",
+    "services": "Services",
+    "stack": "Stack",
+    "challenge": "The challenge",
+    "solution": "Our solution",
+    "result": "The result",
+    "results": "Results",
+    "next": "Next case",
+    "ctaTitle": "Have a similar challenge?",
+    "ctaText": "Tell us about your project — we’ll reply within one business day with questions and a rough estimate.",
+    "ctaButton": "Start a project",
+    "ogBadge": "Case study"
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "A clear path from idea to a product people use",
+    "lead": "Transparent stages, fixed checkpoints and a working demo every week.",
+    "steps": {
+      "discovery": {
+        "title": "Discovery",
+        "time": "1–2 weeks",
+        "text": "Workshops, competitor research and technical audit. You get a scope, architecture plan, timeline and a fixed estimate."
+      },
+      "design": {
+        "title": "Design",
+        "time": "2–4 weeks",
+        "text": "User flows, wireframes and a clickable prototype, then a polished UI and a design system ready for development."
+      },
+      "development": {
+        "title": "Development",
+        "time": "4–16 weeks",
+        "text": "Two-week sprints, code review, automated tests and a staging link you can click through after every sprint."
+      },
+      "launch": {
+        "title": "Launch",
+        "time": "1 week",
+        "text": "Load testing, analytics, store submissions and a careful production release with a rollback plan."
+      },
+      "support": {
+        "title": "Support",
+        "time": "Ongoing",
+        "text": "Monitoring, bug fixes within SLA and a roadmap of improvements based on real user data."
+      }
+    }
+  },
+  "stack": {
+    "eyebrow": "Technologies",
+    "title": "A modern, proven stack",
+    "lead": "We choose tools for your product’s lifetime, not for the hype — and hand over code any good team can maintain."
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "What clients say",
+    "prev": "Previous testimonial",
+    "next": "Next testimonial",
+    "goTo": "Show testimonial {n}",
+    "rating": "Rated {rating} out of 5"
+  },
+  "pricing": {
+    "eyebrow": "Engagement models",
+    "title": "Pick the format that fits your project",
+    "lead": "Indicative starting prices. You get an exact quote after a free 30-minute call.",
+    "from": "from",
+    "popular": "Most popular",
+    "cta": "Get an estimate",
+    "plans": {
+      "fixed": {
+        "name": "Fixed price",
+        "price": "$3,000",
+        "unit": "per project",
+        "text": "For well-defined projects: landing pages, websites, MVPs and Telegram bots.",
+        "features": ["Fixed scope, budget and deadline", "Discovery and estimate included", "Milestone-based payments", "30 days of free warranty support"]
+      },
+      "team": {
+        "name": "Dedicated team",
+        "price": "$6,500",
+        "unit": "per month",
+        "text": "For products that grow continuously: your own cross-functional team that works as part of your company.",
+        "features": ["PM, designers and engineers you choose", "Flexible scope, sprint-based delivery", "Scale the team up or down monthly", "Direct access in Slack or Telegram"]
+      },
+      "hourly": {
+        "name": "Hourly",
+        "price": "$35",
+        "unit": "per hour",
+        "text": "For audits, consulting, support and smaller improvements to existing products.",
+        "features": ["Pay only for time spent", "Detailed time reports", "Ideal for support and audits", "Start within 48 hours"]
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions we hear most often",
+    "items": [
+      {
+        "q": "How long does a typical project take?",
+        "a": "A landing page or Telegram bot takes 2–4 weeks, a corporate website 4–8 weeks, an MVP of a web or mobile app 2–4 months. After discovery you get a detailed timeline with milestones, and we stick to it."
+      },
+      {
+        "q": "How much will my project cost?",
+        "a": "Fixed-price projects start at $3,000, a dedicated team at $6,500 per month and hourly work at $35 per hour. The exact budget depends on scope — book a free call and we’ll send an estimate within two business days."
+      },
+      {
+        "q": "How does payment work?",
+        "a": "For fixed-price projects we split payment into milestones, usually 30% upfront and the rest after each accepted stage. Dedicated teams are billed monthly, hourly work every two weeks. We accept bank transfer in USD or EUR, cards and crypto."
+      },
+      {
+        "q": "Will you sign an NDA?",
+        "a": "Yes. We’re happy to sign your NDA — or send ours — before you share any details. Confidentiality and IP terms are also part of every contract."
+      },
+      {
+        "q": "Who owns the code and design?",
+        "a": "You do. All intellectual property is transferred to you after payment. You receive the repository, design files, documentation and access to every service from day one."
+      },
+      {
+        "q": "Do you provide support after launch?",
+        "a": "Every project includes 30 days of free warranty support. After that you can choose a monthly support plan with an SLA, or continue development with a dedicated team."
+      },
+      {
+        "q": "Can you take over an existing project?",
+        "a": "Yes. We start with a technical audit of the code, infrastructure and documentation, share an honest report on risks and then propose a plan to stabilise and develop the product."
+      },
+      {
+        "q": "How do we communicate across time zones?",
+        "a": "We’re in Chișinău (UTC+2/+3), which overlaps comfortably with Europe and the US East Coast mornings. You get a dedicated project manager, a shared Slack or Telegram channel and weekly demo calls."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Start a project",
+    "title": "Let’s build something great together",
+    "lead": "Tell us about your idea. We reply within one business day with questions, a rough estimate and next steps.",
+    "direct": "Prefer to talk directly?",
+    "response": "Average reply time: under 2 hours on business days",
+    "form": {
+      "name": "Your name",
+      "namePlaceholder": "Alex Johnson",
+      "contact": "Email or Telegram",
+      "contactPlaceholder": "you@company.com or @nick",
+      "type": "What do you need?",
+      "budget": "Estimated budget",
+      "message": "About the project",
+      "messagePlaceholder": "Goals, audience, deadlines, links to references…",
+      "file": "Attach a brief",
+      "fileHint": "PDF, DOC, DOCX, TXT, PNG, JPG or ZIP — up to 4 MB",
+      "fileRemove": "Remove file",
+      "consent": "By sending this form you agree to our",
+      "privacy": "privacy policy",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "successTitle": "Thank you! Your request is on its way.",
+      "successText": "We’ll get back to you within one business day. If it’s urgent, message us in Telegram.",
+      "again": "Send another request",
+      "error": "Something went wrong. Please try again or write to us in Telegram.",
+      "rateLimited": "Too many requests. Please try again in a few minutes.",
+      "types": {
+        "website": "Website",
+        "webapp": "Web app",
+        "mobile": "Mobile app",
+        "telegram": "Telegram bot / Mini App",
+        "design": "UI/UX design",
+        "other": "Something else"
+      },
+      "budgets": {
+        "lt5": "< $5k",
+        "5to15": "$5k–15k",
+        "15to40": "$15k–40k",
+        "40plus": "$40k+",
+        "unsure": "Not sure yet"
+      },
+      "errors": {
+        "name": "Please enter your name",
+        "contact": "Enter a valid email or Telegram @username",
+        "type": "Choose at least one option",
+        "message": "Tell us a little more (at least 10 characters)",
+        "fileSize": "The file is larger than 4 MB",
+        "fileType": "This file type is not supported"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Product studio for web, mobile and Telegram. Based in Chișinău, working worldwide.",
+    "contacts": "Contacts",
+    "navigation": "Navigation",
+    "social": "Social",
+    "address": "Chișinău, Republic of Moldova",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved.",
+    "back": "Back to top"
+  },
+  "fab": {
+    "label": "Write to us in Telegram"
+  },
+  "notFound": {
+    "title": "This page doesn’t exist",
+    "text": "The link may be broken or the page was moved.",
+    "home": "Back to home"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: December 2026",
+    "sections": [
+      {
+        "h": "Who we are",
+        "p": "This website is operated by SFX Coding Studio (“SFX Studio”, “we”), Chișinău, Republic of Moldova. We act as the controller of personal data you send us through this website."
+      },
+      {
+        "h": "What data we collect",
+        "p": "When you submit the contact form we receive your name, email address or Telegram username, the project type, budget range, your message and any file you attach. We don’t use advertising trackers. Our hosting provider may keep technical logs (IP address, browser, time of request) for security purposes."
+      },
+      {
+        "h": "Why we process it",
+        "p": "We use your data only to reply to your request, prepare an estimate and, if we start working together, to perform the contract. The legal basis is your consent and our legitimate interest in answering business enquiries (Art. 6(1)(a), (b) and (f) GDPR; Law No. 133/2011 of the Republic of Moldova)."
+      },
+      {
+        "h": "Where data is stored",
+        "p": "Form submissions are delivered to a private Telegram chat used by our team and are not stored in a database on this website. The site is hosted by Vercel Inc. Data may be processed outside your country with appropriate safeguards."
+      },
+      {
+        "h": "How long we keep it",
+        "p": "Enquiries that don’t lead to a contract are deleted within 12 months. Data related to contracts is kept for as long as required by accounting and tax law."
+      },
+      {
+        "h": "Your rights",
+        "p": "You can request access to, correction or deletion of your data, restrict or object to processing and withdraw consent at any time. Write to hello@sfxstudio.dev and we’ll respond within 30 days. You may also lodge a complaint with your data protection authority."
+      }
+    ]
+  }
+}
