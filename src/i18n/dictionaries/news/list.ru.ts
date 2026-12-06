@@ -1,8 +1,8 @@
 /** News · list strings (RU). Shape is the source of truth for RO. */
 export const listRu = {
   title: 'Новости',
-  heroTitle: 'Последние события Pamir Construct',
-  subtitle: 'Последние события, обновления проектов и новости Pamir Construct.',
+  heroTitle: 'Новости Pamir Construct',
+  subtitle: 'Ход строительства, обновления проектов и события компании.',
   filterLabel: 'Категории новостей',
   featured: 'Главное',
   empty: 'В этой категории пока нет публикаций.',

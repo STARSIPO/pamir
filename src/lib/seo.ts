@@ -1,8 +1,17 @@
 import type { Metadata } from 'next';
-import type { Locale } from '@/i18n/config';
+import { locales, localeHtmlLang, type Locale } from '@/i18n/config';
 import { alternates, type RouteKey } from '@/i18n/routing';
+import { companyLegalName } from '@/content/site';
 
-/** Build per-page metadata with canonical + hreflang alternates. */
+/** Open Graph locale code: 'ru-MD' → 'ru_MD' (same format as the root layout). */
+const ogLocale = (l: Locale) => localeHtmlLang[l].replace('-', '_');
+
+/**
+ * Build per-page metadata with canonical + hreflang alternates.
+ *
+ * A page-level `openGraph` replaces the layout's object entirely (no deep
+ * merge), so site_name and locale are repeated here to keep them on every page.
+ */
 export function buildMetadata({
   locale,
   routeKey,
@@ -30,6 +39,9 @@ export function buildMetadata({
       description,
       url: canonical,
       type: 'website',
+      siteName: companyLegalName,
+      locale: ogLocale(locale),
+      alternateLocale: locales.filter((l) => l !== locale).map(ogLocale),
     },
   };
 }

@@ -107,7 +107,7 @@ export function Floorplans({
         <div
           role="group"
           aria-label={d.floorplansTitle}
-          className="mb-12 flex gap-2 max-md:-mx-[var(--gutter)] max-md:-mt-2 max-md:mb-10 max-md:overflow-x-auto max-md:px-[var(--gutter)] max-md:py-2 max-md:[scrollbar-width:none] md:mb-16 md:flex-wrap"
+          className="mb-8 flex gap-2 max-md:-mx-[var(--gutter)] max-md:-mt-2 max-md:mb-6 max-md:overflow-x-auto max-md:px-[var(--gutter)] max-md:py-2 max-md:[scrollbar-width:none] md:mb-10 md:flex-wrap"
         >
           <FilterTab active={filter === 'all'} onClick={() => setFilter('all')}>
             {dict.design.allProjectsShort}
@@ -129,7 +129,7 @@ export function Floorplans({
           // The 8px of vertical padding keeps the focus outline (2px, 4px
           // clear) inside the scroller, which would otherwise clip it.
           'max-md:-mx-[var(--gutter)] max-md:-my-2 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-[var(--gutter)] max-md:gap-4 max-md:overflow-x-auto max-md:px-[var(--gutter)] max-md:py-2 max-md:[scrollbar-width:none]',
-          'md:grid md:gap-x-gutter md:gap-y-20',
+          'md:grid md:gap-x-gutter md:gap-y-14',
           visible.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-3',
         )}
       >
@@ -163,6 +163,7 @@ export function Floorplans({
                       plan={f}
                       alt={`${name} — ${title}`}
                       sizes="(max-width: 768px) 80vw, (max-width: 1024px) 50vw, 33vw"
+                      demoTag={d.planDemoTag}
                     />
                   </span>
                   <span
@@ -174,21 +175,21 @@ export function Floorplans({
                 </button>
               </Reveal>
 
-              <div className="mt-6 flex items-center justify-between gap-4">
-                <span className="label tabular text-muted">{pad(n)}</span>
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <span className="font-display text-[1.25rem] italic leading-none tabular text-accent">{pad(n)}</span>
                 <AvailabilityMark status={status} label={statusLabel(status)} />
               </div>
-              <h3 className="mt-4 font-display text-display-md font-light text-balance text-ink">{title}</h3>
+              <h3 className="mt-4 font-display text-display-md font-normal text-balance text-ink">{title}</h3>
 
               {/* One word for "not confirmed yet" across the table: the same
                   «Уточняется / Se precizează» the content uses for floors. */}
-              <dl className="mt-6 border-b border-line/15 text-sm">
+              <dl className="mt-4 border-b border-line/15 text-sm">
                 <Row label={d.area} value={f.area ? `${f.area} ${d.sqm}` : d.statusUnknown} />
                 <Row label={d.floor} value={f.floor ? f.floor[locale] : d.statusUnknown} />
               </dl>
               {f.placeholder && <p className="mt-4 text-xs leading-relaxed text-muted">{d.placeholderNote}</p>}
 
-              <div className="mt-auto pt-6">
+              <div className="mt-auto pt-4">
                 <Button href="#lead" variant="ghost" arrow className="min-h-11">
                   {d.priceCta}
                 </Button>
@@ -208,6 +209,7 @@ export function Floorplans({
           closeLabel={d.close}
           prevLabel={d.prevPlan}
           nextLabel={d.nextPlan}
+          demoTag={d.planDemoTag}
           position={visible.length > 1 ? `${pad(zoomIndex + 1)} / ${pad(visible.length)}` : null}
           returnFocus={openedBy}
           onClose={close}
@@ -234,6 +236,7 @@ function PlanDialog({
   closeLabel,
   prevLabel,
   nextLabel,
+  demoTag,
   position,
   returnFocus,
   onClose,
@@ -247,6 +250,7 @@ function PlanDialog({
   closeLabel: string;
   prevLabel: string;
   nextLabel: string;
+  demoTag: string;
   position: string | null;
   /** The plate that opened the viewer; focus goes back there on close. */
   returnFocus: React.RefObject<HTMLElement | null>;
@@ -347,7 +351,7 @@ function PlanDialog({
           onClick={(e) => e.stopPropagation()}
           className="relative aspect-square w-[min(100%,calc(100svh_-_12rem),52rem)] border border-white/15 bg-surface text-ink"
         >
-          <PlanDrawing plan={plan} alt={`${name} — ${title}`} sizes="(max-width: 768px) 100vw, 52rem" />
+          <PlanDrawing plan={plan} alt={`${name} — ${title}`} sizes="(max-width: 768px) 100vw, 52rem" demoTag={demoTag} />
         </div>
       </div>
 
@@ -371,10 +375,11 @@ function PlanDialog({
 
 /**
  * The plate's content: the real drawing when there is one, otherwise a
- * schematic line sketch (tagged DEMO, and the card carries the placeholder
- * note) so an unconfirmed plan never reads as a real one.
+ * schematic line sketch (tagged «Демо» in the page's language, and the card
+ * carries the placeholder note) so an unconfirmed plan never reads as a real
+ * one.
  */
-function PlanDrawing({ plan, alt, sizes }: { plan: Floorplan; alt: string; sizes: string }) {
+function PlanDrawing({ plan, alt, sizes, demoTag }: { plan: Floorplan; alt: string; sizes: string; demoTag: string }) {
   if (plan.image) {
     return (
       <Image
@@ -389,7 +394,7 @@ function PlanDrawing({ plan, alt, sizes }: { plan: Floorplan; alt: string; sizes
   return (
     <span role="img" aria-label={alt} className="absolute inset-0 flex items-center justify-center p-[9%]">
       <PlanSketch rooms={plan.rooms} />
-      <span className="label absolute bottom-3 right-3 text-muted">demo</span>
+      <span className="label absolute bottom-3 right-3 text-muted">{demoTag}</span>
     </span>
   );
 }
@@ -500,9 +505,11 @@ function FilterTab({
       type="button"
       onClick={onClick}
       aria-pressed={active}
+      // Active: the brand green fill with its light label (5.8:1), on the
+      // light and the dark-green grounds alike.
       className={cn(
-        'label inline-flex h-11 shrink-0 items-center whitespace-nowrap border px-5 transition-colors duration-500 ease-premium',
-        active ? 'border-ink bg-ink text-canvas' : 'border-line/20 text-muted hover:border-ink hover:text-ink',
+        'label inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-5 transition-colors duration-300 ease-premium',
+        active ? 'border-cta bg-cta text-cta-fg' : 'border-line/25 text-muted hover:border-ink hover:text-ink',
       )}
     >
       {children}

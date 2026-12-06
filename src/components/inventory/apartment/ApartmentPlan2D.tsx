@@ -338,7 +338,7 @@ export function ApartmentPlan2D({
             {(mode === 'full' || mode === 'area') && (
               <span
                 className={cn(
-                  'font-display font-light tabular leading-none text-ink',
+                  'font-display font-normal tabular leading-none text-ink',
                   mode === 'full' && 'mt-1.5',
                   compact ? 'text-[0.875rem]' : 'text-[1.0625rem]',
                 )}

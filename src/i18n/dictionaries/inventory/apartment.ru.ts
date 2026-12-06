@@ -30,7 +30,7 @@ export const apartmentRu = {
   /** The lead section at the foot of an available or reserved apartment's page. */
   leadSection: {
     title: 'Заявка на квартиру №{n}',
-    lead: 'Менеджер подтвердит, что квартира свободна, ответит на вопросы и расскажет об условиях покупки и рассрочки.',
+    lead: 'Менеджер подтвердит, что квартира свободна, ответит на вопросы и расскажет об условиях покупки.',
     leadReserved:
       'Квартира сейчас забронирована. Оставьте заявку — сообщим, если бронь будет снята, и предложим похожие варианты.',
     /** The form's button for an available apartment (reserved: `actions.reservedLead`, the CTA's own words). */
@@ -38,15 +38,15 @@ export const apartmentRu = {
     /** Beside the form on wide screens, under the sales number: what follows the request. */
     nextTitle: 'Что дальше',
     next: [
-      { title: 'Связь с менеджером', text: 'Свяжемся удобным для вас способом — по телефону, в WhatsApp или Telegram.' },
+      { title: 'Звонок менеджера', text: 'Менеджер перезвонит по номеру из заявки.' },
       { title: 'Просмотр', text: 'Согласуем удобное время, чтобы вы увидели квартиру или объект вживую.' },
       {
         title: 'Условия покупки',
-        text: 'Рассчитаем рассрочку, поможем с ипотекой, в том числе по программе Prima Casă, и подготовим документы.',
+        text: 'Расскажем, как проходит оплата и какие документы нужны для сделки.',
       },
     ] as { title: string; text: string }[],
     nextReserved: [
-      { title: 'Связь с менеджером', text: 'Свяжемся удобным для вас способом — по телефону, в WhatsApp или Telegram.' },
+      { title: 'Звонок менеджера', text: 'Менеджер перезвонит по номеру из заявки.' },
       { title: 'Похожие квартиры', text: 'Подберём свободные квартиры с близкой планировкой, площадью и ценой.' },
       { title: 'Если бронь снимут', text: 'Сообщим, как только квартира снова станет доступной.' },
     ] as { title: string; text: string }[],
@@ -68,10 +68,10 @@ export const apartmentRu = {
     modeLabel: 'Режим просмотра',
     mode2d: '2D',
     mode3d: '3D',
-    soon: 'скоро',
-    soonTitle: '3D-модель квартиры — скоро',
-    soonText:
-      'Объёмная модель квартиры с отделкой, режимами «день» и «вечер» и виртуальным туром появится в следующем обновлении. Пока — точный 2D-план.',
+    // The 3D plate (Model3DSlot): reached only from the 2D | 3D switch, which
+    // is shown only for an apartment with a model. No date, no promise.
+    soonTitle: '3D-модели этой квартиры пока нет',
+    soonText: 'На 2D-плане — все помещения и их площади.',
     back2d: 'Смотреть 2D-план',
     planAria: 'План квартиры №{n}: {rooms}, {area} м². Помещения можно выделить.',
     room: '{name} — {area} м²',

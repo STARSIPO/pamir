@@ -1,40 +1,57 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 import { projects } from '@/content/projects';
+import { contact } from '@/content/site';
 import { routes } from '@/i18n/routing';
-import { formatMoldovaPhone } from '@/lib/validation';
+import { LEADS_OFFLINE, formatMoldovaPhone, isMoldovaPhone } from '@/lib/validation';
+import { useLeadCalculation } from '@/lib/pricing/lead-calculation';
 import { track } from '@/lib/analytics';
-import { cn } from '@/lib/utils';
+import { cn, telHref } from '@/lib/utils';
 import { NBSP, typo } from '@/lib/text';
 import { getLenis } from '@/lib/smooth-scroll';
 import { Button } from '@/components/ui/Button';
 
 type Variant = 'lead' | 'contact';
 type Tone = 'light' | 'dark';
-type Method = 'phone' | 'whatsapp' | 'telegram';
-type Field = 'name' | 'phone' | 'consent';
+type Field = 'phone' | 'email' | 'consent';
 
-const METHODS: Method[] = ['phone', 'whatsapp', 'telegram'];
 /** Validated controls, in DOM order — the first failing one takes focus. */
-const FIELDS: Field[] = ['name', 'phone', 'consent'];
+const FIELDS: Field[] = ['phone', 'email', 'consent'];
 
-const validName = (v: string) => v.trim().length >= 2;
-const validPhone = (v: string) => /^\+373\d{8}$/.test(v.replace(/[^\d+]/g, ''));
+const validEmail = (v: string) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+const noopSubscribe = () => () => {};
+/**
+ * Whether this build can deliver a request. The static export cannot
+ * (`LEADS_OFFLINE`). In development only, `?leads=offline` previews that
+ * branch on the dev server; the check is compiled out of production builds.
+ * Read through useSyncExternalStore so the server render and hydration agree.
+ */
+function useLeadsOffline(): boolean {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () =>
+      LEADS_OFFLINE ||
+      (process.env.NODE_ENV === 'development' &&
+        new URLSearchParams(window.location.search).get('leads') === 'offline'),
+    () => LEADS_OFFLINE,
+  );
+}
 
 /**
- * Field pairs (name/phone, email/subject) sit side by side only when the FORM
+ * Field pairs (phone/name, email/subject) sit side by side only when the FORM
  * is wide enough for two readable fields — measured on the form itself (it is
  * an inline-size container), not on the viewport, because the same form lives
- * in a full-width band, a 5-of-12 column and a narrow card.
+ * in a full-width band, a 6-of-12 column and a narrow card.
  */
 const pairCls =
-  'grid gap-9 [@container_(min-width:28rem)]:grid-cols-2 [@container_(min-width:28rem)]:gap-x-gutter';
+  'grid gap-8 [@container_(min-width:28rem)]:grid-cols-2 [@container_(min-width:28rem)]:gap-x-gutter';
 
 /**
  * Bring a control the user has to fix into view: focus it without the
@@ -60,10 +77,10 @@ function revealControl(el: HTMLElement) {
 
 /**
  * Split the consent sentence so its closing privacy-policy phrase can be the
- * link ("…и политикой конфиденциальности" / "…și politica de
- * confidențialitate"). The phrase is found by the stem of the policy's own
- * title, so no language-specific text lives here. Null → render the sentence
- * whole and link the policy title after it.
+ * link ("…в соответствии с политикой конфиденциальности" / "…conform
+ * politicii de confidențialitate"). The phrase is found by the stem of the
+ * policy's own title, so no language-specific text lives here. Null → render
+ * the sentence whole and link the policy title after it.
  */
 function splitConsent(consent: string, policyTitle: string): [string, string] | null {
   const stem = policyTitle.trim().split(/\s+/)[0]?.slice(0, 5).toLowerCase();
@@ -76,25 +93,37 @@ function splitConsent(consent: string, policyTitle: string): [string, string] | 
 /**
  * Lead / contact form.
  *
- * Architectural and quiet: fields are single rules (no boxes), labels are small
- * tracked captions, focus draws the rule at full ink and doubles its weight.
- * The contact method is a row of square toggles; consent is a square checkbox.
+ * Fields are single rules (no boxes) under small sentence-case labels; focus
+ * draws the rule at full ink and doubles its weight. Only the phone and the
+ * consent are required — every optional field says so in its label.
+ *
+ *   lead     Телефон · Имя (необязательно) · Проект (необязательно) · consent
+ *   contact  Телефон · Имя · Email · Тема · Сообщение (all but the phone optional) · consent
  *
  * A failed submit moves focus to the first field to fix (scrolling it into
  * view) and announces every error in a polite live region; each error clears
  * as soon as its field becomes valid.
  *
- * `tone="light"` — on the dark band (light text); `tone="dark"` — on canvas.
- * On the band every state is drawn in band-fg, never the accent: the band is
- * near-black in all themes and the stone accent would vanish on it.
+ * Honest submission. The Node build posts to /api/lead; success opens the
+ * thank-you page (lead) or shows the confirmation in place (contact), and a
+ * failure shows the server-error line. The static export has no backend
+ * (`LEADS_OFFLINE`): a note under the button says so before anyone types,
+ * and a valid submit only turns that note into a status message with the
+ * sales number. It never shows a success, never opens the thank-you page and
+ * never reports `lead_submit`.
  *
+ * `tone="dark"` (default) — ink tokens, for every canvas / canvas-alt /
+ * surface ground: dark green, or light inside `.surface-light`, which
+ * re-points the same tokens (one set of classes is right on both).
+ * `tone="light"` — on the contrast band: band-fg tokens, the inverse button.
+ *
+ * `projectName` preselects the project (project and apartment pages).
  * `apartment` — the unit the request is about, as one readable line
- * ("Квартира №34, Блок 3, этаж 7"). It is shown above the fields, so the buyer
- * sees what they are asking about, and posted with the request (a hidden
- * `apartment` field, also picked up by any plain form handler).
- *
- * `submitLabel` — the button's name when the request is a specific one
- * («Оставить заявку», «Узнать о снятии брони»); defaults to the variant's.
+ * ("Квартира №34, Блок 3, этаж 7"), shown above the fields and posted with
+ * the request. A calculator on the page hands its line over the same way
+ * (lib/pricing/lead-calculation.ts) and it is posted as the comment.
+ * `submitLabel` — the button's name for a specific request («Отправить
+ * заявку», «Узнать о снятии брони»); defaults to the variant's.
  */
 export function LeadForm({
   locale,
@@ -113,14 +142,15 @@ export function LeadForm({
   projectName?: string;
   /** Apartment the lead is about ("Квартира №34, Блок 3, этаж 7"); shown and sent with the request. */
   apartment?: string;
-  /** Submit button label; defaults to «Получить консультацию» / «Отправить сообщение». */
+  /** Submit button label; defaults to «Перезвоните мне» / «Отправить сообщение». */
   submitLabel?: string;
   className?: string;
 }) {
   const router = useRouter();
   const uid = useId();
+  const offline = useLeadsOffline();
+  const calculation = useLeadCalculation();
   const [phone, setPhone] = useState('+373 ');
-  const [method, setMethod] = useState<Method>('phone');
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field, boolean>>>({});
@@ -128,52 +158,59 @@ export function LeadForm({
   // repeated failure is announced again.
   const [announce, setAnnounce] = useState({ attempt: 0, text: '' });
   const [serverError, setServerError] = useState(false);
+  // Static build: valid submits that could not be sent (re-keys the status).
+  const [offlineAttempts, setOfflineAttempts] = useState(0);
   const [done, setDone] = useState(false);
 
+  const isLead = variant === 'lead';
+  const calcLine = isLead ? (calculation?.summary ?? '') : '';
   const onBand = tone === 'light';
   const fid = (name: string) => `${uid}-${name}`;
   const clearError = (key: Field) => setErrors((prev) => (prev[key] ? { ...prev, [key]: false } : prev));
 
   const fg = onBand ? 'text-band-fg' : 'text-ink';
   const muted = onBand ? 'text-band-muted' : 'text-muted';
+  const hairline = onBand ? 'border-band-fg/15' : 'border-line/15';
   const labelCls = cn('label block', muted);
   // Resting rules and placeholders hold ≥3:1 on their ground; hover darkens
   // the rule, focus draws it at full strength and 2px.
   const fieldCls = cn(
-    'block w-full rounded-none border-0 border-b bg-transparent px-0 py-4 text-base outline-none',
-    'transition-[border-color,box-shadow] duration-500 ease-premium focus-visible:outline-none',
+    'block w-full rounded-none border-0 border-b bg-transparent px-0 py-3.5 text-base outline-none',
+    'transition-[border-color,box-shadow] duration-300 ease-premium focus-visible:outline-none',
     onBand
-      ? 'border-band-fg/40 text-band-fg placeholder:text-band-muted hover:border-band-fg/70 focus:border-band-fg focus:shadow-[0_1px_0_0_rgb(var(--band-fg))]'
-      : 'border-line/50 text-ink placeholder:text-muted hover:border-line/75 focus:border-ink focus:shadow-[0_1px_0_0_rgb(var(--ink))]',
+      ? 'border-band-fg/45 text-band-fg placeholder:text-band-muted hover:border-band-fg/75 focus:border-band-fg focus:shadow-[0_1px_0_0_rgb(var(--band-fg))]'
+      : 'border-line/50 text-ink placeholder:text-muted hover:border-line/80 focus:border-ink focus:shadow-[0_1px_0_0_rgb(var(--ink))]',
   );
-  // Errors use the theme's danger tokens: `danger` is tuned to each theme's
-  // canvas and surface, `danger-band` to the dark band (dark in every theme).
+  // Errors use the theme's danger tokens: `danger` is tuned to each ground
+  // (dark green, light sections), `danger-band` to the band.
   const errField = onBand
     ? 'border-danger-band hover:border-danger-band focus:border-danger-band focus:shadow-[0_1px_0_0_rgb(var(--danger-on-band))]'
     : 'border-danger hover:border-danger focus:border-danger focus:shadow-[0_1px_0_0_rgb(var(--danger))]';
   const errText = onBand ? 'text-danger-band' : 'text-danger';
   const optionCls = onBand ? 'bg-band text-band-fg' : 'bg-surface text-ink';
   const errorMessages: Record<Field, string> = {
-    name: dict.form.errors.name,
     phone: dict.form.errors.phone,
+    email: dict.form.errors.email,
     consent: dict.form.errors.consent,
   };
+
+  // The project list, with the page's own project kept even if it is not in it.
+  const projectNames = projects.map((p) => p.name[locale]);
+  if (projectName && !projectNames.includes(projectName)) projectNames.unshift(projectName);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setServerError(false);
-    const form = e.currentTarget;
-    const fd = new FormData(form);
+    const fd = new FormData(e.currentTarget);
 
     const payload = {
-      name: String(fd.get('name') ?? ''),
-      phone: String(fd.get('phone') ?? ''),
-      email: String(fd.get('email') ?? ''),
+      name: String(fd.get('name') ?? '').trim(),
+      phone,
+      email: String(fd.get('email') ?? '').trim(),
       project: String(fd.get('project') ?? ''),
       apartment: String(fd.get('apartment') ?? ''),
       subject: String(fd.get('subject') ?? ''),
-      comment: String(fd.get('comment') ?? fd.get('message') ?? ''),
-      method: variant === 'lead' ? method : undefined,
+      comment: isLead ? calcLine : String(fd.get('message') ?? ''),
       consent,
       locale,
       variant,
@@ -181,10 +218,10 @@ export function LeadForm({
       company: String(fd.get('company') ?? ''), // honeypot
     };
 
-    // Lightweight client checks (server re-validates).
+    // Lightweight client checks (the server re-validates with leadSchema).
     const nextErrors: Partial<Record<Field, boolean>> = {};
-    if (!validName(payload.name)) nextErrors.name = true;
-    if (!validPhone(payload.phone)) nextErrors.phone = true;
+    if (!isMoldovaPhone(payload.phone)) nextErrors.phone = true;
+    if (!isLead && !validEmail(payload.email)) nextErrors.email = true;
     if (!consent) nextErrors.consent = true;
     const failed = FIELDS.filter((k) => nextErrors[k]);
 
@@ -203,27 +240,14 @@ export function LeadForm({
       return;
     }
 
-    setSubmitting(true);
-
-    // What was asked about, never who asked: no name or phone in analytics.
-    const submitted = () =>
-      track('lead_submit', {
-        variant,
-        locale,
-        method: payload.method,
-        project: payload.project || undefined,
-        apartment: payload.apartment || undefined,
-      });
-
-    // Static demo build (GitHub Pages) has no /api backend — succeed gracefully.
-    if (process.env.NEXT_PUBLIC_STATIC === '1') {
-      submitted();
-      if (variant === 'lead') router.push(routes.thankyou(locale));
-      else setDone(true);
-      setSubmitting(false);
+    // Static build: nothing can be delivered. Say so (the status below the
+    // button) — no success, no thank-you page, no lead_submit event.
+    if (offline) {
+      setOfflineAttempts((n) => n + 1);
       return;
     }
 
+    setSubmitting(true);
     try {
       const res = await fetch('/api/lead', {
         method: 'POST',
@@ -231,12 +255,15 @@ export function LeadForm({
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('failed');
-      submitted();
-      if (variant === 'lead') {
-        router.push(routes.thankyou(locale));
-      } else {
-        setDone(true);
-      }
+      // What was asked about, never who asked: no name or phone in analytics.
+      track('lead_submit', {
+        variant,
+        locale,
+        project: payload.project || undefined,
+        apartment: payload.apartment || undefined,
+      });
+      if (isLead) router.push(routes.thankyou(locale));
+      else setDone(true);
     } catch {
       setServerError(true);
     } finally {
@@ -246,7 +273,7 @@ export function LeadForm({
 
   if (done) {
     return (
-      <div role="status" className={cn('border-t pt-10', onBand ? 'border-band-fg/15' : 'border-line/15', className)}>
+      <div role="status" className={cn('border-t pt-8', hairline, className)}>
         <span
           aria-hidden="true"
           className={cn(
@@ -258,10 +285,8 @@ export function LeadForm({
             <path d="M1 6.5 5.5 11 15 1" stroke="currentColor" strokeWidth="1.25" />
           </svg>
         </span>
-        <h3 className={cn('mt-10 font-display text-display-md font-light text-balance', fg)}>{typo(dict.form.successTitle)}</h3>
-        <p className={cn('mt-5 max-w-md text-pretty text-base leading-relaxed md:text-[1.0625rem]', muted)}>
-          {typo(dict.form.success)}
-        </p>
+        <h3 className={cn('mt-8 font-display text-display-sm font-normal text-balance', fg)}>{typo(dict.form.successTitle)}</h3>
+        <p className={cn('mt-4 max-w-md text-pretty text-base leading-relaxed', muted)}>{typo(dict.form.success)}</p>
       </div>
     );
   }
@@ -274,13 +299,27 @@ export function LeadForm({
       </p>
     ) : null;
 
+  const textLink = (href: string, text: string, extra?: string) => (
+    <a
+      href={href}
+      className={cn(
+        'underline decoration-1 underline-offset-4 transition-colors duration-300',
+        // Hover in accent-strong, not the accent: this is small text.
+        onBand ? 'hover:text-band-muted focus-visible:outline-band-fg' : 'hover:text-accent-strong',
+        fg,
+        extra,
+      )}
+    >
+      {text}
+    </a>
+  );
+
   const consentParts = splitConsent(dict.form.consent, dict.footer.privacy);
   const policyLink = (text: string) => (
     <Link
       href={routes.privacy(locale)}
       className={cn(
-        'underline decoration-1 underline-offset-4 transition-colors duration-500',
-        // Hover in accent-strong, not the accent: this is small text.
+        'underline decoration-1 underline-offset-4 transition-colors duration-300',
         onBand ? 'hover:text-band-muted focus-visible:outline-band-fg' : 'hover:text-accent-strong',
         fg,
       )}
@@ -289,45 +328,40 @@ export function LeadForm({
     </Link>
   );
 
+  const salesLink = textLink(telHref(contact.primaryPhone), contact.primaryPhone, 'tabular whitespace-nowrap');
+  const blocked = offline && offlineAttempts > 0;
+
   return (
     <form
       onSubmit={handleSubmit}
-      className={cn('flex flex-col gap-9 [container-type:inline-size]', className)}
+      className={cn('flex flex-col gap-8 [container-type:inline-size]', className)}
       noValidate
     >
-      {/* The apartment this request is about: a caption and one line between
-          two hairlines, set like the fields' own labels — context, not a
-          control. The hidden input carries it with the form. */}
-      {apartment && (
-        <div className={cn('border-y py-5', onBand ? 'border-band-fg/15' : 'border-line/15')}>
-          <p className={cn('label flex items-center gap-2.5', muted)}>
-            <span aria-hidden="true" className={cn('h-1.5 w-1.5 shrink-0', onBand ? 'bg-band-fg' : 'bg-accent')} />
-            {dict.inventory.common.leadContext}
-          </p>
-          <p className={cn('mt-2.5 text-pretty text-base leading-snug md:text-[1.0625rem]', fg)}>{typo(apartment)}</p>
-          <input type="hidden" name="apartment" value={apartment} />
+      {/* What this request is about — the apartment and/or the calculator's
+          line: a caption and one line between two hairlines, set like the
+          fields' own labels. Context, not a control. */}
+      {(apartment || calcLine) && (
+        <div className={cn('flex flex-col gap-4 border-y py-5', hairline)}>
+          {apartment && (
+            <div>
+              <p className={cn('label flex items-center gap-2.5', muted)}>
+                <span aria-hidden="true" className={cn('h-1.5 w-1.5 shrink-0', onBand ? 'bg-band-fg' : 'bg-accent')} />
+                {dict.inventory.common.leadContext}
+              </p>
+              <p className={cn('mt-2 text-pretty text-base leading-snug', fg)}>{typo(apartment)}</p>
+              <input type="hidden" name="apartment" value={apartment} />
+            </div>
+          )}
+          {calcLine && (
+            <div>
+              <p className={cn('label', muted)}>{dict.inventory.calculator.lead.caption}</p>
+              <p className={cn('mt-2 text-pretty text-sm leading-relaxed', fg)}>{typo(calcLine)}</p>
+            </div>
+          )}
         </div>
       )}
 
       <div className={pairCls}>
-        <div>
-          <label htmlFor={fid('name')} className={labelCls}>
-            {dict.form.name}
-          </label>
-          <input
-            id={fid('name')}
-            name="name"
-            type="text"
-            autoComplete="name"
-            placeholder={dict.form.namePlaceholder}
-            onChange={(e) => validName(e.target.value) && clearError('name')}
-            className={cn(fieldCls, errors.name && errField)}
-            aria-required="true"
-            aria-invalid={errors.name || undefined}
-            aria-describedby={errors.name ? fid('name-error') : undefined}
-          />
-          {error('name', dict.form.errors.name)}
-        </div>
         <div>
           <label htmlFor={fid('phone')} className={labelCls}>
             {dict.form.phone}
@@ -342,7 +376,7 @@ export function LeadForm({
             onChange={(e) => {
               const next = formatMoldovaPhone(e.target.value);
               setPhone(next);
-              if (validPhone(next)) clearError('phone');
+              if (isMoldovaPhone(next)) clearError('phone');
             }}
             placeholder={dict.form.phonePlaceholder}
             className={cn(fieldCls, 'tabular', errors.phone && errField)}
@@ -352,84 +386,53 @@ export function LeadForm({
           />
           {error('phone', dict.form.errors.phone)}
         </div>
+        <div>
+          <label htmlFor={fid('name')} className={labelCls}>
+            {dict.form.nameOptional}
+          </label>
+          <input
+            id={fid('name')}
+            name="name"
+            type="text"
+            autoComplete="name"
+            maxLength={80}
+            placeholder={dict.form.namePlaceholder}
+            className={fieldCls}
+          />
+        </div>
       </div>
 
-      {variant === 'lead' ? (
-        <>
-          <div>
-            <label htmlFor={fid('project')} className={labelCls}>
-              {dict.form.project}
-            </label>
-            <div className="relative">
-              <select
-                id={fid('project')}
-                name="project"
-                defaultValue={projectName}
-                className={cn(fieldCls, 'cursor-pointer appearance-none pr-10')}
-              >
-                <option value="" className={optionCls}>
-                  {dict.form.projectAny}
+      {isLead ? (
+        <div>
+          <label htmlFor={fid('project')} className={labelCls}>
+            {dict.form.project}
+          </label>
+          <div className="relative">
+            <select
+              id={fid('project')}
+              name="project"
+              defaultValue={projectName}
+              className={cn(fieldCls, 'cursor-pointer appearance-none pr-10')}
+            >
+              <option value="" className={optionCls}>
+                {dict.form.projectAny}
+              </option>
+              {projectNames.map((name) => (
+                <option key={name} value={name} className={optionCls}>
+                  {name}
                 </option>
-                {projects.map((p) => (
-                  <option key={p.slug} value={p.name[locale]} className={optionCls}>
-                    {p.name[locale]}
-                  </option>
-                ))}
-              </select>
-              <svg
-                viewBox="0 0 14 8"
-                fill="none"
-                aria-hidden="true"
-                className={cn('pointer-events-none absolute right-0 top-1/2 h-2 w-3.5 -translate-y-1/2', muted)}
-              >
-                <path d="M1 1l6 6 6-6" stroke="currentColor" strokeWidth="1.2" />
-              </svg>
-            </div>
-          </div>
-
-          <fieldset>
-            <legend className={labelCls}>{dict.form.contactMethod}</legend>
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {METHODS.map((m) => (
-                <label key={m} className="relative min-w-0 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="method"
-                    value={m}
-                    checked={method === m}
-                    onChange={() => setMethod(m)}
-                    className="peer sr-only"
-                  />
-                  <span
-                    className={cn(
-                      'label flex h-11 items-center justify-center border px-2',
-                      'transition-[background-color,border-color,color] duration-500 ease-premium',
-                      'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4',
-                      onBand
-                        ? 'peer-focus-visible:outline-band-fg border-band-fg/25 text-band-fg/80 hover:border-band-fg/60 hover:text-band-fg peer-checked:border-band-fg peer-checked:bg-band-fg peer-checked:text-band'
-                        : 'peer-focus-visible:outline-accent border-line/25 text-ink/80 hover:border-line/60 hover:text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas',
-                    )}
-                  >
-                    {dict.form.methods[m]}
-                  </span>
-                </label>
               ))}
-            </div>
-          </fieldset>
-
-          <div>
-            <label htmlFor={fid('comment')} className={labelCls}>
-              {dict.form.comment}
-            </label>
-            <textarea
-              id={fid('comment')}
-              name="comment"
-              rows={3}
-              placeholder={dict.form.commentPlaceholder}
-              className={cn(fieldCls, 'resize-none leading-relaxed')}
-            />
+            </select>
+            <svg
+              viewBox="0 0 14 8"
+              fill="none"
+              aria-hidden="true"
+              className={cn('pointer-events-none absolute right-0 top-1/2 h-2 w-3.5 -translate-y-1/2', muted)}
+            >
+              <path d="M1 1l6 6 6-6" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
           </div>
-        </>
+        </div>
       ) : (
         <>
           <div className={pairCls}>
@@ -437,13 +440,23 @@ export function LeadForm({
               <label htmlFor={fid('email')} className={labelCls}>
                 {dict.form.emailOptional}
               </label>
-              <input id={fid('email')} name="email" type="email" autoComplete="email" className={fieldCls} />
+              <input
+                id={fid('email')}
+                name="email"
+                type="email"
+                autoComplete="email"
+                onChange={(e) => validEmail(e.target.value) && clearError('email')}
+                className={cn(fieldCls, errors.email && errField)}
+                aria-invalid={errors.email || undefined}
+                aria-describedby={errors.email ? fid('email-error') : undefined}
+              />
+              {error('email', dict.form.errors.email)}
             </div>
             <div>
               <label htmlFor={fid('subject')} className={labelCls}>
                 {dict.form.subject}
               </label>
-              <input id={fid('subject')} name="subject" type="text" className={fieldCls} />
+              <input id={fid('subject')} name="subject" type="text" maxLength={160} className={fieldCls} />
             </div>
           </div>
           <div>
@@ -454,6 +467,7 @@ export function LeadForm({
               id={fid('message')}
               name="message"
               rows={4}
+              maxLength={2000}
               placeholder={dict.form.commentPlaceholder}
               className={cn(fieldCls, 'resize-none leading-relaxed')}
             />
@@ -484,7 +498,7 @@ export function LeadForm({
               }}
               className={cn(
                 'peer h-5 w-5 cursor-pointer appearance-none rounded-none border bg-transparent',
-                'transition-[background-color,border-color] duration-500 ease-premium focus-visible:outline-offset-2',
+                'transition-[background-color,border-color] duration-300 ease-premium focus-visible:outline-offset-2',
                 onBand
                   ? 'checked:border-band-fg checked:bg-band-fg focus-visible:outline-band-fg'
                   : 'checked:border-accent checked:bg-accent',
@@ -492,8 +506,11 @@ export function LeadForm({
                   ? onBand
                     ? 'border-danger-band'
                     : 'border-danger'
-                  : onBand ? 'border-band-fg/50 hover:border-band-fg' : 'border-line/60 hover:border-ink',
+                  : onBand
+                    ? 'border-band-fg/60 hover:border-band-fg'
+                    : 'border-line/60 hover:border-ink',
               )}
+              aria-required="true"
               aria-invalid={errors.consent || undefined}
               aria-describedby={errors.consent ? fid('consent-error') : undefined}
             />
@@ -502,7 +519,7 @@ export function LeadForm({
               fill="none"
               aria-hidden="true"
               className={cn(
-                'pointer-events-none absolute inset-0 m-auto h-2.5 w-3 opacity-0 transition-opacity duration-300 peer-checked:opacity-100',
+                'pointer-events-none absolute inset-0 m-auto h-2.5 w-3 opacity-0 transition-opacity duration-200 peer-checked:opacity-100',
                 onBand ? 'text-band' : 'text-on-accent',
               )}
             >
@@ -511,7 +528,7 @@ export function LeadForm({
           </span>
           <span className="text-pretty">
             {/* The word before the link travels with it, so the sentence
-                never ends a line on "и" / "și" with the policy below. */}
+                never ends a line on "с" / "conform" with the policy below. */}
             {consentParts ? (
               <>
                 {typo(consentParts[0]).replace(/\s+$/, NBSP)}
@@ -540,19 +557,44 @@ export function LeadForm({
         </p>
       )}
 
-      <Button
-        type="submit"
-        variant={onBand ? 'inverse' : 'primary'}
-        size="lg"
-        arrow={!submitting}
-        disabled={submitting}
-        aria-busy={submitting || undefined}
-        className="w-full"
-      >
-        {submitting
-          ? dict.form.submitting
-          : (submitLabel ?? (variant === 'lead' ? dict.form.submit : dict.form.submitContact))}
-      </Button>
+      <div className="flex flex-col gap-4">
+        <Button
+          type="submit"
+          variant={onBand ? 'inverse' : 'primary'}
+          size="lg"
+          arrow={!submitting}
+          disabled={submitting}
+          aria-busy={submitting || undefined}
+          aria-describedby={offline ? fid('offline') : undefined}
+          className="w-full"
+        >
+          {submitting ? dict.form.submitting : (submitLabel ?? (isLead ? dict.form.submit : dict.form.submitContact))}
+        </Button>
+
+        {/* Static build only. Before any attempt: a quiet note, so nobody is
+            misled before typing. After a valid submit: the same live region
+            states that nothing was sent (re-keyed, so a repeat is announced
+            again) and gives the number to call instead. */}
+        {offline && (
+          <div id={fid('offline')} role="status" aria-atomic="true">
+            {blocked ? (
+              <p key={offlineAttempts} className={cn('flex items-start gap-2.5 text-base leading-relaxed', fg)}>
+                <span
+                  aria-hidden="true"
+                  className={cn('mt-[0.55em] h-1.5 w-1.5 shrink-0', onBand ? 'bg-band-fg' : 'bg-accent')}
+                />
+                <span className="text-pretty">
+                  {typo(dict.form.offlineStatus)} {salesLink}.
+                </span>
+              </p>
+            ) : (
+              <p className={cn('text-pretty text-sm leading-relaxed', muted)}>
+                {typo(dict.form.offlineNote)} {salesLink}.
+              </p>
+            )}
+          </div>
+        )}
+      </div>
     </form>
   );
 }

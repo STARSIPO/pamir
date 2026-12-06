@@ -14,8 +14,10 @@ const config: Config = {
   // clamp() gutter reads calmer than Tailwind's stepped breakpoint widths.
   corePlugins: { container: false },
   theme: {
-    // Architectural geometry: square corners everywhere. `full` stays for dots
-    // and the odd round control.
+    // Architectural geometry: square corners everywhere. `full` stays for the
+    // pill buttons, the plan filter chips, the header call button, the
+    // «Смотреть» cursor bubble, the first screen's dot and the soft brass glows;
+    // form and selector controls, frames and pictures stay square.
     borderRadius: {
       none: '0',
       DEFAULT: '0',
@@ -39,6 +41,8 @@ const config: Config = {
           strong: rgb('--accent-strong'),
         },
         'on-accent': rgb('--on-accent'),
+        // Button fill: the brand green in the green theme, ink in the others.
+        cta: { DEFAULT: rgb('--cta'), fg: rgb('--cta-fg'), hover: rgb('--cta-hover'), 'fg-hover': rgb('--cta-fg-hover') },
         band: { DEFAULT: rgb('--band'), fg: rgb('--band-fg'), muted: rgb('--band-muted') },
         // Field errors: `danger` on canvas / canvas-alt / surface, `danger-band`
         // on the contrast band. Both hold AA (≥4.5:1) in every theme.
@@ -58,27 +62,30 @@ const config: Config = {
         display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        // One display ramp, five steps. Light weights at large sizes carry the
-        // architectural tone; tracking tightens as size grows.
-        hero: ['clamp(3rem, 8.6vw, 9.5rem)', { lineHeight: '0.92', letterSpacing: '-0.045em' }],
-        'display-xl': ['clamp(2.5rem, 6vw, 6.25rem)', { lineHeight: '0.96', letterSpacing: '-0.04em' }],
-        'display-lg': ['clamp(2.125rem, 4.2vw, 4.5rem)', { lineHeight: '1', letterSpacing: '-0.035em' }],
-        'display-md': ['clamp(1.625rem, 2.6vw, 2.75rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
-        'display-sm': ['clamp(1.25rem, 1.7vw, 1.625rem)', { lineHeight: '1.2', letterSpacing: '-0.015em' }],
-        lead: ['clamp(1.0625rem, 1.3vw, 1.3125rem)', { lineHeight: '1.6', letterSpacing: '-0.005em' }],
-        label: ['0.72rem', { lineHeight: '1.2', letterSpacing: '0.16em' }],
+        // One display ramp for the serif (Cormorant Garamond). A serif with a
+        // small x-height reads a size smaller than a grotesk, so the ramp is
+        // larger than the 2026-09 one; tracking stays near zero (serifs need
+        // far less tightening than Inter Tight did).
+        hero: ['clamp(3.25rem, 1.4rem + 6.6vw, 9.75rem)', { lineHeight: '0.92', letterSpacing: '-0.022em' }],
+        'display-xl': ['clamp(2.75rem, 1.4rem + 4.6vw, 7rem)', { lineHeight: '0.96', letterSpacing: '-0.018em' }],
+        'display-lg': ['clamp(2.375rem, 1.35rem + 3.3vw, 5.25rem)', { lineHeight: '1', letterSpacing: '-0.015em' }],
+        'display-md': ['clamp(1.875rem, 1.2rem + 1.9vw, 3.125rem)', { lineHeight: '1.06', letterSpacing: '-0.01em' }],
+        'display-sm': ['clamp(1.5rem, 1.18rem + 0.85vw, 1.9375rem)', { lineHeight: '1.16', letterSpacing: '-0.004em' }],
+        lead: ['clamp(1.0625rem, 0.96rem + 0.32vw, 1.25rem)', { lineHeight: '1.68', letterSpacing: '0' }],
+        label: ['0.8125rem', { lineHeight: '1.4', letterSpacing: '0.01em' }],
         // Legacy alias.
-        'display-2xl': ['clamp(3rem, 8.6vw, 9.5rem)', { lineHeight: '0.92', letterSpacing: '-0.045em' }],
+        'display-2xl': ['clamp(3.25rem, 1.4rem + 6.6vw, 9.75rem)', { lineHeight: '0.92', letterSpacing: '-0.022em' }],
       },
       spacing: {
-        // Vertical rhythm between sections, and the grid gutter.
-        section: 'clamp(4.5rem, 8.5vw, 8.5rem)',
-        'section-sm': 'clamp(3.5rem, 6vw, 6rem)',
+        // Vertical rhythm between sections, and the grid gutter. More air
+        // than 2026-09: the premium chapters breathe.
+        section: 'clamp(4.75rem, 9vw, 9.5rem)',
+        'section-sm': 'clamp(3.5rem, 6vw, 6.25rem)',
         gutter: 'clamp(1rem, 2.2vw, 2.25rem)',
         header: 'var(--header-h)',
       },
       letterSpacing: {
-        label: '0.16em',
+        label: '0.01em',
       },
       maxWidth: {
         prose: '64ch',
@@ -99,19 +106,26 @@ const config: Config = {
         1200: '1200ms',
         1600: '1600ms',
       },
+      // Motion is short and quiet: arrivals ≤0.6s over ≤16px, the hero photo
+      // settles from a barely visible 3% zoom. Reduced motion flattens all of
+      // it (globals.css), and nothing is gated on an animation finishing.
       keyframes: {
         // Transform-only so content is NEVER gated on the animation completing.
         'fade-up': {
-          from: { transform: 'translateY(24px)' },
+          from: { transform: 'translateY(12px)' },
           to: { transform: 'translateY(0)' },
         },
         'hero-in': {
-          from: { opacity: '0', transform: 'translateY(28px)' },
+          from: { opacity: '0', transform: 'translateY(16px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
         'hero-zoom': {
-          from: { transform: 'scale(1.08)' },
+          from: { transform: 'scale(1.12)' },
           to: { transform: 'scale(1)' },
+        },
+        'fade-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
         },
         'line-in': {
           from: { transform: 'scaleX(0)' },
@@ -119,10 +133,11 @@ const config: Config = {
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both',
-        'hero-in': 'hero-in 1s cubic-bezier(0.22,1,0.36,1) both',
-        'hero-zoom': 'hero-zoom 2.4s cubic-bezier(0.22,1,0.36,1) both',
-        'line-in': 'line-in 1.2s cubic-bezier(0.65,0,0.35,1) both',
+        'fade-up': 'fade-up 0.4s cubic-bezier(0.22,1,0.36,1) both',
+        'hero-in': 'hero-in 0.6s cubic-bezier(0.22,1,0.36,1) both',
+        'hero-zoom': 'hero-zoom 2.6s cubic-bezier(0.22,1,0.36,1) both',
+        'fade-in': 'fade-in 1.2s cubic-bezier(0.22,1,0.36,1) both',
+        'line-in': 'line-in 0.6s cubic-bezier(0.65,0,0.35,1) both',
       },
     },
   },

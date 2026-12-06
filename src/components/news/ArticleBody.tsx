@@ -38,7 +38,7 @@ function Block({ block: b, locale, dict }: { block: NewsBlock; locale: Locale; d
     case 'paragraph':
       return <p className={cn(PROSE, 'text-pretty text-[1.0625rem] leading-[1.75] text-ink/90 md:text-lead')}>{typo(b.text[locale])}</p>;
     case 'heading':
-      return <h2 className={cn(PROSE, 'mt-6 font-display text-display-sm font-light text-balance text-ink md:text-display-md')}>{typo(b.text[locale])}</h2>;
+      return <h2 className={cn(PROSE, 'mt-6 font-display text-display-sm font-normal text-balance text-ink md:text-display-md')}>{typo(b.text[locale])}</h2>;
     case 'image':
       return (
         <figure className={cn('w-full', b.wide ? '' : PROSE)}>
@@ -70,7 +70,7 @@ function Block({ block: b, locale, dict }: { block: NewsBlock; locale: Locale; d
     case 'quote':
       return (
         <blockquote className={cn(PROSE, 'border-l border-accent pl-6 md:pl-8')}>
-          <p className="font-display text-display-sm font-light text-balance text-ink md:text-display-md">{typo(b.text[locale])}</p>
+          <p className="font-display text-display-sm font-normal text-balance text-ink md:text-display-md">{typo(b.text[locale])}</p>
           {b.cite && <footer className="label mt-4 text-muted">{b.cite[locale]}</footer>}
         </blockquote>
       );
@@ -81,7 +81,7 @@ function Block({ block: b, locale, dict }: { block: NewsBlock; locale: Locale; d
         <Tag role="list" className={cn(PROSE, 'border-b border-line/15')}>
           {b.items.map((it, k) => (
             <li key={k} className="flex gap-5 border-t border-line/15 py-4 text-[1.0625rem] leading-relaxed text-ink/90">
-              <span aria-hidden="true" className="label tabular pt-1.5 text-muted">
+              <span aria-hidden="true" className="w-6 shrink-0 pt-0.5 font-display text-[1.25rem] italic leading-none tabular text-accent">
                 {b.ordered ? String(k + 1).padStart(2, '0') : '—'}
               </span>
               <span className="text-pretty">{typo(it[locale])}</span>
@@ -96,11 +96,11 @@ function Block({ block: b, locale, dict }: { block: NewsBlock; locale: Locale; d
           ? `https://www.youtube-nocookie.com/embed/${b.src}`
           : b.provider === 'vimeo'
             ? `https://player.vimeo.com/video/${b.src}`
-            : b.src;
+            : asset(b.src); // a plain <video> gets no basePath, unlike next/image
       return (
         <figure className={cn(PROSE, 'relative aspect-video bg-canvas-alt')}>
           {b.provider === 'file' ? (
-            <video controls preload="none" poster={b.poster} className="absolute inset-0 h-full w-full" src={src} aria-label={b.title[locale]} />
+            <video controls preload="none" poster={b.poster ? asset(b.poster) : undefined} className="absolute inset-0 h-full w-full" src={src} aria-label={b.title[locale]} />
           ) : (
             <iframe title={b.title[locale]} src={src} loading="lazy" allow="fullscreen; picture-in-picture" className="absolute inset-0 h-full w-full" />
           )}
@@ -111,11 +111,20 @@ function Block({ block: b, locale, dict }: { block: NewsBlock; locale: Locale; d
       const p = getProject(b.slug);
       if (!p) return null;
       return (
-        <Link href={routes.project(locale, p.slug)} className={cn(PROSE, 'group grid grid-cols-[7rem_1fr] items-center gap-5 border border-line/15 p-4 transition-colors duration-500 ease-premium hover:border-accent/60 sm:grid-cols-[10rem_1fr] sm:gap-8')}>
-          <Media src={p.cover} alt="" aspect="4 / 3" sizes="10rem" position={p.coverPosition} zoom />
+        // Stacked on phones: beside a thumbnail the text cell is too narrow for the arrow label.
+        <Link href={routes.project(locale, p.slug)} className={cn(PROSE, 'group grid grid-cols-1 gap-5 border border-line/15 p-4 transition-colors duration-500 ease-premium hover:border-accent/60 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-8')}>
+          <Media
+            src={p.cover}
+            alt=""
+            aspect="4 / 3"
+            sizes="(max-width: 639px) 92vw, 10rem"
+            position={p.coverPosition}
+            caption={p.coverKind === 'render' ? dict.news.common.render : undefined}
+            zoom
+          />
           <span>
             <span className="label text-muted">{p.district[locale]}</span>
-            <span className="mt-2 block font-display text-display-sm font-light text-ink">{p.name[locale]}</span>
+            <span className="mt-2 block font-display text-display-sm font-normal text-ink">{p.name[locale]}</span>
             {b.text && <span className="mt-2 block text-sm text-muted">{typo(b.text[locale])}</span>}
             <ArrowLabel className="mt-3 text-ink">{dict.news.common.viewProject}</ArrowLabel>
           </span>

@@ -11,7 +11,7 @@ export const calculatorRo: typeof calculatorRu = {
 
   context: 'Pentru apartamentul nr. {n}',
   contextChanged: 'Parametrii au fost modificați',
-  contextReset: 'Revino la apartamentul nr. {n}',
+  contextReset: 'Reveniți la apartamentul nr. {n}',
 
   fields: {
     project: 'Proiectul',
@@ -43,22 +43,22 @@ export const calculatorRo: typeof calculatorRu = {
     apartmentPrice: 'Costul apartamentului',
     parking: 'Loc de parcare',
     total: 'Total',
-    installmentTeaser: 'În rate — ≈ {m} / lună',
+    installmentTeaser: 'Exemplu de plată în rate: ≈ {m} / lună',
     installmentTeaserHint: 'avans {d}% · {t} luni',
-    toInstallment: 'Calculează plata în rate',
-    lead: 'Lasă o cerere',
+    toInstallment: 'Calculați plata în rate',
+    lead: 'Lăsați o cerere',
   },
 
   installment: {
     price: 'Costul',
     fromEstimate: 'Din calculul costului',
-    resetPrice: 'Revino la {v}',
+    resetPrice: 'Reveniți la {v}',
     downPayment: 'Avansul',
     downModeLabel: 'Avans în procente sau în euro',
     downModes: { percent: '%', amount: '€' },
     term: 'Termenul',
     months: 'luni',
-    back: 'Modifică parametrii apartamentului',
+    back: 'Modificați parametrii apartamentului',
   },
 
   installmentResult: {
@@ -70,10 +70,10 @@ export const calculatorRo: typeof calculatorRu = {
     perMonth: '/ lună',
     totalPaid: 'Total de plată',
     overpay: 'Plată suplimentară',
-    interestFree: 'Fără dobândă — plata în rate de la dezvoltator',
+    interestFree: 'În exemplu — fără dobândă',
     rate: 'Dobândă {r}% pe an',
   },
-  installmentNote: 'Calculul este orientativ, condițiile finale se precizează cu managerul.',
+  installmentNote: 'Acesta este un exemplu de calcul. Dacă plata în rate este posibilă și în ce condiții, aflați de la manager.',
 
   lead: {
     caption: 'Calcul din calculator',

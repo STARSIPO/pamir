@@ -11,9 +11,9 @@
  * What the bodies may say: project facts only as src/content/projects.ts
  * states them (unconfirmed values stay "уточняется"), site features that
  * exist in this repo, and general information phrased as general (typical
- * construction stages, documents a bank usually asks for). No numbers,
- * prices, deadlines, progress reports, banks, rates or invented quotes; the
- * two quotes are lines of the site's own copy (hero title, quality title).
+ * construction stages). No numbers, prices, deadlines, progress reports,
+ * banks, rates, mortgage or instalment offers, or invented quotes; the one
+ * quote is a line of the site's own copy (the quality title).
  *
  * Images are the developer's own renders/photos (see docs/IMAGE-CREDITS.md)
  * and, where marked `illustration`, licensed stock used as atmosphere only.
@@ -75,7 +75,7 @@ export const newsArticles: NewsArticle[] = [
         type: 'paragraph',
         text: {
           ru: 'В разделе «Проекты» собраны все жилые комплексы компании — строящиеся и сданные, с фильтром по статусу. На странице проекта — описание, преимущества и расположение на карте с кнопкой «Построить маршрут», а у строящихся проектов — ещё и типы квартир. Новости, связанные с проектом, выводятся прямо на его странице.',
-          ro: 'În secțiunea „Proiecte” sunt adunate toate complexele rezidențiale ale companiei — în construcție și finalizate, cu filtru după status. Pe pagina proiectului găsiți descrierea, avantajele și amplasarea pe hartă cu butonul „Trasează ruta”, iar la proiectele în construcție — și tipurile de apartamente. Noutățile legate de proiect apar direct pe pagina lui.',
+          ro: 'În secțiunea „Proiecte” sunt adunate toate complexele rezidențiale ale companiei — în construcție și finalizate, cu filtru după status. Pe pagina proiectului găsiți descrierea, avantajele și amplasarea pe hartă cu butonul „Vedeți traseul”, iar la proiectele în construcție — și tipurile de apartamente. Noutățile legate de proiect apar direct pe pagina lui.',
         },
       },
       { type: 'gallery', images: [IMG.botanicParkFacade, IMG.bs2Block2] },
@@ -210,7 +210,6 @@ export const newsArticles: NewsArticle[] = [
           { ru: 'Закрытый двор с детской площадкой', ro: 'Curte închisă cu loc de joacă' },
           { ru: 'Видеонаблюдение', ro: 'Supraveghere video' },
           { ru: 'Сейсмостойкие конструкции', ro: 'Structuri antiseismice' },
-          { ru: 'Покупка в ипотеку, в том числе по программе Prima Casă', ro: 'Achiziție în ipotecă, inclusiv prin programul Prima Casă' },
         ],
       },
       {
@@ -469,119 +468,6 @@ export const newsArticles: NewsArticle[] = [
     demo: true,
   },
   {
-    id: 'n-2026-05-20-mortgage',
-    slug: 'ipoteca-si-prima-casa',
-    title: { ru: 'Ипотека и Prima Casă: с чего начать', ro: 'Ipoteca și Prima Casă: de unde să începeți' },
-    subtitle: { ru: 'Короткий путеводитель для покупателя квартиры.', ro: 'Un scurt ghid pentru cumpărătorul de apartament.' },
-    description: {
-      ru: 'Какие документы подготовить и какие вопросы задать банку и отделу продаж до выбора квартиры.',
-      ro: 'Ce documente să pregătiți și ce întrebări să adresați băncii și departamentului de vânzări înainte de a alege apartamentul.',
-    },
-    content: [
-      {
-        type: 'paragraph',
-        text: {
-          ru: 'Квартиру в новостройке не обязательно оплачивать сразу всей суммой. Обычно рассматривают два пути: банковскую ипотеку — в том числе по государственной программе Prima Casă — или рассрочку от застройщика. Разберём, с чего начать, какие документы обычно нужны и о чём спросить заранее.',
-          ro: 'Apartamentul într-un bloc nou nu trebuie neapărat achitat dintr-odată. De obicei se iau în calcul două căi: ipoteca bancară — inclusiv prin programul de stat Prima Casă — sau plata în rate de la dezvoltator. Vă explicăm de unde să începeți, ce documente sunt necesare de obicei și ce să întrebați din timp.',
-        },
-      },
-      {
-        type: 'list',
-        items: [
-          {
-            ru: 'Ипотека. Банк кредитует покупку, квартира становится залогом. Первый взнос, ставку и срок определяет банк. Ипотеку можно оформить и по государственной программе Prima Casă: кто может в ней участвовать и на каких условиях, определяют правила программы и банк.',
-            ro: 'Ipoteca. Banca finanțează achiziția, iar apartamentul devine gaj. Avansul, dobânda și termenul le stabilește banca. Ipoteca poate fi obținută și prin programul de stat Prima Casă: cine poate participa și în ce condiții stabilesc regulile programului și banca.',
-          },
-          {
-            ru: 'Рассрочка от застройщика. Оплата частями по графику; первый взнос и срок обсуждаются с отделом продаж.',
-            ro: 'Plata în rate de la dezvoltator. Achitarea în tranșe, după un grafic; avansul și termenul se discută cu departamentul de vânzări.',
-          },
-        ],
-      },
-      { type: 'heading', text: { ru: 'Как обычно выглядит путь', ro: 'Cum arată de obicei parcursul' } },
-      {
-        type: 'list',
-        ordered: true,
-        items: [
-          {
-            ru: 'Покупатель оценивает бюджет: какую сумму он готов внести сразу и какой ежемесячный платёж для него комфортен.',
-            ro: 'Cumpărătorul își evaluează bugetul: ce sumă poate achita din start și ce plată lunară îi este comodă.',
-          },
-          {
-            ru: 'В банке узнают, на какую сумму кредита можно рассчитывать и подходит ли покупатель под условия Prima Casă.',
-            ro: 'La bancă se află ce sumă de credit se poate obține și dacă cumpărătorul întrunește condițiile programului Prima Casă.',
-          },
-          {
-            ru: 'Выбирают квартиру и обсуждают способ оплаты с отделом продаж.',
-            ro: 'Se alege apartamentul și se discută modul de plată cu departamentul de vânzări.',
-          },
-          {
-            ru: 'Собирают документы и подают заявку в банк.',
-            ro: 'Se adună documentele și se depune cererea la bancă.',
-          },
-        ],
-      },
-      {
-        type: 'image',
-        image: {
-          src: '/photos/hero-residential.jpg',
-          alt: {
-            ru: 'Фасад жилого дома с остеклёнными балконами на фоне вечернего неба',
-            ro: 'Fațada unui bloc locativ cu balcoane vitrate pe fundalul cerului de seară',
-          },
-          caption: { ru: 'Иллюстрация, не объект Pamir Construct', ro: 'Ilustrație, nu este un obiect Pamir Construct' },
-          kind: 'illustration',
-          width: 2560,
-          height: 1708,
-        },
-      },
-      { type: 'heading', text: { ru: 'Документы и вопросы к банку', ro: 'Documentele și întrebările pentru bancă' } },
-      {
-        type: 'paragraph',
-        text: {
-          ru: 'Обычно банк просит удостоверение личности и подтверждение доходов — например, справку с места работы, а супружеские пары — ещё и свидетельство о браке. Документы по квартире и сделке готовит застройщик. Точный перечень зависит от банка, программы и вашей ситуации — уточняйте условия в банке. Перед подачей заявки полезно задать несколько вопросов:',
-          ro: 'De obicei banca solicită buletinul de identitate și confirmarea veniturilor — de exemplu, certificatul de salariu, iar cuplurilor căsătorite — și certificatul de căsătorie. Documentele privind apartamentul și tranzacția le pregătește dezvoltatorul. Lista exactă depinde de bancă, de program și de situația dvs. — precizați condițiile la bancă. Înainte de a depune cererea, merită să puneți câteva întrebări:',
-        },
-      },
-      {
-        type: 'list',
-        items: [
-          { ru: 'Какой минимальный первый взнос?', ro: 'Care este avansul minim?' },
-          { ru: 'Ставка фиксированная или плавающая и от чего она зависит?', ro: 'Dobânda este fixă sau variabilă și de ce depinde?' },
-          { ru: 'Какие есть дополнительные расходы: страхование, оценка, комиссии?', ro: 'Ce cheltuieli suplimentare există: asigurare, evaluare, comisioane?' },
-          { ru: 'Можно ли погасить кредит досрочно и на каких условиях?', ro: 'Se poate rambursa creditul anticipat și în ce condiții?' },
-          { ru: 'Кредитует ли банк покупку квартиры в строящемся доме?', ro: 'Finanțează banca procurarea unui apartament într-un bloc în construcție?' },
-        ],
-      },
-      {
-        type: 'paragraph',
-        text: {
-          ru: 'Калькулятор на страницах проектов Botanic Star 2 (блоки 3 и 4) и Eco House показывает, как устроен расчёт стоимости квартиры и ежемесячного платежа в рассрочку. Цены в калькуляторе сейчас демонстрационные — актуальную стоимость и условия рассрочки сообщает менеджер. Отдел продаж Pamir Construct помогает с оформлением ипотеки, в том числе по программе Prima Casă, и со сбором документов.',
-          ro: 'Calculatorul de pe paginile proiectelor Botanic Star 2 (blocurile 3 și 4) și Eco House arată cum funcționează calculul costului apartamentului și al plății lunare în rate. Prețurile din calculator sunt deocamdată demonstrative — costul actual și condițiile plății în rate le comunică managerul. Departamentul de vânzări Pamir Construct vă ajută cu perfectarea ipotecii, inclusiv prin programul Prima Casă, și cu colectarea documentelor.',
-        },
-      },
-      {
-        type: 'paragraph',
-        text: {
-          ru: 'Это общая информация, а не финансовая консультация: условия кредита и решение по заявке принимает банк.',
-          ro: 'Aceasta este o informație generală, nu o consultanță financiară: condițiile creditului și decizia privind cererea le stabilește banca.',
-        },
-      },
-    ],
-    date: '2026-05-20',
-    category: 'company',
-    coverImage: {
-      src: '/photos/interior-living.jpg',
-      alt: { ru: 'Интерьер гостиной, иллюстрация', ro: 'Interior de living, ilustrație' },
-      kind: 'illustration',
-      width: 1800,
-      height: 1200,
-    },
-    images: [],
-    status: 'published',
-    demo: true,
-  },
-  {
     id: 'n-2025-10-14-city',
     slug: 'la-multi-ani-chisinau',
     title: { ru: 'С днём города, Кишинёв!', ro: 'La mulți ani, Chișinău!' },
@@ -653,11 +539,6 @@ export const newsArticles: NewsArticle[] = [
             height: 1512,
           },
         ],
-      },
-      {
-        type: 'quote',
-        text: { ru: 'Строим пространство для жизни', ro: 'Construim spațiul pentru viață' },
-        cite: { ru: 'Pamir Construct', ro: 'Pamir Construct' },
       },
       {
         type: 'paragraph',

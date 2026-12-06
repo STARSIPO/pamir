@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/Button';
 import { formatEUR } from '../format';
 import { ComplexScheme2D, type ComplexSchemeLabels } from './ComplexScheme2D';
 import { ComplexLegend } from './ComplexDrawing';
+import { barTone } from './StatusLegend';
+import { StatusMark } from '../apartment/ApartmentStatus';
 import { FloorInfoBar } from './FloorInfoBar';
 import { counted, fill } from './FloorFormat';
 
@@ -220,7 +222,7 @@ export function BuildingStep({
                     {pad(buildings.indexOf(shown) + 1)} / {pad(buildings.length)}
                   </span>
                 </p>
-                <h2 className="mt-5 font-display text-display-md font-light text-balance">{shown.name[locale]}</h2>
+                <h2 className="mt-5 font-display text-display-md font-normal text-balance">{shown.name[locale]}</h2>
                 <BuildingFacts building={shown} stats={buildingStats[shown.id]} common={common} t={t} roomsText={roomsText} />
                 <StatusLine stats={buildingStats[shown.id]} common={common} />
                 <Price value={priceFrom(buildingStats[shown.id])} label={t.priceLabel} note={priceDemo ? common.priceNote : null} soldOut={t.soldOut} />
@@ -237,7 +239,7 @@ export function BuildingStep({
             ) : (
               <div className="cx-swap">
                 <p className="label text-muted">{t.complex}</p>
-                <h2 className="mt-5 font-display text-display-md font-light text-balance">{projectName}</h2>
+                <h2 className="mt-5 font-display text-display-md font-normal text-balance">{projectName}</h2>
                 <dl className="mt-8 border-b border-line/15">
                   <Row label={t.buildingsCount} value={String(buildings.length)} />
                   <Row label={t.availableLabel} value={`${totalStats.available} ${t.of} ${totalStats.total}`} />
@@ -259,7 +261,7 @@ export function BuildingStep({
           selects the building on the scheme. */}
       <div className="mt-16 md:mt-24">
         <div className="flex items-center gap-4">
-          <h2 className="label shrink-0 text-muted">{t.listTitle}</h2>
+          <h2 className="kicker shrink-0 text-muted">{t.listTitle}</h2>
           <span aria-hidden="true" className="h-px flex-1 bg-line/15" />
         </div>
         <ul className="mt-8 grid gap-12 md:grid-cols-2 md:gap-gutter">
@@ -288,12 +290,18 @@ export function BuildingStep({
                 >
                   <span className="label flex items-center justify-between gap-4 text-muted">
                     <span className="tabular">{pad(i + 1)}</span>
-                    <span className={cn('flex items-center gap-2.5 transition-opacity duration-300', on ? 'opacity-100' : 'opacity-0')}>
+                    {/* Visual only: aria-pressed already states the selection,
+                        and an opacity fade does not take the word out of the
+                        button's accessible name. */}
+                    <span
+                      aria-hidden="true"
+                      className={cn('flex items-center gap-2.5 transition-opacity duration-300', on ? 'opacity-100' : 'opacity-0')}
+                    >
                       <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
                       {t.selected}
                     </span>
                   </span>
-                  <span className="mt-4 block font-display text-display-md font-light transition-colors duration-300 group-hover:text-accent-strong">
+                  <span className="mt-4 block font-display text-display-md font-normal transition-colors duration-300 group-hover:text-accent-strong">
                     {b.name[locale]}
                   </span>
                   <span className="mt-6 grid grid-cols-3 gap-4 border-t border-line/15 pt-4">
@@ -367,7 +375,7 @@ function BarSummary({
           {building.name[locale]} · <span className="tabular">{counted(t.bar.floors, building.floorsCount, locale)}</span>
         </span>
       </p>
-      <p className="mt-2 font-display text-display-sm font-light tabular">
+      <p className="mt-2 font-display text-display-sm font-normal tabular">
         {stats.available > 0 ? fill(t.bar.available, { available: stats.available, total: stats.total }) : t.soldOut}
       </p>
       {stats.priceFrom !== null && (
@@ -412,22 +420,24 @@ function BuildingFacts({
 
 /** Available / reserved / sold as one thin proportional line and a quiet key. */
 function StatusLine({ stats, common }: { stats: AvailabilityStats; common: Common }) {
+  // Shape-coded as on the floor list and the plans: solid, dashed / hatched,
+  // hairline — never colour alone.
   const parts = [
-    { key: 'available', n: stats.available, bar: 'bg-accent', dot: 'bg-accent' },
-    { key: 'reserved', n: stats.reserved, bar: 'bg-ink/35', dot: 'bg-ink/35' },
-    { key: 'sold', n: stats.sold, bar: 'bg-ink/10', dot: 'bg-ink/15' },
+    { key: 'available', n: stats.available },
+    { key: 'reserved', n: stats.reserved },
+    { key: 'sold', n: stats.sold },
   ] as const;
   return (
     <div className="mt-6">
-      <div aria-hidden="true" className="flex h-[3px] w-full gap-px">
+      <div aria-hidden="true" className="flex h-[3px] w-full items-end gap-px">
         {parts.map((p) =>
-          p.n > 0 ? <span key={p.key} className={p.bar} style={{ flexGrow: p.n, flexBasis: 0 }} /> : null,
+          p.n > 0 ? <span key={p.key} className={barTone[p.key]} style={{ flexGrow: p.n, flexBasis: 0 }} /> : null,
         )}
       </div>
       <ul className="label mt-3 flex flex-wrap gap-x-5 gap-y-2 text-muted">
         {parts.map((p) => (
           <li key={p.key} className="flex items-center gap-2">
-            <span aria-hidden="true" className={cn('h-1.5 w-1.5', p.dot)} />
+            <StatusMark status={p.key} />
             {common.statusPlural[p.key]} <span className="tabular text-ink">{p.n}</span>
           </li>
         ))}
@@ -440,7 +450,7 @@ function Price({ value, label, note, soldOut }: { value: string | null; label: s
   return (
     <div className="mt-8">
       <p className="label text-muted">{label}</p>
-      <p className="mt-3 font-display text-display-md font-light tabular text-ink">{value ?? soldOut}</p>
+      <p className="mt-3 font-display text-display-md font-normal tabular text-ink">{value ?? soldOut}</p>
       {note && value && <p className="mt-3 text-pretty text-sm leading-relaxed text-muted">{typo(note)}</p>}
     </div>
   );

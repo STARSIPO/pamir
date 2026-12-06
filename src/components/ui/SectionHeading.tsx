@@ -4,26 +4,27 @@ import { Reveal } from './Reveal';
 
 /**
  * Line measure per size, in `ch` of the heading's own display size (so it
- * scales with the clamp()). Roughly 17–21 characters a line: a headline sets
+ * scales with the clamp()). Roughly 17–24 characters a line: a headline sets
  * in two or three balanced lines, never one word per line.
  */
 const measure = {
-  xl: 'lg:max-w-[16ch] xl:max-w-[18ch]',
-  lg: 'lg:max-w-[20ch]',
-  md: 'lg:max-w-[24ch]',
+  xl: 'lg:max-w-[18ch]',
+  lg: 'lg:max-w-[22ch]',
+  md: 'lg:max-w-[26ch]',
 } as const;
 
 /**
  * Section opener used across the site.
  *
- *   02 — ПРОЕКТЫ ─────────────────────────────────────────   (label + hairline)
- *
+ *   02 — Проекты ─────────────────────────────────────────   (label + hairline)
  *   Избранные жилые                              short supporting text,
  *   комплексы                                    or an action link
  *
  * `index` is the section number ("02"); `eyebrow` its name. The hairline draws
- * in as the section enters view. The title arrives word by word.
- * `tone="light"` is for the contrast band (text-band-fg).
+ * in as the section enters view; the title arrives word by word (≤0.7s).
+ * `size` defaults to `lg`: section titles stay calm, a step below the page h1.
+ * `tone="light"` is for the contrast band (text-band-fg). On a light section
+ * (Section tone="light") the default tone follows the light tokens.
  */
 export function SectionHeading({
   index,
@@ -33,10 +34,11 @@ export function SectionHeading({
   action,
   align = 'left',
   tone = 'dark',
-  size = 'xl',
+  size = 'lg',
   className,
   as: Heading = 'h2',
   rule = true,
+  id,
 }: {
   index?: string;
   eyebrow?: string;
@@ -50,6 +52,8 @@ export function SectionHeading({
   className?: string;
   as?: 'h1' | 'h2' | 'h3';
   rule?: boolean;
+  /** id of the heading element (for a section's aria-labelledby). */
+  id?: string;
 }) {
   const light = tone === 'light';
   const muted = light ? 'text-band-muted' : 'text-muted';
@@ -63,10 +67,15 @@ export function SectionHeading({
     <div className={cn(center && 'text-center', className)}>
       {(eyebrow || index) && (
         <div className={cn('flex items-center gap-4', center && 'justify-center')}>
-          <Reveal className={cn('label flex shrink-0 items-center gap-3', muted)}>
-            {index && <span className="tabular">{index}</span>}
-            {index && eyebrow && <span aria-hidden="true">—</span>}
-            {eyebrow && <span>{eyebrow}</span>}
+          {/* The chapter number in serif italic, the name in tracked
+              capitals: the opener of every premium chapter. */}
+          <Reveal className={cn('flex shrink-0 items-baseline gap-3', muted)}>
+            {index && (
+              <span className="font-display text-[1.25rem] italic leading-none tabular text-accent">
+                {index}
+              </span>
+            )}
+            {eyebrow && <span className="kicker">{eyebrow}</span>}
           </Reveal>
           {rule && !center && (
             <span
@@ -79,7 +88,8 @@ export function SectionHeading({
 
       <div
         className={cn(
-          'mt-8 flex flex-col gap-8 md:mt-12',
+          'flex flex-col gap-5',
+          (eyebrow || index) && 'mt-6 md:mt-9',
           aside && 'lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-gutter',
         )}
       >
@@ -88,13 +98,14 @@ export function SectionHeading({
             and a display headline broke one word per line. */}
         <Reveal stagger={typeof title === 'string'} className={cn(aside && 'lg:col-span-8 lg:min-w-0')}>
           <Heading
+            id={id}
             className={cn(
-              'font-display font-light text-balance',
+              'font-display font-normal text-balance',
               size === 'xl' && 'text-display-xl',
               size === 'lg' && 'text-display-lg',
               size === 'md' && 'text-display-md',
               !center && measure[size],
-              center && 'mx-auto max-w-[18ch]',
+              center && 'mx-auto max-w-[20ch]',
               light ? 'text-band-fg' : 'text-ink',
             )}
           >
@@ -104,15 +115,15 @@ export function SectionHeading({
 
         {(subtitle || action) && (
           <Reveal
-            delay={0.12}
+            delay={0.08}
             className={cn(
-              'flex flex-col gap-6',
-              aside && 'items-start lg:col-span-4 lg:col-start-9 lg:min-w-0 lg:pb-3',
+              'flex flex-col gap-5',
+              aside && 'items-start lg:col-span-4 lg:col-start-9 lg:min-w-0 lg:pb-2',
               center && 'mx-auto items-center',
             )}
           >
             {subtitle && (
-              <p className={cn('max-w-[40ch] text-pretty text-base leading-relaxed md:text-[1.0625rem]', muted)}>
+              <p className={cn('max-w-[42ch] text-pretty text-base leading-relaxed md:text-[1.0625rem]', muted)}>
                 {typeof subtitle === 'string' ? typo(subtitle) : subtitle}
               </p>
             )}

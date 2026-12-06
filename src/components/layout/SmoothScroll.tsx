@@ -21,7 +21,11 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       lerp: 0.1,
       wheelMultiplier: 0.9,
-      anchors: { offset: -80 },
+      // No extra offset: Lenis' scrollTo(element) already subtracts the
+      // target's scroll-margin-top and the root's scroll-padding-top (which
+      // globals.css sets to clear the compact header), so an in-page anchor
+      // lands exactly where the native jump does under reduced motion.
+      anchors: true,
       autoRaf: true,
     });
     setLenis(lenis);

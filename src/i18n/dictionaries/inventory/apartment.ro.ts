@@ -24,21 +24,21 @@ export const apartmentRo: typeof apartmentRu = {
 
   leadSection: {
     title: 'Cerere pentru apartamentul nr. {n}',
-    lead: 'Managerul va confirma că apartamentul este liber, vă va răspunde la întrebări și vă va prezenta condițiile de cumpărare și de plată în rate.',
+    lead: 'Managerul va confirma că apartamentul este liber, vă va răspunde la întrebări și vă va explica condițiile de cumpărare.',
     leadReserved:
       'Apartamentul este rezervat acum. Lăsați o cerere — vă anunțăm dacă rezervarea se anulează și vă propunem variante similare.',
     submit: 'Trimiteți cererea',
     nextTitle: 'Ce urmează',
     next: [
-      { title: 'Legătura cu managerul', text: 'Vă contactăm pe calea preferată — telefonic, pe WhatsApp sau pe Telegram.' },
+      { title: 'Apelul managerului', text: 'Managerul vă sună la numărul din cerere.' },
       { title: 'Vizionarea', text: 'Stabilim o oră comodă, ca să vedeți pe viu apartamentul sau obiectul.' },
       {
         title: 'Condițiile de cumpărare',
-        text: 'Calculăm plata în rate, vă ajutăm cu ipoteca, inclusiv prin programul Prima Casă, și pregătim documentele.',
+        text: 'Vă explicăm cum se face plata și ce acte sunt necesare pentru tranzacție.',
       },
     ],
     nextReserved: [
-      { title: 'Legătura cu managerul', text: 'Vă contactăm pe calea preferată — telefonic, pe WhatsApp sau pe Telegram.' },
+      { title: 'Apelul managerului', text: 'Managerul vă sună la numărul din cerere.' },
       { title: 'Apartamente similare', text: 'Selectăm apartamente libere cu plan, suprafață și preț apropiate.' },
       { title: 'Dacă rezervarea se anulează', text: 'Vă anunțăm imediat ce apartamentul devine din nou disponibil.' },
     ],
@@ -58,11 +58,10 @@ export const apartmentRo: typeof apartmentRu = {
     modeLabel: 'Mod de vizualizare',
     mode2d: '2D',
     mode3d: '3D',
-    soon: 'în curând',
-    soonTitle: 'Modelul 3D al apartamentului — în curând',
-    soonText:
-      'Modelul volumetric al apartamentului, cu finisaje, moduri „zi” și „seară” și tur virtual, va apărea în următoarea actualizare. Deocamdată — planul 2D exact.',
-    back2d: 'Vezi planul 2D',
+    // See RU: shown only through the switch of an apartment with a model.
+    soonTitle: 'Modelul 3D al acestui apartament nu este disponibil',
+    soonText: 'Planul 2D arată toate încăperile și suprafețele lor.',
+    back2d: 'Vedeți planul 2D',
     planAria: 'Planul apartamentului nr. {n}: {rooms}, {area} m². Încăperile pot fi evidențiate.',
     room: '{name} — {area} m²',
     entrance: 'Intrare',

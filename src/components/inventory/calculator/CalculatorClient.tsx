@@ -579,7 +579,7 @@ export function CalculatorClient({
     >
       <div>
         <p className="label text-band-muted">{t.result.total}</p>
-        <p className="mt-3 font-display text-display-lg font-light leading-none text-band-fg">
+        <p className="mt-3 font-display text-display-lg font-normal leading-none text-band-fg">
           <AnimatedAmount value={est.total} locale={locale} />
         </p>
       </div>
@@ -599,14 +599,14 @@ export function CalculatorClient({
         <button
           type="button"
           onClick={openInstallment}
-          className="group mt-3 inline-flex min-h-11 items-center gap-3 text-[0.75rem] font-medium uppercase tracking-[0.14em] text-band-fg"
+          className="group mt-3 inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-band-fg"
         >
           <span className="link-rule pb-1">{t.result.toInstallment}</span>
           <Arrow />
         </button>
       </div>
 
-      <Button href={`#${LEAD_ID}`} variant="inverse" size="lg" arrow onClick={onLead} className="mt-8 w-full">
+      <Button href={`#${LEAD_ID}`} variant="primary" size="lg" arrow onClick={onLead} className="mt-8 w-full">
         {t.result.lead}
       </Button>
 
@@ -818,7 +818,7 @@ export function CalculatorClient({
     >
       <div>
         <p className="label text-band-muted">{t.installmentResult.monthly}</p>
-        <p className="mt-3 flex flex-wrap items-baseline gap-x-3 font-display text-display-lg font-light leading-none text-band-fg">
+        <p className="mt-3 flex flex-wrap items-baseline gap-x-3 font-display text-display-lg font-normal leading-none text-band-fg">
           <span className="text-band-muted">≈</span>
           <AnimatedAmount value={plan.monthly} locale={locale} />
           <span className="font-sans text-base tracking-normal text-band-muted">{t.installmentResult.perMonth}</span>
@@ -831,13 +831,13 @@ export function CalculatorClient({
         {touched.installment ? announceMonthly : ''}
       </p>
 
-      <Button href={`#${LEAD_ID}`} variant="inverse" size="lg" arrow onClick={onLead} className="mt-8 w-full">
+      <Button href={`#${LEAD_ID}`} variant="primary" size="lg" arrow onClick={onLead} className="mt-8 w-full">
         {t.result.lead}
       </Button>
       <button
         type="button"
         onClick={backToPrice}
-        className="group mt-3 inline-flex min-h-11 items-center gap-3 text-[0.75rem] font-medium uppercase tracking-[0.14em] text-band-fg"
+        className="group mt-3 inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-band-fg"
       >
         <Arrow className="rotate-180 group-hover:-translate-x-1" />
         <span className="link-rule pb-1">{t.installment.back}</span>
@@ -876,9 +876,9 @@ export function CalculatorClient({
 
   return (
     <div id={id} className="scroll-mt-[calc(var(--header-h-compact)+1rem)]">
-      <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} size="lg" />
+      <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} size="md" />
 
-      <div ref={tabsRef} className="mt-12 md:mt-16">
+      <div ref={tabsRef} className="mt-10 md:mt-12">
         <ModeSwitch
           mode={mode}
           label={t.modesLabel}
@@ -959,7 +959,7 @@ function ModeSwitch({
     <div
       role="tablist"
       aria-label={label}
-      className="relative grid w-full grid-cols-2 border border-line/25 sm:w-[24rem]"
+      className="relative grid w-full grid-cols-2 border border-line/40 sm:w-[24rem]"
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') go(index + 1);
         else if (e.key === 'ArrowLeft') go(index - 1);
@@ -971,7 +971,7 @@ function ModeSwitch({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-ink transition-transform duration-600 ease-premium"
+        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-accent-strong transition-transform duration-600 ease-premium"
         style={{ transform: `translateX(${index * 100}%)` }}
       />
       {MODES.map((m) => {
@@ -988,7 +988,7 @@ function ModeSwitch({
             onClick={() => onSelect(m)}
             className={cn(
               'label relative z-[1] h-12 px-4 transition-colors duration-500 ease-premium focus-visible:outline-offset-[-6px]',
-              selected ? 'text-canvas focus-visible:outline-canvas' : 'text-muted hover:text-ink',
+              selected ? 'text-on-accent focus-visible:outline-on-accent' : 'text-muted hover:text-ink',
             )}
           >
             {labels[m]}
@@ -1025,7 +1025,7 @@ function ResultPlate({
       className="scroll-mt-[calc(var(--header-h-compact)+1.5rem)] bg-band p-6 text-band-fg sm:p-8 xl:p-10"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 id={titleId} className="label text-band-muted">
+        <h3 id={titleId} className="kicker text-band-muted">
           {title}
         </h3>
         {demoBadge && <span className="label shrink-0 text-accent">{demoBadge}</span>}
@@ -1141,7 +1141,7 @@ function MobileSummary({
       <div className="flex items-center justify-between gap-4 border-t border-band-fg/15 bg-band px-[var(--gutter)] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 text-band-fg">
         <div className="min-w-0">
           <p className="label text-band-muted">{label}</p>
-          <p className="mt-1 flex items-baseline gap-2 font-display text-display-sm font-light">
+          <p className="mt-1 flex items-baseline gap-2 font-display text-display-sm font-normal">
             <AnimatedAmount value={value} locale={locale} />
             {suffix && <span className="font-sans text-sm text-band-muted">{suffix}</span>}
           </p>

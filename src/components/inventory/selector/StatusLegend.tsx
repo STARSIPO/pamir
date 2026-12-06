@@ -46,7 +46,7 @@ function PlanSwatch({ status }: { status: ApartmentStatus }) {
       {status === 'reserved' && (
         <>
           <rect x="0.5" y="0.5" width="15" height="11" className="fill-ink/5 stroke-ink/30" strokeWidth="1" />
-          <path d="M1 7.5 6.5 2M4 11 13 2M9.5 11 15 5.5" className="stroke-ink/40" strokeWidth="1" />
+          <path d="M1 7.5 6.5 2M4 11 13 2M9.5 11 15 5.5" className="stroke-ink/55" strokeWidth="1" />
         </>
       )}
       {status === 'sold' && <rect x="0.5" y="0.5" width="15" height="11" fill="none" className="stroke-ink/40" strokeWidth="1" />}
@@ -54,13 +54,22 @@ function PlanSwatch({ status }: { status: ApartmentStatus }) {
   );
 }
 
-/** Colours of a floor-list availability bar segment. */
+/**
+ * A floor-list availability bar segment. The three states differ in shape,
+ * not only in colour: available — a solid 3px accent bar; reserved — the
+ * same height, dashed in ink (the schemes hatch reserved units); sold — a
+ * 1px hairline. Segments sit on a common baseline (`items-end` row).
+ */
 export const barTone: Record<ApartmentStatus, string> = {
-  available: 'bg-accent',
-  reserved: 'bg-ink/30',
-  sold: 'bg-ink/10',
+  available: 'h-[3px] bg-accent',
+  reserved: 'h-[3px] bg-[repeating-linear-gradient(90deg,rgb(var(--ink)/0.5)_0_3px,transparent_3px_5px)]',
+  sold: 'h-px bg-ink/50',
 };
 
 function BarSwatch({ status }: { status: ApartmentStatus }) {
-  return <span aria-hidden="true" className={cn('h-[3px] w-4 shrink-0', barTone[status])} />;
+  return (
+    <span aria-hidden="true" className="flex h-[3px] w-4 shrink-0 items-end">
+      <span className={cn('w-full', barTone[status])} />
+    </span>
+  );
 }

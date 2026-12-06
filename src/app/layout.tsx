@@ -1,22 +1,26 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Inter, Inter_Tight } from 'next/font/google';
+import { Manrope, Cormorant_Garamond } from 'next/font/google';
 import { companyLegalName } from '@/content/site';
 import { SITE_THEME, THEME_COLOR, themeBootScript } from '@/config/theme';
 
-// Both faces are variable fonts: one file per subset covers every weight used
-// (300–500), so no weight list is declared.
-// Body: Inter — neutral, excellent Cyrillic and Romanian diacritics (ș ț ă î â).
-const sans = Inter({
+// Body: Manrope — a calm geometric grotesk with full Cyrillic and the
+// Romanian comma-below letters (ș ț ă î â). Variable, so every UI weight
+// (400–600) comes from one file per subset.
+const sans = Manrope({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-// Display: Inter Tight in light weights — large, thin, tightly tracked
-// headlines that read like lettering on an elevation drawing.
-const display = Inter_Tight({
+// Display: Cormorant Garamond — the editorial serif of the premium redesign
+// (2026-12). Weights start at 400 on purpose: its 300 hairlines vanish on the
+// deep green ground, so display type is set `font-normal` (400) and never
+// `font-light`. The italic carries the accent words of the large headlines.
+const display = Cormorant_Garamond({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -50,6 +54,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        {/* No JS: the header never learns it has scrolled, so it would stay
+            transparent with white type over light sections. Give it the solid
+            bar it settles into after scroll (Header.tsx). */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[data-site-header]{background-color:rgb(var(--canvas))!important;color:rgb(var(--ink))!important;text-shadow:none!important;border-color:rgb(var(--line)/0.1)!important}</style>',
+          }}
+        />
       </head>
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">{children}</body>
     </html>

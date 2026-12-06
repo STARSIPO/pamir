@@ -92,7 +92,7 @@ export function FloorStep({
         <figure className="lg:col-span-7">
           <figcaption className="flex items-baseline justify-between gap-6 border-b border-line/15 pb-4">
             {/* The same switch as the drawing (long / end façade). */}
-            <h2 className="label text-muted">
+            <h2 className="kicker text-muted">
               <span className={wideOnlyInline}>{t.facadeLong}</span>
               <span className={tallOnly}>{t.facadeEnd}</span>
             </h2>
@@ -148,7 +148,7 @@ export function FloorStep({
                     />
                     <span
                       className={cn(
-                        'font-display text-display-md font-light leading-none tabular transition-colors duration-300',
+                        'font-display text-display-md font-normal leading-none tabular transition-colors duration-300',
                         none ? 'text-muted' : on ? 'text-accent' : 'text-ink',
                       )}
                     >
@@ -201,7 +201,7 @@ export function FloorStep({
             <p className="label text-muted">
               {name} · {common.floor} {barFloor}
             </p>
-            <p className="mt-2 font-display text-display-sm font-light">
+            <p className="mt-2 font-display text-display-sm font-normal">
               {bar.available > 0
                 ? fill(t.availableTag, { count: counted(t.apartmentsForms, bar.available, locale) })
                 : t.noneAvailable}
@@ -224,9 +224,9 @@ const STATUS_ORDER: ApartmentStatus[] = ['available', 'reserved', 'sold'];
 function AvailabilityBar({ stats, className }: { stats: AvailabilityStats; className?: string }) {
   const segments = STATUS_ORDER.flatMap((st) => Array.from({ length: stats[st] }, () => st));
   return (
-    <span aria-hidden="true" className={cn('flex h-[3px] gap-[2px]', className)}>
+    <span aria-hidden="true" className={cn('flex h-[3px] items-end gap-[2px]', className)}>
       {segments.map((st, i) => (
-        <span key={i} className={cn('h-full flex-1', barTone[st])} />
+        <span key={i} className={cn('flex-1', barTone[st])} />
       ))}
     </span>
   );

@@ -56,7 +56,7 @@ export function CatalogHome({ locale, dict }: { locale: Locale; dict: Dictionary
         </Reveal>
 
         <Reveal delay={0.1}>
-          <ul className="mt-10 flex flex-wrap items-baseline text-[0.7rem] uppercase tracking-label text-muted sm:mt-12 sm:text-xs">
+          <ul className="mt-10 flex flex-wrap items-baseline text-[0.7rem] text-muted sm:mt-12 sm:text-xs">
             {facts.map((f, i) => (
               <li
                 key={i}
@@ -105,7 +105,7 @@ export function CatalogHome({ locale, dict }: { locale: Locale; dict: Dictionary
 
                   <span
                     className={cn(
-                      'col-start-2 block text-[0.7rem] font-semibold uppercase tracking-label transition-transform duration-500 ease-premium group-hover:translate-x-1 sm:col-start-4 sm:text-right',
+                      'col-start-2 block text-[0.7rem] font-semibold transition-transform duration-500 ease-premium group-hover:translate-x-1 sm:col-start-4 sm:text-right',
                       p.status === 'construction' ? 'text-brand-700' : 'text-muted',
                     )}
                   >
@@ -120,7 +120,7 @@ export function CatalogHome({ locale, dict }: { locale: Locale; dict: Dictionary
         <div className="mt-10">
           <Link
             href={routes.projects(locale)}
-            className="link-underline text-sm font-semibold uppercase tracking-label text-ink"
+            className="link-underline text-sm font-semibold text-ink"
           >
             {dict.common.viewAllProjects}
           </Link>
@@ -150,7 +150,7 @@ export function CatalogHome({ locale, dict }: { locale: Locale; dict: Dictionary
               <span className="block font-display text-display-xl font-extrabold leading-[0.9] tracking-[-0.04em] text-ink">
                 <Counter value={s.value} suffix={s.suffix} locale={locale} />
               </span>
-              <span className="mt-5 block text-[0.7rem] uppercase tracking-label text-muted">
+              <span className="mt-5 block text-[0.7rem] text-muted">
                 {s.label[locale]}
                 {s.placeholder && <span className="text-brand"> *</span>}
               </span>
@@ -213,7 +213,9 @@ export function CatalogHome({ locale, dict }: { locale: Locale; dict: Dictionary
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-20">
           <div>
             <Reveal>
-              <span className="eyebrow">{dict.lead.eyebrow}</span>
+              {/* The preview sits on the light surface: on this dark band the
+                  eyebrow takes the light variant, not the light-surface muted. */}
+              <span className="eyebrow eyebrow--light">{dict.lead.eyebrow}</span>
             </Reveal>
             <Reveal delay={0.05} stagger>
               <h2 className="mt-5 font-display text-display-lg font-bold tracking-[-0.03em] text-white text-balance">
@@ -235,7 +237,7 @@ export function CatalogHome({ locale, dict }: { locale: Locale; dict: Dictionary
             >
               {contact.primaryPhone}
             </a>
-            <p className="text-xs uppercase tracking-label text-white/45">
+            <p className="text-xs text-white/60">
               {contact.hours[locale]}
             </p>
             <div className="flex flex-wrap gap-3">

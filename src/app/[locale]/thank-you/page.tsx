@@ -4,6 +4,7 @@ import { getDictionary } from '@/i18n/dictionaries';
 import { buildMetadata } from '@/lib/seo';
 import { routes } from '@/i18n/routing';
 import { telHref } from '@/lib/utils';
+import { LEADS_OFFLINE } from '@/lib/validation';
 import { splitWords, typo } from '@/lib/text';
 import { contact } from '@/content/site';
 import { Container } from '@/components/ui/Container';
@@ -15,60 +16,71 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const locale = (isLocale(params.locale) ? params.locale : 'ru') as Locale;
   const dict = getDictionary(locale);
   return {
-    ...buildMetadata({ locale, routeKey: 'thankyou', title: dict.thankYou.title }),
+    ...buildMetadata({ locale, routeKey: 'thankyou', title: LEADS_OFFLINE ? dict.thankYou.offlineTitle : dict.thankYou.title }),
     robots: { index: false, follow: false },
   };
 }
 
 /**
- * Thank-you page after a lead form. Typography only: a status label on a
- * hairline, a very large light title, one line of reassurance, two actions.
+ * Thank-you page after a lead form (Node build: the form opens it only once
+ * /api/lead has accepted the request). A short title, one line on what
+ * happens next, the way on, and the sales number.
+ *
+ * The static export cannot receive requests and its form never navigates
+ * here; if the address is opened anyway, the page says that no request was
+ * received and gives the number to call — it never confirms one.
  */
 export default async function ThankYouPage(props: { params: Promise<{ locale: string }> }) {
   const params = await props.params;
   const locale = (isLocale(params.locale) ? params.locale : 'ru') as Locale;
   const dict = getDictionary(locale);
-  const sales = contact.phones[0];
+  const t = dict.thankYou;
+  const sales = contact.phones.find((p) => p.number === contact.primaryPhone) ?? contact.phones[0];
 
   return (
-    <section className="flex min-h-[78svh] flex-col bg-canvas text-ink">
+    <section className="surface-light flex min-h-[64svh] flex-col bg-canvas text-ink">
       <Container className="flex flex-1 flex-col justify-center py-section-sm">
-        <div className="flex items-center gap-4">
-          <Reveal className="label flex shrink-0 items-center gap-3 text-muted">
-            <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
-            {dict.form.successTitle}
+        <div className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-gutter">
+          {/* A brass ring with a check: the request went through. Offline,
+              the ring stays empty (nothing was sent). Decorative only. */}
+          <Reveal className="lg:col-span-12">
+            <svg viewBox="0 0 56 56" aria-hidden="true" className="h-14 w-14 text-accent md:h-16 md:w-16">
+              <circle cx="28" cy="28" r="27" fill="none" stroke="currentColor" strokeWidth="1" />
+              {!LEADS_OFFLINE && (
+                <path d="M18 28.5l6.5 6.5L38.5 21" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+              )}
+            </svg>
           </Reveal>
-          <span aria-hidden="true" className="rule-draw h-px flex-1 bg-line/15" />
-        </div>
-
-        {/* Title in 7 columns, lead from column 9: one empty column keeps the
-            display line and the lead apart. */}
-        <div className="mt-12 grid gap-y-10 md:mt-16 lg:grid-cols-12 lg:items-end lg:gap-x-gutter">
-          <Reveal stagger className="lg:col-span-7">
-            <h1 className="font-display text-display-xl font-light text-balance">{splitWords(dict.thankYou.title)}</h1>
+          <Reveal stagger className="lg:col-span-8">
+            <h1 className="max-w-[20ch] font-display text-display-lg font-normal text-balance">
+              {splitWords(LEADS_OFFLINE ? t.offlineTitle : t.title)}
+            </h1>
           </Reveal>
-          <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9 lg:pb-3">
-            <p className="max-w-md text-pretty text-base leading-relaxed text-muted md:text-[1.0625rem]">
-              {typo(dict.thankYou.subtitle)}
+          <Reveal delay={0.08} className="lg:col-span-8">
+            <p className="max-w-xl text-pretty text-base leading-relaxed text-muted md:text-[1.0625rem]">
+              {typo(LEADS_OFFLINE ? t.offlineSubtitle : t.subtitle)}
             </p>
           </Reveal>
         </div>
 
         <Reveal
-          delay={0.2}
-          className="mt-14 flex flex-col gap-10 border-t border-line/15 pt-10 md:mt-20 lg:flex-row lg:items-center lg:justify-between"
+          delay={0.14}
+          className="mt-12 flex flex-col gap-8 border-t border-line/15 pt-8 md:mt-14 lg:flex-row lg:items-center lg:justify-between"
         >
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
-            <Button href={routes.home(locale)} variant="primary" size="lg" arrow>
-              {dict.thankYou.backHome}
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
+            <Button href={routes.projects(locale)} variant="primary" size="lg" arrow>
+              {t.viewProjects}
             </Button>
-            <Button href={routes.projects(locale)} variant="ghost" arrow>
-              {dict.thankYou.viewProjects}
+            <Button href={routes.home(locale)} variant="ghost">
+              {t.backHome}
             </Button>
           </div>
-          <p className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+          <p className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-5">
             <span className="label shrink-0 whitespace-nowrap text-muted">{sales.label[locale]}</span>
-            <a href={telHref(sales.number)} className="group inline-flex min-h-11 items-center self-start whitespace-nowrap text-lead tabular text-ink sm:self-auto">
+            <a
+              href={telHref(sales.number)}
+              className="group inline-flex min-h-11 items-center self-start whitespace-nowrap text-lead tabular text-ink sm:self-auto"
+            >
               <span className="link-line">{sales.number}</span>
             </a>
           </p>

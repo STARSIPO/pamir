@@ -134,7 +134,7 @@ export function ApartmentFacts({
               <span aria-hidden="true" className="h-px w-6 bg-accent" />
               <p className="label text-muted">{t.facts.total}</p>
             </div>
-            <p className="mt-4 font-display text-display-lg font-light tabular text-ink">
+            <p className="mt-4 font-display text-display-lg font-normal tabular text-ink">
               {formatEUR(apartment.totalPrice, locale)}
             </p>
             <dl className="mt-4 flex items-baseline justify-between gap-6 border-t border-line/15 pt-4">
@@ -183,7 +183,7 @@ function Figure({
     >
       <dt className="label text-muted">{label}</dt>
       <dd className="mt-3 flex items-baseline gap-2">
-        <span className="font-display text-display-md font-light tabular text-ink">{value}</span>
+        <span className="font-display text-display-md font-normal tabular text-ink">{value}</span>
         {unit && <span className="text-sm text-muted">{unit}</span>}
       </dd>
     </div>

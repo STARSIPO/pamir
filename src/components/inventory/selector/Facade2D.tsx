@@ -79,7 +79,7 @@ function FacadeSvg({
   // Level numbers and the ground note in metres, never under 11 / 10 px.
   const { ref, atLeast } = useDrawingScale(view.w);
   const fsLevel = atLeast(0.95, 11);
-  const fsGround = atLeast(0.78, 10);
+  const fsGround = atLeast(0.9, 12);
 
   return (
     <svg
@@ -111,8 +111,7 @@ function FacadeSvg({
           x={geom.groundLabel.x}
           y={geom.groundLabel.y}
           fontSize={fsGround}
-          letterSpacing={fsGround * 0.15}
-          className="fill-muted uppercase"
+          className="fill-muted"
         >
           {t.groundFloor}
         </text>
@@ -375,7 +374,7 @@ function FacadeTag({
       {s.available > 0 ? (
         <>
           <p className="mt-2.5 text-sm text-muted">{common.available}</p>
-          <p className="mt-0.5 whitespace-nowrap font-display text-lead font-light leading-tight text-ink xl:text-display-sm">
+          <p className="mt-0.5 whitespace-nowrap font-display text-lead font-normal leading-tight text-ink xl:text-display-sm">
             {counted(t.apartmentsForms, s.available, locale)}
           </p>
         </>

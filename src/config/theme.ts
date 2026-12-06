@@ -6,27 +6,35 @@
  * └──────────────────────────────────────────────────────────────────────┘
  *
  *   'warm'  — Variant 1 · Warm Architectural
- *   'dark'  — Variant 2 · Premium Dark (live since 2026-09-30, client's choice)
+ *   'dark'  — Variant 2 · Premium Dark (live 2026-09-30 … 2026-10-31)
  *   'stone' — Variant 3 · Modern Stone
+ *   'green' — Variant 4 · Deep Green (live 2026-10-31 … 2026-12-05)
+ *   'emerald' — Variant 5 · Emerald & Brass, the premium redesign (2026-12):
+ *               the client's deep green, warm ivory paper sections, one brass
+ *               accent, serif display type
  *
  * The value lands on <html data-theme="…">; every colour on the site is a CSS
  * variable declared per theme in src/app/globals.css. Components never use raw
- * hex values, so the three variants are complete, not partial re-skins.
+ * hex values, so the five variants are complete, not partial re-skins.
+ * Layout and type are shared; the 2026-12 redesign was checked in emerald.
  *
- * For a side-by-side look without rebuilding, append `?theme=dark` (or
- * `warm` / `stone`) to any URL. The choice sticks for the browser session;
- * `?theme=reset` returns to SITE_THEME. See themeBootScript below.
+ * For a side-by-side look without rebuilding, append `?theme=green` (or
+ * `warm` / `dark` / `stone` / `emerald`) to any URL. The choice sticks for
+ * the browser session; `?theme=reset` returns to SITE_THEME. See
+ * themeBootScript below.
  */
-export const THEMES = ['warm', 'dark', 'stone'] as const;
+export const THEMES = ['warm', 'dark', 'stone', 'green', 'emerald'] as const;
 export type ThemeName = (typeof THEMES)[number];
 
-export const SITE_THEME: ThemeName = 'dark';
+export const SITE_THEME: ThemeName = 'emerald';
 
 /** Browser-chrome colour per theme (matches --canvas in globals.css). */
 export const THEME_COLOR: Record<ThemeName, string> = {
   warm: '#F2EFE9',
   dark: '#111210',
   stone: '#E9E9E5',
+  green: '#102A23',
+  emerald: '#0E1B17',
 };
 
 /**

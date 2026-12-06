@@ -221,7 +221,7 @@ export function FloorPlanStep({
         </figure>
 
         <div className="xl:col-span-4">
-          <h2 className="label border-b border-line/15 pb-4 text-muted">
+          <h2 className="kicker border-b border-line/15 pb-4 text-muted">
             {t.apartmentsTitle} <span className="tabular text-ink">{apartments.length}</span>
           </h2>
           <ul className="lg:grid lg:grid-cols-2 lg:gap-x-gutter xl:block">
@@ -244,7 +244,7 @@ export function FloorPlanStep({
                   />
                   <span
                     className={cn(
-                      'w-14 shrink-0 font-display text-display-sm font-light leading-none tabular transition-colors duration-300',
+                      'w-14 shrink-0 font-display text-display-sm font-normal leading-none tabular transition-colors duration-300',
                       sold ? 'text-muted' : on && a.status === 'available' ? 'text-accent' : 'text-ink',
                     )}
                   >

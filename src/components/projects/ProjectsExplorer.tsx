@@ -24,12 +24,11 @@ const OUT_MS = 280;
    Phones stack photo over text inside the same frame.
    ------------------------------------------------------------------ */
 
-const pad = (n: number) => String(n).padStart(2, '0');
-
 /**
  * The project catalogue: text tabs over one even column of framed project
- * rows (ProjectRow). Used on /projects (with filters) and on the company
- * page (`showFilters={false}`, completed projects only).
+ * rows (ProjectRow). Used on /projects (with filters, on the light ground)
+ * and on the company page (`showFilters={false}`, completed projects only).
+ * Theme roles only, so it reads on light and dark-green sections alike.
  *
  * Switching a filter fades the current list out, swaps it while invisible,
  * and lets the new one rise in (CSS only). Cards are visible by default —
@@ -175,10 +174,10 @@ export function ProjectsExplorer({
           <div
             ref={tablist}
             role="tablist"
-            aria-label={dict.projectsPage.eyebrow}
+            aria-label={dict.projectsPage.filterLabel}
             onKeyDown={onTabKey}
             className={cn(
-              'no-scrollbar -mx-[var(--gutter)] flex gap-x-9 overflow-x-auto px-[var(--gutter)] md:mx-0 md:gap-x-12 md:overflow-visible md:px-0 lg:gap-x-16',
+              'no-scrollbar -mx-[var(--gutter)] flex gap-x-8 overflow-x-auto px-[var(--gutter)] md:mx-0 md:gap-x-10 md:overflow-visible md:px-0',
               'max-md:[mask-image:linear-gradient(90deg,transparent,black_var(--fade-s,0px),black_calc(100%_-_var(--fade-e,2.75rem)),transparent)]',
             )}
           >
@@ -198,8 +197,8 @@ export function ProjectsExplorer({
                   tabIndex={active ? 0 : -1}
                   onClick={() => select(f)}
                   className={cn(
-                    'group/tab relative flex min-h-[3.75rem] shrink-0 items-start gap-2.5 pb-5 pt-4 text-left font-display text-display-sm font-light',
-                    'transition-colors duration-500 ease-premium max-md:focus-visible:outline-offset-[-2px]',
+                    'group/tab relative flex min-h-12 shrink-0 items-baseline gap-2 pb-4 pt-3 text-left text-[1.0625rem] md:text-lg',
+                    'transition-colors duration-300 ease-premium max-md:focus-visible:outline-offset-[-2px]',
                     active ? 'text-ink' : 'text-muted hover:text-ink',
                   )}
                 >
@@ -213,17 +212,21 @@ export function ProjectsExplorer({
                   ) : (
                     <span className="whitespace-nowrap">{labels[f]}</span>
                   )}
-                  <span aria-hidden="true" className="label tabular pt-[0.2em]">
-                    {pad(counts[f])}
+                  {/* The count in the accent on the chosen tab: green on the
+                      light ground (5.7:1), light green on the dark (7.4:1). */}
+                  <span aria-hidden="true" className={cn('tabular text-sm', active ? 'text-accent' : 'text-muted')}>
+                    {counts[f]}
                   </span>
                   <span className="sr-only">({counts[f]})</span>
+                  {/* Active: a 2px green rule over the strip's hairline.
+                      Hover on the others: a thin line draws in. */}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute inset-x-0 bottom-0 z-[1] h-px origin-left transition-[transform,background-color] duration-500 ease-premium',
+                      'absolute inset-x-0 bottom-0 z-[1] origin-left transition-[transform,background-color] duration-300 ease-premium',
                       active
-                        ? 'scale-x-100 bg-ink'
-                        : 'scale-x-0 bg-line/40 group-hover/tab:scale-x-100',
+                        ? 'h-0.5 scale-x-100 bg-accent'
+                        : 'h-px scale-x-0 bg-line/40 group-hover/tab:scale-x-100',
                     )}
                   />
                 </button>
@@ -240,17 +243,17 @@ export function ProjectsExplorer({
         aria-labelledby={showFilters ? tabId(filter) : undefined}
         className={cn(
           'transition-opacity ease-premium',
-          showFilters && 'mt-[clamp(3.5rem,7vw,7rem)]',
-          leaving ? 'opacity-0 duration-300' : 'opacity-100 duration-500',
+          showFilters && 'mt-8 md:mt-10',
+          leaving ? 'opacity-0 duration-200' : 'opacity-100 duration-300',
         )}
       >
         {visible.length === 0 ? (
-          <div className="border-b border-line/15 pb-section-sm pt-4">
-            <p className="max-w-[22ch] font-display text-display-md font-light text-balance text-muted">
+          <div className="border-b border-line/15 pb-12 pt-4">
+            <p className="max-w-[28ch] font-display text-display-sm font-normal text-balance text-muted">
               {dict.projectsPage.empty}
             </p>
             {showFilters && (
-              <Button variant="ghost" arrow onClick={() => select('all')} className="mt-10 min-h-11">
+              <Button variant="ghost" arrow onClick={() => select('all')} className="mt-6 min-h-11">
                 {dict.common.viewAllProjects}
               </Button>
             )}
@@ -261,7 +264,7 @@ export function ProjectsExplorer({
             role="list"
             // Rows side by side from md share one height (the tallest), so the
             // frames line up as an even column whatever the text length.
-            className={cn('grid grid-cols-1 gap-6 md:auto-rows-fr md:gap-8', swaps > 0 && 'animate-fade-up')}
+            className={cn('grid grid-cols-1 gap-5 md:auto-rows-fr md:gap-6', swaps > 0 && 'animate-fade-up')}
           >
             {visible.map((p, i) => (
               <li key={p.slug}>

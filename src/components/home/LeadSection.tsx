@@ -1,51 +1,36 @@
-import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
-import { routes } from '@/i18n/routing';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { Arrow } from '@/components/ui/Button';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { contact } from '@/content/site';
-import { leadFaq } from '@/content/faq';
 import { telHref } from '@/lib/utils';
 import { splitWords, typo } from '@/lib/text';
 
 /**
- * 06 — Contact. The closing chapter, on the contrast band.
+ * Contact block — the homepage's closing section (id="contact") and the
+ * last section of every project, selector and apartment page (id="lead",
+ * with `projectName` preselecting the project in the form).
  *
- *   06 — СВЯЗАТЬСЯ ────────────────────────────────────────────────────
+ *   Связаться с отделом продаж              Телефон          Имя (необязательно)
+ *   one line: what the manager answers      ──────────────   ──────────────────
+ *                                           Проект (необязательно)
+ *   Позвонить в отдел продаж →              ─────────────────────────────────────
+ *   +373 76 007 007                         □ consent
+ *                                           [ Перезвоните мне → ]
  *
- *   Подберём квартиру
- *   под ваши требования
+ * Compact on purpose: a short heading, the sales number as one large tel:
+ * link (the fastest way to reach a person), and a three-field form beside
+ * it. On phones and tablets: heading → line → number → form.
  *
- *   subtitle                                  ИМЯ           ТЕЛЕФОН
- *                                             ───────────   ───────────
- *   ОТДЕЛ ПРОДАЖ                              ИНТЕРЕСУЮЩИЙ ПРОЕКТ
- *   +373 76 007 007                           ─────────────────────────
- *                                             [ЗВОНОК] [WHATSAPP] [TG]
- *   ЧАСТЫЕ ВОПРОСЫ →                          КОММЕНТАРИЙ
- *   ──────────────────────                    ─────────────────────────
- *   Как узнать стоимость?                     □ consent
- *   answer, muted                             [ ПОЛУЧИТЬ КОНСУЛЬТАЦИЮ → ]
- *   ──────────────────────
- *   Как записаться на просмотр?
- *   answer, muted
- *   ──────────────────────
+ * On the lighter dark-green plane (`alt`): it stands apart from the light
+ * section before it on the homepage and from the footer band after it, so
+ * the block reads as its own step rather than the top of the footer. The
+ * form uses the ink tokens of that ground (tone="dark").
  *
- * The heading spans the grid; below it the lead-in and the sales number face
- * the form. From lg two buyer questions follow the number (`leadFaq`: the
- * current price and booking a viewing, both answered by the form beside
- * them), under a link to the FAQ page — the same pattern on the homepage and
- * on every project page. The rest of the contact list (other numbers, office,
- * hours, email) is left to the footer, which follows on the same band on
- * every page — listing it twice in a row only diluted the call to action. On
- * phones the order is heading → lead-in → number → form (no questions). The
- * section ends on its padding with no closing rule: the footer opens with
- * its own hairline.
- * `projectName` preselects the project in the form (project detail page).
- * `index` is the homepage chapter number; it is omitted by default when the
- * section closes a project page, where "06" would mean nothing.
+ * `index` — an optional chapter number shown above the heading.
+ * `apartment` — apartment context for the form ("Квартира №34, Блок 3, этаж 7").
  */
 export function LeadSection({
   locale,
@@ -53,7 +38,7 @@ export function LeadSection({
   projectName,
   apartment,
   id = 'lead',
-  index = projectName ? undefined : '06',
+  index,
 }: {
   locale: Locale;
   dict: Dictionary;
@@ -64,72 +49,66 @@ export function LeadSection({
   index?: string;
 }) {
   const titleId = `${id}-title`;
-  const sales = contact.phones.find((p) => p.number === contact.primaryPhone);
 
   return (
-    <Section id={id} tone="band" aria-labelledby={titleId} className="scroll-mt-[var(--header-h-compact)]">
-      <div className="flex items-center gap-4">
-        <Reveal className="label flex shrink-0 items-center gap-3 text-band-muted">
-          {index && (
-            <>
-              <span className="tabular">{index}</span>
-              <span aria-hidden="true">—</span>
-            </>
-          )}
-          <span>{dict.design.contactEyebrow}</span>
-        </Reveal>
-        <span aria-hidden="true" className="rule-draw h-px flex-1 bg-band-fg/15" />
-      </div>
+    <Section
+      id={id}
+      tone="alt"
+      aria-labelledby={titleId}
+      className="scroll-mt-[var(--header-h-compact)] overflow-hidden"
+    >
+      {/* A low brass glow behind the form: depth without a picture. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-1/3 right-[-10%] h-[90%] w-[60%] rounded-full bg-accent/[0.08] blur-3xl"
+      />
+      {/* The chapter number sits on a hairline, like every numbered section
+          before it on the homepage. */}
+      {index && (
+        <div className="relative mb-10 flex items-center gap-4 md:mb-14">
+          <Reveal className="flex shrink-0 items-baseline gap-3 text-muted">
+            <span className="font-display text-[1.25rem] italic leading-none tabular text-accent">{index}</span>
+            <span className="kicker">{dict.design.home.contactEyebrow}</span>
+          </Reveal>
+          <span aria-hidden="true" className="rule-draw h-px flex-1 bg-line/15" />
+        </div>
+      )}
+      <div className="relative grid gap-y-12 md:gap-y-14 lg:grid-cols-12 lg:gap-x-gutter">
+        <div className="flex flex-col lg:col-span-5">
+          <Reveal stagger>
+            <h2 id={titleId} className="max-w-[14ch] font-display text-display-lg font-normal text-balance text-ink">
+              {splitWords(dict.lead.title)}
+            </h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-muted md:text-[1.0625rem]">
+              {typo(dict.lead.subtitle)}
+            </p>
+          </Reveal>
 
-      <div className="mt-10 grid md:mt-14 lg:grid-cols-12 lg:gap-x-gutter">
-        <Reveal stagger className="lg:col-span-9 lg:row-start-1">
-          <h2 id={titleId} className="font-display text-display-xl font-light text-balance text-band-fg">
-            {splitWords(dict.lead.title)}
-          </h2>
-        </Reveal>
-
-        {/* Pinned beside the (taller) form on wide screens, so the lead-in
-            and the number stay opposite whichever fields are in view. */}
-        <Reveal
-          delay={0.1}
-          className="mt-8 md:mt-10 lg:sticky lg:top-28 lg:col-span-6 lg:row-start-2 lg:mt-20 lg:self-start"
-        >
-          <p className="max-w-md text-pretty text-base leading-relaxed text-band-muted md:text-[1.0625rem]">
-            {typo(dict.lead.subtitle)}
-          </p>
-          <div className="mt-12 md:mt-14">
-            {sales && <p className="label text-band-muted">{sales.label[locale]}</p>}
+          {/* The sales number: caption and number are one link, so the whole
+              block is the tap target on a phone. */}
+          <Reveal delay={0.12} className="mt-10 md:mt-14 lg:mt-auto lg:pt-14">
             <a
               href={telHref(contact.primaryPhone)}
-              className="group mt-3 inline-flex min-h-11 items-center font-display text-display-md font-light tabular text-band-fg"
+              className="group inline-flex min-h-11 flex-col items-start gap-3 text-ink"
             >
-              <span className="link-line">{contact.primaryPhone}</span>
+              <span className="kicker flex items-center gap-3 text-muted transition-colors duration-300 group-hover:text-ink">
+                {dict.contactBlock.call}
+                <Arrow className="w-5 text-accent" />
+              </span>
+              <span className="font-display text-display-lg font-normal tabular whitespace-nowrap">
+                <span className="link-line">{contact.primaryPhone}</span>
+              </span>
             </a>
-          </div>
+          </Reveal>
+        </div>
 
-          {/* Two buyer questions under the number (from lg), so the pinned
-              column carries on beside the form. Both answers lead back to it. */}
-          <div className="mt-14 hidden max-w-md lg:block">
-            <Link
-              href={routes.faq(locale)}
-              className="group label inline-flex min-h-11 items-center gap-2 text-band-muted transition-colors duration-500 hover:text-band-fg"
-            >
-              <span className="link-line">{dict.faqPage.title}</span>
-              <Arrow className="w-4" />
-            </Link>
-            <dl className="mt-4 border-b border-band-fg/15">
-              {leadFaq.map((f, i) => (
-                <div key={i} className="border-t border-band-fg/15 py-5">
-                  <dt className="text-base text-band-fg">{typo(f.q[locale])}</dt>
-                  <dd className="mt-2 text-pretty text-sm leading-relaxed text-band-muted">{typo(f.a[locale])}</dd>
-                </div>
-              ))}
-            </dl>
+        {/* The form on a raised plate with a hairline edge. */}
+        <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+          <div className="border border-line/10 bg-surface/60 p-6 backdrop-blur-sm sm:p-8 md:p-10 xl:p-12">
+            <LeadForm locale={locale} dict={dict} variant="lead" tone="dark" projectName={projectName} apartment={apartment} />
           </div>
-        </Reveal>
-
-        <Reveal delay={0.12} className="mt-16 md:mt-20 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:mt-20">
-          <LeadForm locale={locale} dict={dict} variant="lead" tone="light" projectName={projectName} apartment={apartment} />
         </Reveal>
       </div>
     </Section>

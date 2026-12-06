@@ -7,12 +7,14 @@ import { parsePathname, switchLocalePath } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 
 /**
- * RU / RO — two tracked labels and a thin slash. No pills, no flags.
+ * RU / RO — two short codes and a thin slash. No pills, no flags.
  *
- * The current language is full strength; the other recedes and comes forward
- * on hover. Each link is a 44×44 target so the switcher is usable beside
- * the menu button on a phone; callers pull it -12px (`-ml-3`) to align the
- * first label with their edge.
+ * Both codes are full strength: the current language is marked by a standing
+ * 1px underline, the other draws its underline on hover. Neither recedes by
+ * opacity — over a hero photo white 13px type needs every bit of its 4.5:1.
+ * Each link is a 44×44 target so the switcher is usable beside the menu
+ * button on a phone; the switch keeps the reader on the same page
+ * (switchLocalePath).
  *
  * tone
  *   auto  — follows currentColor (the header: white over the hero, ink when solid)
@@ -45,13 +47,17 @@ export function LanguageSwitcher({
   const parsed = parsePathname(pathname);
 
   return (
-    <div role="group" aria-label={label} className={cn('label flex items-center', toneClass[tone], className)}>
+    <div
+      role="group"
+      aria-label={label}
+      className={cn('flex items-center text-[0.8125rem] font-medium', toneClass[tone], className)}
+    >
       {locales.map((l, i) => {
         const active = l === current;
         return (
           <span key={l} className="flex items-center">
             {i > 0 && (
-              <span aria-hidden="true" className="opacity-30">
+              <span aria-hidden="true" className="opacity-40">
                 /
               </span>
             )}
@@ -60,14 +66,18 @@ export function LanguageSwitcher({
               hrefLang={l}
               lang={l}
               aria-current={active ? 'true' : undefined}
-              className={cn(
-                'inline-flex h-11 min-w-11 items-center justify-center transition-opacity duration-500 ease-premium',
-                // 80%, not less: over a hero photo the receded label is
-                // white on sky, and anything fainter drops under 3:1.
-                active ? 'opacity-100' : 'opacity-80 hover:opacity-100',
-              )}
+              className="group inline-flex h-11 min-w-11 items-center justify-center"
             >
-              {localeNames[l]}
+              <span
+                className={cn(
+                  'pb-0.5',
+                  active
+                    ? 'bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1px] bg-bottom bg-no-repeat'
+                    : 'link-line',
+                )}
+              >
+                {localeNames[l]}
+              </span>
             </Link>
           </span>
         );

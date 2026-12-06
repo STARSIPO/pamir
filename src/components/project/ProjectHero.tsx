@@ -80,47 +80,51 @@ const typeset = (s: string) => s.replace(/ ([—–]|\d+\b)/g, ' $1');
 
 /**
  * Full-width on phones, and allowed to wrap: the RO labels outgrow 350px.
- * A wrapped label is balanced, so "AFLĂ DESPRE / APARTAMENTELE LIBERE" never
+ * A wrapped label is balanced, so "Află despre / apartamentele libere" never
  * leaves one word alone beside the arrow.
  */
 const fitPhone =
-  'w-full sm:w-auto max-sm:h-auto max-sm:min-h-14 max-sm:whitespace-normal max-sm:px-5 max-sm:py-4 max-sm:text-center max-sm:tracking-[0.12em] max-sm:[text-wrap:balance]';
+  'w-full sm:w-auto max-sm:h-auto max-sm:min-h-14 max-sm:whitespace-normal max-sm:px-5 max-sm:py-4 max-sm:text-center max-sm:[text-wrap:balance]';
 
 /**
  * A soft halo for the small labels over the photograph. The scrims stop short
  * of the building's upper half, so a label can land on a white façade.
  */
-const halo = '[text-shadow:0_1px_12px_rgb(0_0_0/0.45)]';
+const halo = '[text-shadow:0_1px_12px_rgb(var(--scrim)/0.45)]';
 
-/** Honesty label for renders, set like Media's caption so it holds on any sky. */
-const captionText = cn('label text-white/85', halo);
+/**
+ * Honesty label for renders. Full white with the halo, over the stack scrim
+ * (dense enough below lg for 4.5:1 on a white façade), so it holds on any
+ * sky without a plate on the photograph.
+ */
+const captionText = cn('label text-white', halo);
 
 /**
  * Project opening: the building fills the screen, the name sits on the
- * bottom edge in the display face (display-xl, as every inner H1). The
+ * bottom edge in the display face (display-lg, the inner-page ceiling). The
  * transparent header floats over the top, so a short top scrim keeps it
  * legible on bright skies.
  *
- *   ПРОЕКТЫ / BOTANIC STAR                               ВИЗУАЛИЗАЦИЯ
- *   ■ СДАН
+ *   Проекты / Botanic Star                               Визуализация
+ *   ■ Сдан
  *   Botanic Star
  *   ───────────────────────────────────────────────────────────────
  *   Tagline                                    [ Узнать о квартирах → ]
- *   БОТАНИКА · АДРЕС                           [ Планировки ]
+ *   Ботаника · адрес                           [ Планировки ]
  *
  * Inset heroes at xl (see ART), the header wholly on the dark ground:
  *
  *   PAMIR                         О компании  Проекты  …  [ Связаться ]
  *                             ┌───────────────────────────────────────
- *   ПРОЕКТЫ / BOTANIC STAR    │
- *   ■ СДАН                    │
+ *   Проекты / Botanic Star    │
+ *   ■ Сдан                    │
  *   Botanic                   │            photograph, columns 6–12,
  *   Star                      │            bleeding off the right edge
  *   ───────────────────       │
  *   Tagline                   │
- *   БОТАНИКА                  │
+ *   Ботаника                  │
  *   [ Узнать о квартирах → ]  │
- *   Планировки →              │                          ВИЗУАЛИЗАЦИЯ
+ *   Планировки →              │                          Визуализация
  *
  * A project with an apartment selector (repository.getInventory) leads with
  * it: the boxed action becomes «Выбрать квартиру →» (the selector's first
@@ -142,11 +146,18 @@ export function ProjectHero({
     project.status === 'construction' ? dict.common.status.construction : dict.common.status.completed;
   const hasFloorplans = project.floorplans.length > 0;
   const hasSelector = !!getInventory(project.slug);
-  // Primary: the selector when there is one, else the lead form. Secondary:
-  // the lead form beside the selector, else the plans (when there are any).
+  // Primary: the selector when there is one, else the lead form — asked
+  // about free apartments while the block is being built, as a plain
+  // consultation once it is handed over (the content says those houses are
+  // occupied; nothing confirms units left). Secondary: the lead form beside
+  // the selector, else the plans (when there are any).
   const primary = hasSelector
     ? { href: routes.selector(locale, project.slug), label: dict.inventory.common.cta }
-    : { href: '#lead', label: dict.projectDetail.availableApartments };
+    : {
+        href: '#lead',
+        label:
+          project.status === 'construction' ? dict.projectDetail.availableApartments : dict.common.getConsultation,
+      };
   const secondary = hasSelector
     ? { href: '#lead', label: dict.common.getConsultation }
     : hasFloorplans
@@ -155,7 +166,13 @@ export function ProjectHero({
   const caption = project.coverKind === 'render' ? dict.design.render : undefined;
   const art = ART[project.slug] ?? CENTRE;
   const inset = !!art.inset;
-  const place = [project.district[locale], project.address?.[locale]].filter(Boolean).join(' · ');
+  // District · address. Without an address, and with the district already in
+  // the tagline above it, the line would only repeat it — it is left out.
+  const district = project.district[locale];
+  const place =
+    project.address || !project.tagline[locale].includes(district)
+      ? [district, project.address?.[locale]].filter(Boolean).join(' · ')
+      : null;
 
   return (
     <section
@@ -173,9 +190,19 @@ export function ProjectHero({
           At xl the inset plate also starts under the header: the transparent
           header then sits wholly on the dark ground, and no nav link is cut
           in half by the photograph's edge. */}
+      {/* A faint brass glow on the dark ground of the inset column: the
+          name does not sit on a flat sheet. Decorative only. */}
+      {inset && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[12%] top-[8%] hidden h-[70%] w-[45%] rounded-full bg-accent/[0.07] blur-3xl xl:block"
+        />
+      )}
+      {/* `hero-depart`: the photograph sinks a little as the page scrolls
+          away from it (scroll-driven, reduced motion keeps it still). */}
       <div
         className={cn(
-          'absolute inset-0',
+          'hero-depart absolute inset-0',
           inset &&
             'xl:left-[var(--inset-l)] xl:top-[var(--header-h)] xl:[--focus-l:var(--focus-i)] xl:[--focus-p:var(--focus-i)]',
         )}
@@ -217,18 +244,21 @@ export function ProjectHero({
       {/* Scrims: a short one under the header; one under the text stack,
           dense at its foot for the small labels over a white façade and gone
           by the building's upper half, so the render keeps its daylight; and
-          a light wash from the left behind the text column. */}
+          a light wash from the left behind the text column. Below lg the
+          stack runs higher up the photograph (status, caption and name sit
+          over the façade, with no side wash), so its scrim does too, and is
+          denser at the status row: 4.5:1 there on a white render. */}
       <div
         aria-hidden="true"
         className={cn(
-          'absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-scrim/55 to-transparent',
+          'absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-scrim/70 to-transparent',
           inset && 'xl:hidden',
         )}
       />
       <div
         aria-hidden="true"
         className={cn(
-          'absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-scrim/85 via-scrim/40 to-transparent',
+          'absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-scrim/85 via-scrim/40 to-transparent max-lg:h-[75%] max-lg:via-scrim/60',
           inset && 'xl:hidden',
         )}
       />
@@ -250,12 +280,9 @@ export function ProjectHero({
             style={{ animationDelay: '0.15s' }}
           >
             <nav aria-label={dict.projectsPage.eyebrow} className="min-w-0">
-              <ol className={cn('label flex min-w-0 items-center gap-3 text-white/85', halo)}>
+              <ol className={cn('kicker flex min-w-0 items-center gap-3 text-white', halo)}>
                 <li className="shrink-0">
-                  <Link
-                    href={routes.projects(locale)}
-                    className="link-line inline-flex min-h-11 items-center transition-colors duration-500 hover:text-white"
-                  >
+                  <Link href={routes.projects(locale)} className="link-line inline-flex min-h-11 items-center">
                     {dict.projectsPage.eyebrow}
                   </Link>
                 </li>
@@ -274,17 +301,18 @@ export function ProjectHero({
               <StatusBadge
                 status={project.status}
                 label={statusLabel}
-                className={cn('text-white/90', halo)}
+                className={cn('text-white', halo)}
               />
               {caption && <span className={cn(captionText, 'shrink-0', inset && 'xl:hidden')}>{caption}</span>}
             </div>
-            {/* Inner-page H1 at display-xl (the hero cut is the home slogan's).
-                In the inset column it is also capped by the screen's height,
-                so the name, the facts and both actions fit one laptop screen. */}
+            {/* Inner-page H1 at display-xl, the ceiling for every page but the
+                home (only its slogan uses the hero cut). In the inset column
+                it is also capped by the screen's height, so the name, the
+                facts and both actions fit one laptop screen. */}
             <h1
               className={cn(
-                'mt-5 font-display text-display-xl font-light text-balance text-white md:mt-6',
-                inset && 'xl:mt-4 xl:text-[length:clamp(2.5rem,min(6vw,9svh),6.25rem)]',
+                'mt-4 max-w-[18ch] font-display text-display-xl font-normal text-balance text-white md:mt-5',
+                inset && 'xl:mt-5 xl:text-[length:clamp(2.5rem,min(4.4vw,8.5svh),4.75rem)]',
               )}
             >
               {typeset(name)}
@@ -293,14 +321,14 @@ export function ProjectHero({
 
           <div
             className={cn(
-              'mt-6 grid gap-6 border-t border-white/20 pt-5 animate-hero-in md:mt-12 md:gap-8 md:pt-9 lg:grid-cols-12 lg:items-end lg:gap-gutter',
-              inset && 'xl:mt-8 xl:grid-cols-1 xl:gap-8 xl:pt-6',
+              'mt-6 grid gap-6 border-t border-white/20 pt-5 animate-hero-in md:mt-8 md:gap-8 md:pt-7 lg:grid-cols-12 lg:items-end lg:gap-gutter',
+              inset && 'xl:mt-7 xl:grid-cols-1 xl:gap-7 xl:pt-6',
             )}
             style={{ animationDelay: '0.4s' }}
           >
             <div className={cn('lg:col-span-6 xl:col-span-5', inset && 'xl:col-span-1')}>
-              <p className="max-w-[36ch] text-pretty text-lead text-white/80">{typo(project.tagline[locale])}</p>
-              <p className={cn('label mt-4 text-white/70', halo)}>{place}</p>
+              <p className="max-w-[36ch] text-pretty text-lead text-white/90">{typo(project.tagline[locale])}</p>
+              {place && <p className={cn('label mt-4 text-white/75', halo)}>{place}</p>}
             </div>
             <div
               className={cn(

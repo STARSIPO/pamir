@@ -22,7 +22,7 @@ import { usePrefersReducedMotion } from '@/lib/useReducedMotion';
 export function Counter({
   value,
   suffix = '',
-  duration = 1600,
+  duration = 1000,
   locale,
   className,
   suffixClassName,

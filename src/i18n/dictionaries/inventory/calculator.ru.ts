@@ -46,7 +46,7 @@ export const calculatorRu = {
     parking: 'Парковочное место',
     total: 'Итого',
     /** {m} — monthly payment; {d} — down payment %; {t} — term in months. */
-    installmentTeaser: 'В рассрочку — ≈ {m} / мес',
+    installmentTeaser: 'Пример рассрочки: ≈ {m} / мес',
     installmentTeaserHint: 'взнос {d}% · {t} мес.',
     toInstallment: 'Рассчитать рассрочку',
     lead: 'Оставить заявку',
@@ -74,11 +74,11 @@ export const calculatorRu = {
     perMonth: '/ мес',
     totalPaid: 'Всего выплат',
     overpay: 'Переплата',
-    interestFree: 'Без процентов — рассрочка от застройщика',
+    interestFree: 'В примере — без процентов',
     /** {r} — annual rate, percent. */
     rate: 'Ставка {r}% годовых',
   },
-  installmentNote: 'Расчёт ориентировочный, финальные условия уточняйте у менеджера.',
+  installmentNote: 'Это пример расчёта. Возможна ли рассрочка и на каких условиях, уточняйте у менеджера.',
 
   /**
    * The line handed to the lead form with «Оставить заявку» (see

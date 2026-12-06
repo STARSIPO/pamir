@@ -12,9 +12,14 @@ const abs = (path: string) => `${SITE_URL}${path}`;
 /** Metadata routes must opt into static generation for `output: 'export'` (Next 16). */
 export const dynamic = 'force-static';
 
+/** hreflang codes as the page heads emit them (seo.ts, layout.tsx). */
+function languagesOf(path: (l: Locale) => string) {
+  return { 'ru-MD': abs(path('ru')), 'ro-MD': abs(path('ro')), 'x-default': abs(path('ru')) };
+}
+
 function langMap(key?: RouteKey, slug?: string) {
   const alt = alternates(key, slug);
-  return { ru: abs(alt.ru), ro: abs(alt.ro) };
+  return languagesOf((l) => alt[l]);
 }
 
 /**
@@ -31,7 +36,7 @@ function inventoryEntries(): MetadataRoute.Sitemap {
     const slug = inv.projectSlug;
     // Availability changes daily; the stock sheet's own date is the truth.
     const push = (path: (l: Locale) => string, priority: number) => {
-      const languages = { ru: abs(path('ru')), ro: abs(path('ro')) };
+      const languages = languagesOf(path);
       for (const locale of locales) {
         entries.push({
           url: abs(path(locale)),
@@ -57,10 +62,13 @@ function inventoryEntries(): MetadataRoute.Sitemap {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const news = listNews();
   const staticKeys: (RouteKey | undefined)[] = [
     undefined, // home
     'projects',
-    'news',
+    // While every article is demo the /news index is noindex too; the first
+    // real (`demo: false`) article lists it again.
+    ...(news.some((a) => !a.demo) ? (['news'] as const) : []),
     'company',
     'services',
     'faq',
@@ -92,12 +100,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // Demo articles are noindex, so only real ones are listed.
-  for (const a of listNews()) {
+  for (const a of news) {
     if (a.demo) continue;
     for (const locale of locales) {
       entries.push({
         url: abs(href(locale, 'news', a.slug)),
-        lastModified: a.date,
+        lastModified: a.updatedAt ?? a.date,
         changeFrequency: 'monthly',
         priority: 0.6,
         alternates: { languages: langMap('news', a.slug) },

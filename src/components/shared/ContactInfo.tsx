@@ -16,18 +16,19 @@ export const mapLinks = {
  *
  * Default — rows, with every phone number at display size:
  *
- *   ОТДЕЛ ПРОДАЖ        +373 76 007 007
+ *   Отдел продаж        +373 76 007 007
  *   ─────────────────────────────────────────
- *   ОФИС                Кишинёв, ул. Дечебал 139/5
- *                       ПОСТРОИТЬ МАРШРУТ ──→
+ *   Офис                Кишинёв, ул. Дечебал 139/5
+ *                       Построить маршрут ──→
  *   ─────────────────────────────────────────
- *   ГРАФИК РАБОТЫ       Пн–Сб: 9:00–18:00
+ *   График работы       Пн–Сб: 9:00–18:00
  *                       Вс: выходной
  *
  * Phone and email links are at least 44px tall (the phone is the main action
  * on a phone); the underline stays on the text inside.
  *
- * `tone`    — 'canvas' (default) or 'band' for the dark contrast band.
+ * `tone`    — 'canvas' (default; also right on a light section, whose tokens
+ *             it inherits) or 'band' for the dark contrast band.
  * `withMap` — adds the map beside the rows (wide screens) or under them.
  */
 export function ContactInfo({
@@ -55,7 +56,7 @@ export function ContactInfo({
       value: (
         <a
           href={telHref(p.number)}
-          className="group inline-flex min-h-11 items-center whitespace-nowrap font-display text-display-md font-light tabular"
+          className="group inline-flex min-h-11 items-center whitespace-nowrap font-display text-display-md font-normal tabular"
         >
           <span className="link-line">{p.number}</span>
         </a>
@@ -106,7 +107,7 @@ export function ContactInfo({
         <div
           key={it.key}
           className={cn(
-            'grid gap-x-gutter gap-y-2 border-t py-6 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:items-baseline md:py-7',
+            'grid gap-x-gutter gap-y-1.5 border-t py-5 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:items-baseline md:py-6',
             rule,
           )}
         >
@@ -125,7 +126,7 @@ export function ContactInfo({
       <div className="relative aspect-[4/3] overflow-hidden bg-canvas-alt lg:col-span-4 lg:col-start-9 lg:aspect-[4/5]">
         <iframe
           title={contact.address[locale]}
-          src={mapLinks.embed}
+          src={`${mapLinks.embed}&hl=${locale}`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           // Theme-aware treatment (grey in light themes, inverted in dark).

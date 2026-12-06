@@ -90,7 +90,7 @@ const zoneStroke: Record<ApartmentStatus, string> = {
 };
 
 /** On-screen floors for the metre-based type (px). */
-const MIN_PX = { no: 18, meta: 11, status: 10, label: 10 };
+const MIN_PX = { no: 18, meta: 11, status: 11, label: 11 };
 /** Inset of the status line from the zone outline: clear of every wall. */
 const INSET = 0.24;
 
@@ -147,7 +147,7 @@ function PlanSvg({
     >
       <defs>
         <pattern id={`${uid}-res`} patternUnits="userSpaceOnUse" width="0.5" height="0.5" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="0.5" className="stroke-ink/25" strokeWidth="0.07" />
+          <line x1="0" y1="0" x2="0" y2="0.5" className="stroke-ink/55" strokeWidth="0.07" />
         </pattern>
         <pattern id={`${uid}-core`} patternUnits="userSpaceOnUse" width="0.3" height="0.3" patternTransform="rotate(-45)">
           <line x1="0" y1="0" x2="0" y2="0.3" className="stroke-ink/30" strokeWidth="0.035" />
@@ -219,7 +219,9 @@ function PlanSvg({
         const available = a.status === 'available';
         const d = path(z.outline);
         const areaText = `${formatArea(a.area, locale)} ${common.sqm}`;
-        const thirdText = sold ? common.status.sold : `${a.rooms} ${common.roomsShort}`;
+        // Reserved and sold units name their status (not only a hatch or a
+        // missing wash); available ones show the room count.
+        const thirdText = available ? `${a.rooms} ${common.roomsShort}` : common.statusShort[a.status];
         // Keep the text block inside the slot along the corridor, clear of the
         // status line: in landscape by the widest caption (estimated at its
         // on-screen size), in portrait by the block's height (three lines).
@@ -234,7 +236,7 @@ function PlanSvg({
         const hover = (e: React.PointerEvent, id: string | null) => {
           if (canHover(e.pointerType)) onHoverApartment?.(id);
         };
-        // Number, area, rooms (or "sold"): drawn twice — a halo in the zone's
+        // Number, area, rooms (or the status): drawn twice — a halo in the zone's
         // own tone, then the text — so room partitions and the reserved hatch
         // stop short of every glyph.
         const lines = [
@@ -242,7 +244,7 @@ function PlanSvg({
             y: ly - fsMeta * 0.9,
             size: fsNo,
             text: a.number,
-            base: 'font-display font-light tabular',
+            base: 'font-display font-normal tabular',
             ink: sold ? 'fill-muted' : available ? 'fill-ink' : 'fill-ink/70',
           },
           {
@@ -255,9 +257,8 @@ function PlanSvg({
           {
             y: ly + fsMeta * 0.95 + fsStatus * 1.62,
             size: fsStatus,
-            spacing: fsStatus * 0.1,
             text: thirdText,
-            base: 'uppercase',
+            base: '',
             ink: sold ? 'fill-muted' : available ? (on ? 'fill-ink' : 'fill-ink/75') : 'fill-muted',
           },
         ];
@@ -268,7 +269,6 @@ function PlanSvg({
               x={lx}
               y={l.y}
               fontSize={l.size}
-              letterSpacing={l.spacing}
               {...(paint === 'ink'
                 ? { className: cn(l.base, l.ink, 'transition-[fill] duration-300 ease-premium') }
                 : {
@@ -482,6 +482,7 @@ function PlanSvg({
           label={t.north}
           size={fsLabel}
           at={[view.x + view.w - 1.5, view.y + 1.55]}
+          view={view}
         />
         <ScaleBar at={[view.x + (portrait ? 1.0 : 1.6), view.y + view.h - (portrait ? 1.0 : 1.3)]} unit={t.metre} size={fsLabel} />
       </g>
@@ -507,11 +508,10 @@ function PlanLabel({
       x={at[0]}
       y={at[1]}
       fontSize={size}
-      letterSpacing={size * 0.16}
       textAnchor="middle"
       dominantBaseline="central"
       transform={rotate ? `rotate(${rotate} ${at[0]} ${at[1]})` : undefined}
-      className={cn('uppercase', className)}
+      className={className}
     >
       {children}
     </text>
@@ -519,11 +519,36 @@ function PlanLabel({
 }
 
 /** A thin needle in a hairline circle, turned with the drawing. */
-function NorthMark({ frame, north, label, size, at }: { frame: PlanFrame; north: number; label: string; size: number; at: Vec2 }) {
+function NorthMark({
+  frame,
+  north,
+  label,
+  size,
+  at,
+  view,
+}: {
+  frame: PlanFrame;
+  north: number;
+  label: string;
+  size: number;
+  at: Vec2;
+  /** The drawing's viewBox: the letter, set at the needle's tip, must stay inside it. */
+  view: { x: number; y: number; w: number; h: number };
+}) {
   const r = 0.8;
   const angle = frame.rotation + north;
+  // Where the letter lands once turned with the needle (portrait turns north
+  // to the side): pull the whole mark in by any overflow past the right or
+  // top edge, with half a glyph of clearance.
+  const reach = r + size * 0.9;
+  const rad = (angle * Math.PI) / 180;
+  const lx = at[0] + Math.sin(rad) * reach;
+  const ly = at[1] - Math.cos(rad) * reach;
+  const pad = size * 0.75;
+  const x = at[0] - Math.max(0, lx + pad - (view.x + view.w));
+  const y = at[1] + Math.max(0, view.y + pad - ly);
   return (
-    <g transform={`translate(${at[0]} ${at[1]}) rotate(${angle})`}>
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
       <circle r={r} fill="none" className="stroke-ink/30" strokeWidth={0.75} vectorEffect="non-scaling-stroke" />
       <path d={`M0 ${-r * 0.8}L${r * 0.26} ${r * 0.45}L0 ${r * 0.2}L${-r * 0.26} ${r * 0.45}Z`} className="fill-ink/70" />
       <text

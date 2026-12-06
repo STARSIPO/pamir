@@ -18,7 +18,6 @@ export interface ViewerLabels {
   modeLabel: string;
   mode2d: string;
   mode3d: string;
-  soon: string;
   explication: string;
   indoorTotal: string;
   model3d: Model3DLabels;
@@ -55,9 +54,9 @@ function glideTo(el: HTMLElement, gap = 16) {
  *
  * `ViewerMode` switches between the 2D plan and the 3D scene (Model3DSlot).
  * Both implement ApartmentViewProps, so the selection state kept here
- * (hovered / pinned room) survives a mode change. Until an apartment has a
- * model, «3D — скоро» opens the slot's quiet "coming soon" plate, which leads
- * back to the plan.
+ * (hovered / pinned room) survives a mode change. The switch is shown only
+ * for an apartment with a `model3D`; every other apartment shows the 2D plan
+ * alone (no switch, no "coming soon").
  */
 export function PlanViewer({
   apartment,
@@ -131,39 +130,36 @@ export function PlanViewer({
     <div className="grid gap-y-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-gutter lg:gap-y-12">
       <section aria-labelledby="apartment-plan-title" className="min-w-0 lg:col-span-7 lg:row-start-1 xl:col-span-8">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <h2 id="apartment-plan-title" className="label flex items-center gap-3 text-muted">
+          <h2 id="apartment-plan-title" className="kicker flex items-center gap-3 text-muted">
             <span aria-hidden="true" className="h-px w-6 bg-accent" />
             {labels.title}
           </h2>
 
-          {/* Segmented 2D | 3D switch. Without a model, 3D shows the "soon" plate. */}
-          <div role="group" aria-label={labels.modeLabel} className="inline-flex border border-line/20">
-            {(['2d', '3d'] as const).map((m) => {
-              const on = mode === m;
-              const soon = m === '3d' && !has3D;
-              return (
-                <button
-                  key={m}
-                  ref={m === '2d' ? button2dRef : undefined}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => choose(m)}
-                  className={cn(
-                    'label flex min-h-11 items-center gap-2 px-5 transition-colors duration-300 ease-premium',
-                    on ? 'bg-ink text-canvas' : soon ? 'text-muted hover:bg-ink/5 hover:text-ink' : 'text-ink hover:bg-ink/5',
-                  )}
-                >
-                  <span className="tabular">{m === '2d' ? labels.mode2d : labels.mode3d}</span>
-                  {soon && (
-                    <span>
-                      <span aria-hidden="true">— </span>
-                      {labels.soon}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          {/* Segmented 2D | 3D switch — only for an apartment that has a 3D
+              model. Without one the plan is the whole viewer: no control that
+              leads to an empty plate, and no promise of a model to come. */}
+          {has3D && (
+            <div role="group" aria-label={labels.modeLabel} className="inline-flex border border-line/20">
+              {(['2d', '3d'] as const).map((m) => {
+                const on = mode === m;
+                return (
+                  <button
+                    key={m}
+                    ref={m === '2d' ? button2dRef : undefined}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => choose(m)}
+                    className={cn(
+                      'label flex min-h-11 items-center gap-2 px-5 transition-colors duration-300 ease-premium',
+                      on ? 'bg-accent-strong text-on-accent' : 'text-ink hover:bg-ink/5',
+                    )}
+                  >
+                    <span className="tabular">{m === '2d' ? labels.mode2d : labels.mode3d}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* The plate: the drawing sits on the surface tone in a hairline frame.
@@ -172,7 +168,7 @@ export function PlanViewer({
           ref={plateRef}
           className="mt-5 border border-line/15 bg-surface px-3 pb-3 pt-5 max-sm:-mx-[var(--gutter)] max-sm:border-x-0 sm:px-8 sm:pb-4 sm:pt-6 md:px-12 md:pb-6 md:pt-10"
         >
-          {mode === '2d' ? (
+          {mode === '2d' || !has3D ? (
             <ApartmentPlan2D
               key={apartment.id}
               {...view}
@@ -203,12 +199,12 @@ export function PlanViewer({
           is a toggle that pins its room (click, tap, Enter or Space). */}
       <section aria-labelledby="apartment-rooms-title" className="min-w-0 self-start lg:col-span-7 lg:row-start-2 xl:col-span-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line/15 pb-4">
-          <h2 id="apartment-rooms-title" className="label text-muted">
+          <h2 id="apartment-rooms-title" className="kicker text-muted">
             {labels.explication}
           </h2>
           <p className="text-sm text-muted">
             {labels.indoorTotal}{' '}
-            <span className="whitespace-nowrap font-display text-base font-light tabular text-ink md:text-lg">
+            <span className="whitespace-nowrap font-display text-base font-normal tabular text-ink md:text-lg">
               {formatArea(apartment.area, locale)} {sqm}
             </span>
           </p>
@@ -245,7 +241,7 @@ export function PlanViewer({
                   <span className={cn('flex-1 text-base', isOutdoor(r.type) ? 'text-muted' : 'text-ink')}>
                     {labels.plan.room[r.type]}
                   </span>
-                  <span className="pr-2 font-display text-base font-light tabular text-ink md:text-[1.0625rem]">
+                  <span className="pr-2 font-display text-base font-normal tabular text-ink md:text-[1.0625rem]">
                     {formatArea(r.area, locale)} <span className="text-sm text-muted">{sqm}</span>
                   </span>
                 </button>

@@ -39,7 +39,7 @@ export function FieldRow({
     >
       <div className="flex items-baseline gap-3 md:pt-[0.95rem]">
         {index && (
-          <span aria-hidden="true" className="label tabular text-muted/70">
+          <span aria-hidden="true" className="w-6 shrink-0 font-display text-[1.125rem] italic leading-none tabular text-accent">
             {index}
           </span>
         )}
@@ -110,16 +110,18 @@ export function ChoiceGroup<T extends string | number>({
               className={cn(
                 'flex min-h-11 w-full flex-col items-center justify-center gap-1 border px-3 py-2 text-center',
                 'transition-[background-color,border-color,color] duration-500 ease-premium',
-                'border-line/25 text-ink/80 hover:border-line/60 hover:text-ink',
-                'peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas',
+                'border-line/40 text-ink/80 hover:border-line/60 hover:text-ink',
+                'peer-checked:border-accent-strong peer-checked:bg-accent-strong peer-checked:text-on-accent',
                 'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent-strong',
-                numeric ? 'min-h-12 font-display text-[1.0625rem] font-light tabular' : 'label',
+                numeric ? 'min-h-12 font-display text-[1.0625rem] font-normal tabular' : 'label',
                 !grid && 'px-4',
               )}
             >
               <span className="text-balance">{o.label}</span>
               {o.hint && (
-                <span className="text-[0.75rem] font-normal normal-case tracking-normal tabular opacity-70">{o.hint}</span>
+                // 90%: the hint stays a step below the label and above 4.5:1
+                // on every ground (light, both dark planes, the checked fill).
+                <span className="text-[0.75rem] font-normal normal-case tracking-normal tabular opacity-90">{o.hint}</span>
               )}
             </span>
           </label>
@@ -188,10 +190,11 @@ export function RangeSlider({
 
   return (
     <div className="relative h-11">
-      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-line/20" />
+      {/* The untravelled rule at 50%: ≥ 3:1 on the light and the dark grounds. */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-line/50" />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/2 h-px bg-ink"
+        className="pointer-events-none absolute left-0 top-1/2 h-px bg-accent-strong"
         style={{ width: thumbPos(pct) }}
       />
       {ticks &&
@@ -203,7 +206,7 @@ export function RangeSlider({
             aria-hidden="true"
             className={cn(
               'pointer-events-none absolute top-1/2 mt-2 h-1.5 w-px -translate-x-1/2',
-              min + i <= clamped ? 'bg-ink/50' : 'bg-line/25',
+              min + i <= clamped ? 'bg-accent-strong/70' : 'bg-line/30',
             )}
             style={{ left: thumbPos((i / span) * 100) }}
           />
@@ -224,9 +227,9 @@ export function RangeSlider({
           // The ring hugs the 44px strip, clear of the min / max captions under it.
           'relative block h-11 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-offset-0',
           '[&::-webkit-slider-runnable-track]:h-4 [&::-webkit-slider-runnable-track]:bg-transparent',
-          '[&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-ink',
+          '[&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-accent-strong',
           '[&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-300 [&::-webkit-slider-thumb]:ease-premium hover:[&::-webkit-slider-thumb]:scale-110 active:[&::-webkit-slider-thumb]:scale-125',
-          '[&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-ink',
+          '[&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-accent-strong',
         )}
       />
     </div>
@@ -282,7 +285,7 @@ export function NumberField({
 
   return (
     <div className={cn('flex items-baseline gap-2', className)}>
-      {prefix && <span className="font-display text-display-sm font-light text-muted">{prefix}</span>}
+      {prefix && <span className="font-display text-display-sm font-normal text-muted">{prefix}</span>}
       <input
         id={id}
         type="text"
@@ -319,10 +322,12 @@ export function NumberField({
           // is top padding cancelled by an equal negative margin, so the
           // field reaches up into the space above it while the text and its
           // rule stay where the row's baseline puts them.
-          'min-h-11 min-w-[2.75rem] -mt-3.5 rounded-none border-0 border-b border-line/30 bg-transparent px-0 pb-1 pt-3.5',
-          'font-display text-display-sm font-light tabular text-ink outline-none',
+          // The rule is the field's only boundary: 60% keeps it ≥ 3:1 on every
+          // ground (≈ 4:1 light, 5.3–6:1 dark); hover steps up as in the lead form.
+          'min-h-11 min-w-[2.75rem] -mt-3.5 rounded-none border-0 border-b border-line/60 bg-transparent px-0 pb-1 pt-3.5',
+          'font-display text-display-sm font-normal tabular text-ink outline-none',
           // Focus draws the rule in ink at 2px, as the lead form's fields do.
-          'transition-[border-color,box-shadow] duration-500 ease-premium hover:border-line/60',
+          'transition-[border-color,box-shadow] duration-500 ease-premium hover:border-line/80',
           'focus:border-ink focus:shadow-[0_1px_0_0_rgb(var(--ink))] focus-visible:outline-none',
         )}
       />
