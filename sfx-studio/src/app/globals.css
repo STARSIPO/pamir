@@ -277,21 +277,21 @@ html.noise-on .noise {
     transform: translate3d(0, 0, 0);
   }
 }
+/* The blurred variant redefines the same keyframes rather than switching
+   animation-name: a new name would replay the entrance whenever the query
+   flips (e.g. a window resized across 1024px). */
 @media (width >= 1024px) and (hover: hover) {
-  .hero-in {
-    animation-name: hero-in-focus;
-  }
-}
-@keyframes hero-in-focus {
-  from {
-    opacity: 0.16;
-    filter: blur(14px);
-    transform: translate3d(0, 0.35em, 0);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0);
+  @keyframes hero-in {
+    from {
+      opacity: 0.16;
+      filter: blur(14px);
+      transform: translate3d(0, 0.35em, 0);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0);
+    }
   }
 }
 /* Lighter variant (no blur) for larger blocks, e.g. case page headers */

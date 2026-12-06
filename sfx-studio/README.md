@@ -97,7 +97,9 @@ Everything below is realistic **demo data**. Replace it before launch.
 **Real case images.** Case covers are generated artwork: a tinted gradient
 plus an abstract UI mock-up chosen by `cover` and coloured by `hue`. To show a
 real screenshot, put the file in `public/` and set `image: '/work/nordpay.jpg'`
-on the case. A 16:10 image, ideally 2400 px wide, works best.
+on the case. A 16:10 image, ideally 2400 px wide, works best. It is served
+through the Next.js image optimizer (resized, AVIF/WebP) as a plain `<img>`
+built with `getImageProps`, so no image component code ships to the browser.
 
 **Testimonial photos.** Put a square image (at least 160×160) in
 `public/testimonials/` and set `photo`. Without a photo, a monogram is shown.
@@ -173,24 +175,30 @@ scripts/                   build-fonts.py, build-icons.mjs
 
 Measured with Lighthouse 12.8 (mobile: simulated slow 4G and 4× CPU slowdown) on
 a production build served over HTTP/2 with pre-compressed brotli files, as a CDN
-serves them. Five runs per page:
+serves them. Eight runs for each home page, three to five for case pages:
 
 | Page | Performance (median) | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| `/` mobile | 97–99 (98) | 100 | 100 | 100 |
-| `/ru` mobile | 94–99 (98) | 100 | 100 | 100 |
-| `/work/*` mobile | 97–100 (99) | 100 | 100 | 100 |
+| `/` mobile | 92–97 (95) | 100 | 100 | 100 |
+| `/ru` mobile | 95–97 (96) | 100 | 100 | 100 |
+| `/work/*` mobile | 99–100 (99) | 100 | 100 | 100 |
 | any page, desktop | 100 | 100 | 100 | 100 |
 
-On mobile, FCP is about 0.9 s and CLS is 0. LCP (1.5–2.3 s) and TBT
-(60–220 ms) vary from run to run:
+On mobile, FCP is about 0.9–1.0 s and CLS is 0. LCP (1.8–2.3 s) and TBT
+(150–300 ms on the home page, under 100 ms on case pages) vary from run to run:
 - when the scripts finish loading before the first frame is shown, Lighthouse
   charges their download to LCP;
-- most of TBT is one start-up task: compiling React and the Next.js runtime.
+- most of TBT is the start-up of React and the Next.js runtime, plus the first
+  layout of the page.
+
+Lighthouse slows down the CPU of the machine it runs on by 4×, so a slower or
+busy machine shows a higher TBT and a lower score for the same page. These runs
+were made on a shared cloud VM; earlier runs of a near-identical build on a
+quieter VM gave the home page a median of 97–98.
 
 > Measure the deployed site (e.g. PageSpeed Insights) and look at several
-> runs. A local `next start` serves files over HTTP/1.1 with gzip and shows
-> about 92–98 on mobile.
+> runs. A local `next start` serves files over HTTP/1.1 with gzip and scores a
+> few points lower on mobile.
 
 What keeps it fast:
 - **Progressive WebGL.**
@@ -207,10 +215,13 @@ What keeps it fast:
   - `content-visibility: auto` on sections below the fold.
   - GSAP loads only near the process section.
   - Framer Motion is used only by the testimonials slider and the lead form.
-    Both are still server-rendered, but load as separate chunks that are
-    compiled after the first paint (`src/components/sections/lazy.tsx`). The
-    animation features load after the first interaction, or once the page is
-    idle.
+    Both are still server-rendered in place, but their code loads as separate
+    chunks that are compiled after the first paint
+    (`src/components/sections/lazy.tsx`). They are deliberately not wrapped in
+    `<Suspense>`: React would stream such large boundaries into a hidden
+    `<div>` at the end of the page and move them with a script, so they would
+    be invisible without JavaScript. The animation features load after the
+    first interaction, or once the page is idle.
   - Case mock-ups on the home page render as they approach the viewport.
   - Brand icons are small files drawn with a CSS mask. Each file is requested
     only when its icon is rendered.

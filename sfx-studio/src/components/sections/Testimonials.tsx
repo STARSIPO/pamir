@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { testimonials } from '@/data/testimonials';
@@ -25,7 +25,12 @@ function Avatar({ name, photo, hue }: { name: string; photo?: string; hue: numbe
       className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full font-display text-base font-medium text-white ring-1 ring-white/15 md:h-16 md:w-16"
       style={{ background: `linear-gradient(135deg, hsl(${hue} 80% 62%), hsl(${hue + 50} 70% 32%))` }}
     >
-      {photo ? <Image src={photo} alt="" fill sizes="64px" className="object-cover" /> : <span aria-hidden="true">{initials}</span>}
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- next/image props without its client component
+        <img {...getImageProps({ src: photo, alt: '', fill: true, sizes: '64px', className: 'object-cover' }).props} alt="" />
+      ) : (
+        <span aria-hidden="true">{initials}</span>
+      )}
     </span>
   );
 }

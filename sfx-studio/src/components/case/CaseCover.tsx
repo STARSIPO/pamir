@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import type { Case } from '@/data/cases';
 import { cn } from '@/lib/cn';
 import { Mock } from './Mock';
@@ -12,6 +12,10 @@ import { LazyMock } from './LazyMock';
  * `lazy`: the mock-up (the heavy part of the markup) is rendered in the
  * browser once the cover approaches the viewport — keeps the home page's HTML
  * and hydration small. The gradient scene itself is always server-rendered.
+ *
+ * A real image is a plain <img> with the props next/image would give it
+ * (responsive srcset through the image optimizer): <Image> is a client
+ * component and would add its code to every page that shows a cover.
  */
 export function CaseCover({
   item,
@@ -27,9 +31,18 @@ export function CaseCover({
   sizes?: string;
 }) {
   if (item.image) {
+    const { props } = getImageProps({
+      src: item.image,
+      alt: '',
+      fill: true,
+      sizes,
+      className: 'object-cover',
+      ...(priority ? { loading: 'eager', fetchPriority: 'high' } : {}),
+    });
     return (
       <div className={cn('relative overflow-hidden', className)}>
-        <Image src={item.image} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- server-rendered next/image props, see above */}
+        <img {...props} alt="" />
       </div>
     );
   }
