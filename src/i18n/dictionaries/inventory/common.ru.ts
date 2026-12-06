@@ -23,6 +23,8 @@ export const commonRu = {
   rooms: { 1: '1 комната', 2: '2 комнаты', 3: '3 комнаты', 4: '4 комнаты' } as Record<number, string>,
   status: { available: 'Доступна', reserved: 'Забронирована', sold: 'Продана' },
   statusPlural: { available: 'Доступны', reserved: 'Бронь', sold: 'Проданы' },
+  /** On the floor plan: a slot has room for one short word. */
+  statusShort: { available: 'Доступна', reserved: 'Бронь', sold: 'Продана' },
   type: { standard: 'Стандарт', corner: 'Угловая', penthouse: 'Пентхаус' },
   outdoor: { none: 'Нет', balcony: 'Балкон', terrace: 'Терраса' },
   room: {
@@ -57,7 +59,4 @@ export const commonRu = {
   leadContext: 'Заявка по квартире',
   /** Floorplans section of a project with a selector → its first step, the complex scheme. */
   viewOnScheme: 'Смотреть квартиры на схеме комплекса',
-  /** Floorplans subtitle when the selector and the calculator are on the page (instead of «уточняйте у отдела продаж»). */
-  plansSubtitle:
-    'Типы квартир по числу комнат. Площадь и цена каждой квартиры — в выборе на схеме, расчёт с рассрочкой — в калькуляторе ниже.',
 };

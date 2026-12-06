@@ -30,8 +30,8 @@ export const projects: Project[] = [
     slug: 'botanic-star-2-blocks-3-4',
     name: { ru: 'Botanic Star 2 — блоки 3 и 4', ro: 'Botanic Star 2 — blocurile 3 și 4' },
     tagline: {
-      ru: 'Современный жилой комплекс в секторе Ботаника',
-      ro: 'Complex rezidențial modern în sectorul Botanica',
+      ru: 'Жилой комплекс в секторе Ботаника',
+      ro: 'Complex rezidențial în sectorul Botanica',
     },
     status: 'construction',
     district: { ru: 'Ботаника', ro: 'Botanica' },
@@ -46,14 +46,13 @@ export const projects: Project[] = [
       ru: 'Завершающие блоки квартала Botanic Star 2 с закрытым двором, подземной парковкой и автономным отоплением.',
       ro: 'Blocurile finale ale cvartalului Botanic Star 2, cu curte închisă, parcare subterană și încălzire autonomă.',
     },
+    // One paragraph: the engineering and the neighbourhood are listed in
+    // full below (specs, advantages, «Рядом с домом»), so they are not
+    // retold here.
     description: [
       {
-        ru: 'Botanic Star 2 продолжает застройку одного из самых зелёных секторов Кишинёва. Блоки 3 и 4 завершают архитектурный ансамбль квартала: сдержанные фасады, продуманные планировки и закрытая благоустроенная территория для жильцов.',
-        ro: 'Botanic Star 2 continuă dezvoltarea unuia dintre cele mai verzi sectoare din Chișinău. Blocurile 3 și 4 completează ansamblul arhitectural al cvartalului: fațade sobre, planuri gândite și un teritoriu închis, amenajat pentru locatari.',
-      },
-      {
-        ru: 'Комплекс рассчитан на комфортную повседневную жизнь: автономное отопление, тёплые полы, видеонаблюдение и подземный паркинг. Рядом — школы, детские сады, магазины и остановки общественного транспорта.',
-        ro: 'Complexul este gândit pentru un trai comod: încălzire autonomă, pardoseli calde, supraveghere video și parcare subterană. În apropiere — școli, grădinițe, magazine și stații de transport public.',
+        ru: 'Блоки 3 и 4 завершают квартал Botanic Star 2 в секторе Ботаника, одном из самых зелёных в Кишинёве. Территория комплекса закрыта и благоустроена для жильцов.',
+        ro: 'Blocurile 3 și 4 completează cvartalul Botanic Star 2 din sectorul Botanica, unul dintre cele mai verzi din Chișinău. Teritoriul complexului este închis și amenajat pentru locatari.',
       },
     ],
     specs: [
@@ -68,7 +67,8 @@ export const projects: Project[] = [
       { icon: 'seismic', label: { ru: 'Сейсмостойкость', ro: 'Rezistență seismică' } },
       { icon: 'warm-floor', label: { ru: 'Тёплые полы', ro: 'Pardoseli calde' } },
       { icon: 'heating', label: { ru: 'Автономный котёл', ro: 'Cazan autonom' } },
-      { icon: 'mortgage', label: { ru: 'Ипотека / Prima Casă', ro: 'Ipotecă / Prima Casă' } },
+      // «Ипотека / Prima Casă» removed (2026-10-31): the site promises no
+      // mortgage, instalment or state programme until the owner confirms one.
       { icon: 'closed-yard', label: { ru: 'Закрытый двор', ro: 'Curte închisă' } },
       { icon: 'video', label: { ru: 'Видеонаблюдение', ro: 'Supraveghere video' } },
       { icon: 'parking', label: { ru: 'Подземная парковка', ro: 'Parcare subterană' } },
@@ -115,8 +115,8 @@ export const projects: Project[] = [
     },
     description: [
       {
-        ru: 'Eco House создаётся для тех, кто ценит спокойный ритм жизни рядом с центром. Комплекс комфорт-класса сочетает энергоэффективные инженерные решения с продуманной территорией — озеленённым двором и детской площадкой.',
-        ro: 'Eco House este creat pentru cei care prețuiesc un ritm de viață liniștit aproape de centru. Complexul de clasă confort îmbină soluții inginerești eficiente energetic cu un teritoriu bine gândit — curte verde și loc de joacă.',
+        ru: 'Eco House строится в секторе Телецентр, недалеко от центра Кишинёва. Это комплекс комфорт-класса с озеленённым двором и детской площадкой.',
+        ro: 'Eco House se construiește în sectorul Telecentru, aproape de centrul Chișinăului. Este un complex de clasă confort, cu curte verde și loc de joacă.',
       },
     ],
     specs: [
@@ -140,7 +140,7 @@ export const projects: Project[] = [
       { id: 'eco-3r', rooms: 3, floor: TBD, available: false, status: 'unknown', placeholder: true },
     ],
     nearby: [
-      { icon: 'store', label: { ru: 'Магазины рядом', ro: 'Magazine în apropiere' } },
+      { icon: 'store', label: { ru: 'Магазины', ro: 'Magazine' } },
       { icon: 'park', label: { ru: 'Зелёные зоны', ro: 'Zone verzi' } },
       { icon: 'transport', label: { ru: 'Транспорт', ro: 'Transport' } },
     ],
@@ -166,8 +166,8 @@ export const projects: Project[] = [
     },
     description: [
       {
-        ru: 'Блок 2 — часть уже сданной очереди квартала Botanic Star 2. Дом заселён, двор благоустроен, вся инфраструктура сектора Ботаника — в шаговой доступности.',
-        ro: 'Blocul 2 face parte din etapa deja finalizată a cvartalului Botanic Star 2. Blocul este locuit, curtea amenajată, iar întreaga infrastructură a sectorului Botanica se află la câțiva pași.',
+        ru: 'Блок 2 входит в сданную очередь квартала Botanic Star 2 в секторе Ботаника. Дом заселён, двор благоустроен.',
+        ro: 'Blocul 2 face parte din etapa finalizată a cvartalului Botanic Star 2 din sectorul Botanica. Blocul este locuit, iar curtea este amenajată.',
       },
     ],
     specs: [
@@ -213,8 +213,8 @@ export const projects: Project[] = [
     },
     description: [
       {
-        ru: 'Блок 1 открыл квартал Botanic Star 2. Дом полностью заселён и стал частью сложившейся жилой среды сектора Ботаника с развитой инфраструктурой.',
-        ro: 'Blocul 1 a deschis cvartalul Botanic Star 2. Blocul este complet locuit și face parte din mediul rezidențial consolidat al sectorului Botanica, cu infrastructură dezvoltată.',
+        ru: 'С блока 1 начался квартал Botanic Star 2 в секторе Ботаника. Дом сдан и полностью заселён.',
+        ro: 'Cu blocul 1 a început cvartalul Botanic Star 2 din sectorul Botanica. Blocul este finalizat și complet locuit.',
       },
     ],
     specs: [
@@ -262,8 +262,8 @@ export const projects: Project[] = [
     },
     description: [
       {
-        ru: 'Botanic Star дал название целой линейке проектов компании. Комплекс расположен в центральной части сектора Ботаника и полностью заселён.',
-        ro: 'Botanic Star a dat numele unei întregi linii de proiecte ale companiei. Complexul este situat în partea centrală a sectorului Botanica și este complet locuit.',
+        ru: 'Botanic Star дал имя линейке проектов Botanic. Комплекс стоит в центральной части сектора Ботаника и полностью заселён.',
+        ro: 'Botanic Star a dat numele liniei de proiecte Botanic. Complexul se află în partea centrală a sectorului Botanica și este complet locuit.',
       },
     ],
     specs: [
@@ -307,14 +307,14 @@ export const projects: Project[] = [
     },
     description: [
       {
-        ru: 'Botanic Park — завершённый жилой комплекс с продуманной инфраструктурой прямо на территории: детская площадка, супермаркет, парковка и детский сад. Всё необходимое для повседневной жизни — рядом с домом.',
-        ro: 'Botanic Park este un complex rezidențial finalizat, cu infrastructură bine gândită chiar pe teritoriu: loc de joacă, supermarket, parcare și grădiniță. Tot ce este necesar pentru viața de zi cu zi — lângă casă.',
+        // The amenities themselves are listed once, in Advantages below.
+        ru: 'Botanic Park — сданный комплекс в секторе Ботаника с собственной инфраструктурой на территории.',
+        ro: 'Botanic Park este un complex finalizat în sectorul Botanica, cu infrastructură proprie pe teritoriu.',
       },
     ],
     specs: [
       { key: 'status', label: { ru: 'Статус', ro: 'Status' }, value: { ru: 'Сдан', ro: 'Finalizat' } },
       { key: 'district', label: { ru: 'Район', ro: 'Sector' }, value: { ru: 'Ботаника', ro: 'Botanica' } },
-      { key: 'infra', label: { ru: 'Инфраструктура', ro: 'Infrastructură' }, value: { ru: 'Супермаркет, детсад', ro: 'Supermarket, grădiniță' } },
     ],
     advantages: [
       { icon: 'playground', label: { ru: 'Детская площадка', ro: 'Loc de joacă' } },

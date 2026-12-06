@@ -39,9 +39,10 @@ export function Logo({
     <span className={cn('inline-flex items-center gap-3', className)}>
       <LogoMark />
       {showWordmark && (
-        <span className="flex flex-col font-display leading-none">
-          <span className="text-[1.05rem] font-medium uppercase tracking-[0.28em]">Pamir</span>
-          <span className="mt-1 text-[0.56rem] font-normal uppercase tracking-[0.42em] opacity-70">
+        <span className="flex flex-col leading-none">
+          {/* Serif capitals for the name, tracked grotesk for the trade. */}
+          <span className="font-display text-[1.375rem] font-medium uppercase tracking-[0.26em]">Pamir</span>
+          <span className="mt-1 font-sans text-[0.53rem] font-semibold uppercase tracking-[0.5em] opacity-70">
             Construct
           </span>
         </span>

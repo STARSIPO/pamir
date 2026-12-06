@@ -106,12 +106,26 @@ export default async function SelectBuildingPage(props: { params: Promise<Params
         />
       </SelectorShell>
 
-      {/* The demo notice is already under the title (SelectorShell). */}
-      <Recommender locale={locale} dict={dict} projectSlug={project.slug} id="recommend" showDemoNotice={false} />
+      {/* The demo notice is already under the title (SelectorShell). Dark
+          canvas: between the light scheme above and the light lead below. */}
+      <Recommender
+        locale={locale}
+        dict={dict}
+        projectSlug={project.slug}
+        id="recommend"
+        tone="canvas"
+        showDemoNotice={false}
+      />
 
       {/* «Оставить заявку» from the recommender (results and empty state)
-          lands here, on #lead, instead of leaving the selector. */}
-      <LeadSection locale={locale} dict={dict} projectName={projectName} id="lead" />
+          lands here, on #lead, instead of leaving the selector. On the light
+          surface (its canvas-alt becomes #E8EBE2, the form keeps the ink
+          tokens), so the page alternates — dark hero, light scheme, dark
+          recommender, light lead, dark footer — instead of closing on one
+          long dark run. */}
+      <div data-surface="light">
+        <LeadSection locale={locale} dict={dict} projectName={projectName} id="lead" />
+      </div>
     </>
   );
 }

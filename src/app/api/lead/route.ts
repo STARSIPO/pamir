@@ -27,6 +27,12 @@ async function notifyTelegram(text: string) {
   }).catch(() => {});
 }
 
+/**
+ * Lead endpoint (Node build only — the static export removes src/app/api and
+ * the form never calls it there). Validates with the shared schema, forwards
+ * to Telegram when TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are set, and always
+ * logs the lead server-side so none is lost while channels are being set up.
+ */
 export async function POST(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   if (rateLimited(ip)) {
@@ -54,16 +60,15 @@ export async function POST(req: Request) {
 
   const lines = [
     '🏗 <b>Pamir Construct — новая заявка</b>',
-    `👤 ${escapeHtml(d.name)}`,
+    d.name ? `👤 ${escapeHtml(d.name)}` : '👤 (имя не указано)',
     `📞 ${escapeHtml(d.phone)}`,
     d.email ? `✉️ ${escapeHtml(d.email)}` : '',
     d.project ? `🏢 Проект: ${escapeHtml(d.project)}` : '',
     // Already reads "Квартира №34, Блок 3, этаж 7" (in the buyer's language).
     d.apartment ? `🔑 ${escapeHtml(d.apartment)}` : '',
-    d.method ? `💬 Связь: ${d.method}` : '',
     d.subject ? `📌 Тема: ${escapeHtml(d.subject)}` : '',
     d.comment ? `📝 ${escapeHtml(d.comment)}` : '',
-    `🌐 ${d.locale} · ${escapeHtml(d.page)}`,
+    `🌐 ${d.locale} · ${d.variant} · ${escapeHtml(d.page)}`,
   ].filter(Boolean);
 
   const message = lines.join('\n');
@@ -72,7 +77,7 @@ export async function POST(req: Request) {
   await notifyTelegram(message);
   // TODO: wire SMTP/email or CRM here using process.env.* (see .env.example).
   //       For now, log server-side so leads are never lost during setup.
-  console.info('[lead]', JSON.stringify({ ...d, ip: undefined }));
+  console.info('[lead]', JSON.stringify({ ...d, company: undefined }));
 
   return NextResponse.json({ ok: true });
 }

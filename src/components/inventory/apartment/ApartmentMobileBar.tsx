@@ -15,7 +15,8 @@ const noop = () => () => {};
  * price and «Оставить заявку» in reach — over the room list and the notes
  * that follow. It never covers the plan, and it steps aside whenever one of
  * the `hideOn` blocks is on screen: the calculator (which has its own bar)
- * and the lead form.
+ * and the lead form — and while the site footer is, so its last row stays
+ * reachable.
  *
  * Portalled to <body>, so no transformed ancestor turns `fixed` into
  * `absolute`. A visual convenience only — hidden from assistive tech and out
@@ -74,19 +75,28 @@ export function ApartmentMobileBar({
     measure();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    const blocks = ids
-      .split(' ')
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => !!el);
-    if (blocks.length) {
+    // Keyed by name, not by element id: the site footer has none. The bar
+    // also steps aside for the footer, so its last row (RU / RO, «Наверх»)
+    // is never under the bar at the bottom of the page.
+    const blocks = new Map<Element, string>();
+    for (const id of ids.split(' ')) {
+      const el = document.getElementById(id);
+      if (el) blocks.set(el, id);
+    }
+    const footer = document.querySelector('footer');
+    if (footer) blocks.set(footer, 'footer');
+    if (blocks.size) {
       const io = new IntersectionObserver((entries) =>
         setCovered((prev) => {
           const next = { ...prev };
-          for (const e of entries) next[e.target.id] = e.isIntersecting;
+          for (const e of entries) {
+            const key = blocks.get(e.target);
+            if (key) next[key] = e.isIntersecting;
+          }
           return next;
         }),
       );
-      blocks.forEach((el) => io.observe(el));
+      blocks.forEach((_, el) => io.observe(el));
       observers.push(io);
     }
     return () => {
@@ -114,7 +124,7 @@ export function ApartmentMobileBar({
       <div className="border-t border-band-fg/15 bg-band px-[var(--gutter)] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 text-band-fg">
         <p className="label truncate text-band-muted">{label}</p>
         <div className="mt-1 flex items-center justify-between gap-x-5">
-          <p className="shrink-0 whitespace-nowrap font-display text-display-sm font-light tabular">{price}</p>
+          <p className="shrink-0 whitespace-nowrap font-display text-display-sm font-normal tabular">{price}</p>
           {/* 44px tall for the thumb; the negative margin keeps the row at
               the price's height, so the bar stays slim. */}
           <Link

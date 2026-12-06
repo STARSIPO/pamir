@@ -111,6 +111,142 @@
   color-scheme: light;
 }
 
+[data-theme='green'] {
+  /* Variant 4 — Deep Green (live since 2026-10-31, client's choice): a deep
+     forest canvas, a lighter green plane, warm-neutral light sections
+     (`.surface-light`) and one green for buttons. Photos keep their natural
+     colour (no grading). Contrast notes are against --canvas / --canvas-alt. */
+  --canvas: 16 42 35; /* #102A23 */
+  --canvas-alt: 24 57 47; /* #18392F */
+  --surface: 30 69 57; /* #1E4539 — fields and raised planes on dark */
+  --ink: 245 247 242; /* #F5F7F2 — 14.3:1 / 11.9:1 */
+  --muted: 186 201 191; /* #BAC9BF — 8.8:1 / 7.3:1 */
+  /* On the dark grounds the accent is a light green that reads as text and
+     as a 1px line; the button fill is its own token (--cta) below. */
+  --accent: 143 193 165; /* #8FC1A5 — 7.4:1 / 6.2:1 */
+  --accent-soft: 72 120 97; /* #487861 — decorative lines only */
+  --accent-strong: 170 212 188; /* #AAD4BC */
+  --on-accent: 16 42 35;
+  --accent-on-dark: 143 193 165;
+  --cta: 47 107 80; /* #2F6B50 — the brand green; light label 5.8:1 */
+  --cta-fg: 245 247 242;
+  --cta-hover: 54 122 91; /* #367A5B — light label 4.8:1 */
+  --cta-fg-hover: 245 247 242;
+  --band: 11 32 26; /* #0B201A — CTA and footer, one step deeper */
+  --band-fg: 245 247 242;
+  --band-muted: 186 201 191; /* 10:1 on band */
+  --danger: 242 150 136; /* #F29688 — 6.9:1 on canvas, 5.7:1 on canvas-alt, 4.8:1 on surface */
+  --danger-on-band: 242 150 136;
+  --line: 245 247 242;
+  --scrim: 9 22 18; /* photo overlay: a near-black, not a green wash */
+  --img-filter: none;
+  --map-filter: grayscale(1) invert(0.9) contrast(0.88);
+  color-scheme: dark;
+}
+
+/* Light sections inside the green theme: warm neutral ground, deep green
+   text, the brand green as accent (5.7:1 as text on #F4F5EF). Everything
+   inside a `.surface-light` (Section tone="light") follows without
+   per-component changes. In the other themes the class is a no-op. */
+[data-theme='green'] .surface-light,
+[data-theme='green'] [data-surface='light'] {
+  --canvas: 244 245 239; /* #F4F5EF */
+  --canvas-alt: 232 235 226; /* #E8EBE2 */
+  --surface: 255 255 255;
+  --ink: 23 44 36; /* #172C24 — 13.6:1 on canvas */
+  --muted: 77 97 87; /* #4D6157 — 6:1 on canvas, 5.5:1 on canvas-alt */
+  --accent: 47 107 80; /* #2F6B50 — 5.7:1 on canvas, 5.2:1 on canvas-alt */
+  --accent-soft: 157 191 173; /* #9DBFAD */
+  --accent-strong: 36 88 64; /* #245840 */
+  --on-accent: 245 247 242;
+  --cta: 47 107 80;
+  --cta-fg: 245 247 242;
+  --cta-hover: 36 88 64; /* light label 8:1 */
+  --cta-fg-hover: 245 247 242;
+  --danger: 162 59 42; /* #A23B2A — 5.9:1 on canvas */
+  --line: 23 44 36;
+  --map-filter: grayscale(1) contrast(1.05);
+  color-scheme: light;
+}
+
+[data-theme='emerald'] {
+  /* Variant 5 — Emerald & Brass (premium redesign, 2026-12). The client's
+     deep green, darkened and calmed towards bottle green, warm ivory type and
+     one brass accent. Light chapters (`.surface-light`) turn to ivory paper
+     with deep green ink and a bronze accent. Contrast notes are against
+     --canvas / --surface. */
+  --canvas: 14 27 23; /* #0E1B17 */
+  --canvas-alt: 19 36 30; /* #13241E */
+  --surface: 25 45 38; /* #192D26 */
+  --ink: 238 233 222; /* #EEE9DE — 14.7:1 */
+  --muted: 166 176 168; /* #A6B0A8 — 7.9:1 / 6.5:1 */
+  --accent: 201 173 122; /* #C9AD7A brass — 8.2:1 */
+  --accent-soft: 105 90 60; /* #695A3C — decorative lines only */
+  --accent-strong: 222 199 156; /* #DEC79C */
+  --on-accent: 14 27 23;
+  --accent-on-dark: 201 173 122;
+  --accent-strong-on-dark: 222 199 156;
+  --cta: 201 173 122; /* brass fill, deep green label 8.2:1 */
+  --cta-fg: 14 27 23;
+  --cta-hover: 222 199 156;
+  --cta-fg-hover: 14 27 23;
+  --band: 9 19 16; /* #091310 — closing band and footer */
+  --band-fg: 238 233 222;
+  --band-muted: 166 176 168; /* 8.4:1 on band */
+  --danger: 236 150 132; /* #EC9684 — 7.4:1 */
+  --danger-on-band: 236 150 132;
+  --line: 238 233 222;
+  --scrim: 6 13 11;
+  /* A breath of grading: the bright yellow and violet facades of the older
+     renders settle next to the brass without losing their colour. */
+  --img-filter: saturate(0.88) contrast(1.03);
+  --map-filter: grayscale(1) invert(0.9) contrast(0.85) sepia(0.12);
+  color-scheme: dark;
+}
+
+/* Ivory paper chapters of the emerald theme. Bronze accent: 5.4:1 as text
+   on the paper, 4.9:1 on paper-alt. Buttons turn deep green. */
+[data-theme='emerald'] .surface-light,
+[data-theme='emerald'] [data-surface='light'] {
+  --canvas: 243 239 230; /* #F3EFE6 */
+  --canvas-alt: 234 228 216; /* #EAE4D8 */
+  --surface: 250 248 243; /* #FAF8F3 */
+  --ink: 17 31 26; /* #111F1A */
+  --muted: 88 98 92; /* #58625C — 5.5:1 / 5:1 */
+  --accent: 120 92 50; /* #785C32 */
+  --accent-soft: 205 186 147; /* #CDBA93 */
+  --accent-strong: 94 71 36; /* #5E4724 */
+  --on-accent: 243 239 230;
+  --cta: 17 31 26;
+  --cta-fg: 243 239 230;
+  --cta-hover: 120 92 50;
+  --cta-fg-hover: 243 239 230;
+  --danger: 162 59 42; /* #A23B2A — 5.9:1 */
+  --line: 17 31 26;
+  --map-filter: grayscale(1) contrast(1.02) sepia(0.14);
+  color-scheme: light;
+}
+
+/* Dark grounds inside a paper chapter (a band, a photo plate) keep the
+   brass button rather than the paper's deep green one. */
+[data-theme='emerald'] :is(.ground-dark, [data-ground='dark'], .ground-photo, [data-ground='photo'], .bg-band, .bg-scrim) {
+  --cta: var(--accent-on-dark);
+  --cta-fg: var(--band);
+  --cta-hover: var(--accent-strong-on-dark);
+  --cta-fg-hover: var(--band);
+}
+
+/* Button fill in the earlier themes: ink, accent-strong on hover (as before). */
+[data-theme='warm'],
+[data-theme='dark'],
+[data-theme='stone'],
+:root:not([data-theme]) {
+  --cta: var(--ink);
+  --cta-fg: var(--canvas);
+  --cta-hover: var(--accent-strong);
+  --cta-fg-hover: var(--on-accent);
+}
+
 :root {
   --header-h: 88px;
   --header-h-compact: 68px;
@@ -153,11 +289,30 @@ body {
   background-color: rgb(var(--canvas));
   color: rgb(var(--ink));
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-feature-settings: 'cv11', 'ss01';
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* Film grain over the whole page: one fixed, static layer (rasterised once),
+   so photographs, flat green planes and the paper chapters share one
+   material. Never intercepts input. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+}
+
+/* The display serif sets lining figures: prices, floors and phone numbers
+   stand on the baseline like the capitals around them. */
+.font-display {
+  font-feature-settings: 'lnum' 1, 'kern' 1;
 }
 
 /* accent-strong, not accent: white on warm #9A8264 is 3.2:1 and selected
@@ -226,9 +381,14 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  [data-reveal] .word {
+  [data-reveal] .word-i {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .marquee-track,
+  .hero-rise,
+  .scroll-cue::after {
+    animation: none !important;
   }
 }
 
@@ -257,12 +417,12 @@ html {
     }
   }
 
-  /* Small tracked uppercase label — section indices, meta, captions. */
+  /* Small label — section indices, meta, captions. Sentence case and 13px:
+     tracked all-caps at 11.5px read as noise in long Russian/Romanian words. */
   .label {
-    font-size: 0.72rem;
-    line-height: 1.2;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
     font-weight: 500;
   }
 
@@ -295,7 +455,7 @@ html {
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.5s var(--ease-premium);
+    transition: background-size 0.3s var(--ease-premium);
   }
   .link-underline:hover,
   .link-line:hover,
@@ -303,17 +463,28 @@ html {
     background-size: 100% 1px;
   }
 
-  /* Underline that is present at rest and re-draws on hover. */
+  /* Underline that is present at rest and re-draws on hover. Drawn in the
+     accent, so links read as links on every ground. */
   .link-rule {
-    background-image: linear-gradient(currentColor, currentColor);
+    background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
     background-size: 100% 1px;
     background-position: 100% 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.6s var(--ease-arch);
+    transition: background-size 0.4s var(--ease-arch);
   }
   .link-rule:hover,
   .group:hover .link-rule {
-    animation: link-redraw 0.9s var(--ease-arch);
+    animation: link-redraw 0.6s var(--ease-arch);
+  }
+
+  /* The current page in a navigation list: a standing 2px accent rule under
+     the label, so the state is shown by a mark and not by colour alone. Over
+     photographs (.text-white) the accent resolves to its dark-ground value. */
+  .link-current {
+    background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+    background-size: 100% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
   }
 
   .prose-lead {
@@ -334,12 +505,12 @@ html {
   /* Slow, small zoom on hover. Put `.zoom-media` on the frame and `.group`
      on the link/card; the <img> inside scales. */
   .zoom-media img {
-    transition: transform 1.4s var(--ease-premium);
+    transition: transform 0.8s var(--ease-premium);
     will-change: auto;
   }
   .group:hover .zoom-media img,
   .zoom-media:hover img {
-    transform: scale(1.035);
+    transform: scale(1.025);
   }
 
   /* ------------------------------------------------------------------
@@ -350,16 +521,26 @@ html {
     display: inline-block;
     padding-bottom: 0.08em;
   }
-  [data-reveal='hidden'] .word {
-    opacity: 0;
-    transform: translateY(0.45em);
+  .word-i {
+    display: inline-block;
   }
-  [data-reveal='shown'] .word {
+  /* Each word rises out of its own line, as if from under a ruler: the outer
+     span clips (generously, so accents, the RO comma-below and italic
+     overhangs are never cut), the inner one travels. A 45ms ladder capped at
+     0.45s; even a long headline has arrived within 1.4s. */
+  [data-reveal] .word {
+    clip-path: inset(-0.4em -0.3em -0.22em -0.3em);
+  }
+  [data-reveal='hidden'] .word-i {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  [data-reveal='shown'] .word-i {
     opacity: 1;
     transform: translateY(0);
     transition:
-      opacity 0.8s var(--ease-premium) calc(var(--i, 0) * 45ms),
-      transform 0.8s var(--ease-premium) calc(var(--i, 0) * 45ms);
+      opacity 0.7s var(--ease-premium) min(calc(var(--i, 0) * 45ms), 450ms),
+      transform 0.95s var(--ease-premium) min(calc(var(--i, 0) * 45ms), 450ms);
   }
 
   /* ------------------------------------------------------------------
@@ -375,14 +556,14 @@ html {
     clip-path: inset(100% 0 0 0);
   }
   [data-mask='hidden'] img {
-    transform: scale(1.12);
+    transform: scale(1.04);
   }
   [data-mask='shown'] > * {
     clip-path: inset(0 0 0 0);
-    transition: clip-path 1.2s var(--ease-arch) var(--mask-delay, 0s);
+    transition: clip-path 0.7s var(--ease-arch) var(--mask-delay, 0s);
   }
   [data-mask='shown'] img {
-    transition: transform 1.6s var(--ease-premium) var(--mask-delay, 0s);
+    transition: transform 0.7s var(--ease-premium) var(--mask-delay, 0s);
   }
 }
 
@@ -431,6 +612,34 @@ html {
     clip-path: inset(0 0 0 0);
   }
 
+  /* Overline: the small tracked capitals of the premium chapters — section
+     numbers, eyebrows, short meta. Only for a few words; longer captions keep
+     `.label` (sentence case). */
+  .kicker {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Glass: the compact header and floating plates over photographs. A tinted
+     blur, a 1px inner edge, no drop shadow. */
+  /* Frosted dark bar (the scrolled header). Dense enough that paper
+     sections passing under it never turn it a muddy grey. */
+  .glass {
+    background-color: rgb(var(--canvas) / 0.9);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: inset 0 -1px 0 rgb(var(--line) / 0.1);
+  }
+  .glass-photo {
+    background-color: rgb(var(--scrim) / 0.38);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+
   .grain::after {
     content: '';
     position: absolute;
@@ -475,8 +684,126 @@ html {
   }
 }
 
+/* ------------------------------------------------------------
+   Premium motion layer (2026-12).
+   ------------------------------------------------------------ */
+
+/* Marquee: two identical runs side by side, the track slides by one run.
+   Pauses under the pointer; reduced motion stops it (see above). */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* First-screen lines rising out of a mask, on load (CSS only, no JS). */
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.hero-line {
+  display: block;
+  clip-path: inset(-0.4em -0.3em -0.24em -0.3em);
+}
+.hero-rise {
+  display: inline-block;
+  animation: hero-rise 1.25s var(--ease-premium) both;
+}
+
+/* Scroll cue: a hairline with a short bright segment travelling down it. */
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  70%,
+  100% {
+    transform: translateY(260%);
+  }
+}
+.scroll-cue {
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 38%;
+  background: currentColor;
+  animation: scroll-cue 2.4s var(--ease-arch) infinite;
+}
+
+/* Outlined display type (marquee, the footer wordmark). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--ink) / 0.55);
+}
+
+/* Scroll-linked statement: every word's opacity follows the block's scroll
+   progress (--p, 0…1, set by <ScrollText>), so the sentence lights up as it
+   is read. Without JS --p stays 1 and the text is simply there. */
+.st-word {
+  opacity: clamp(0.2, calc((var(--p, 1) * (var(--n) + 6) - var(--i)) / 6), 1);
+  transition: opacity 0.2s linear;
+}
+
+/* Hover cursor bubble on project pictures (<ViewCursor>). */
+.view-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  transform: translate3d(var(--cx, 50%), var(--cy, 50%), 0) translate(-50%, -50%) scale(var(--cs, 0));
+  transition: transform 0.45s var(--ease-premium);
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Parallax picture: the image is drawn 14% taller than its frame and
+       drifts against the scroll while the frame crosses the viewport. Put
+       `.parallax` on the frame (overflow hidden), the <img> inside moves. */
+    .parallax img {
+      scale: 1.14;
+      animation: parallax-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    /* First screen: the photograph sinks and the copy lifts as the page
+       scrolls away from it. */
+    .hero-depart {
+      animation: hero-depart linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .hero-depart-copy {
+      animation: hero-depart-copy linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+    /* A picture that widens from an inset to the full frame as it enters. */
+    .unfold {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
     .rule-draw {
       animation: rule-draw linear both;
       animation-timeline: view();
@@ -488,5 +815,43 @@ html {
       animation-timeline: view();
       animation-range: entry 5% cover 28%;
     }
+  }
+}
+
+@keyframes parallax-drift {
+  from {
+    transform: translate3d(0, -6%, 0);
+  }
+  to {
+    transform: translate3d(0, 6%, 0);
+  }
+}
+
+@keyframes hero-depart {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, 18%, 0) scale(1.06);
+  }
+}
+
+@keyframes hero-depart-copy {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, -12%, 0);
+    opacity: 0.15;
+  }
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(9% 7% 9% 7%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }

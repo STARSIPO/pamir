@@ -31,7 +31,7 @@ export const selectorRo: typeof selectorRu = {
   of: 'din',
   roomsLabel: 'Număr de camere',
   priceLabel: 'Preț',
-  chooseFloor: 'Alege etajul',
+  chooseFloor: 'Alegeți etajul',
   soldOut: 'Nu sunt apartamente libere',
   selected: 'Selectat',
   listTitle: 'Blocurile complexului',

@@ -163,14 +163,14 @@ export function InventoryHome({ locale, dict }: { locale: Locale; dict: Dictiona
             role="note"
             className="mt-8 flex max-w-2xl flex-col gap-2 border-l-2 border-brand bg-white/70 px-4 py-3.5 sm:flex-row sm:items-baseline sm:gap-4 sm:px-5"
           >
-            <span className="shrink-0 text-[0.62rem] font-bold uppercase tracking-label text-brand-700">
+            <span className="shrink-0 text-[0.62rem] font-bold text-brand-700">
               demo
             </span>
             <p className="text-sm leading-relaxed text-ink">{DEMO_DATA_NOTICE[locale]}</p>
           </div>
         </Reveal>
 
-        <div className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs uppercase tracking-label text-muted sm:mt-12">
+        <div className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted sm:mt-12">
           <span className="font-semibold text-ink">{demoBlock.project[locale]}</span>
           <span aria-hidden="true">·</span>
           <span>{demoBlock.name[locale]}</span>
@@ -198,13 +198,13 @@ export function InventoryHome({ locale, dict }: { locale: Locale; dict: Dictiona
       <Section tone="default" className="bg-ink py-14 text-white sm:py-16 lg:py-20">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div>
-            <span className="block text-[0.65rem] font-semibold uppercase tracking-label text-white/45">
+            <span className="block text-[0.65rem] font-semibold text-white/45">
               {pd.availability}
             </span>
             <p className="mt-4 flex flex-wrap items-baseline gap-x-3 font-display text-display-lg font-bold leading-none tracking-[-0.03em] text-white">
               <Counter value={counts.available} locale={locale} className="text-brand" />
               <span className="tabular text-white/35">/ {num.format(counts.total)}</span>
-              <span className="text-xs font-semibold uppercase tracking-label text-white/55">
+              <span className="text-xs font-semibold text-white/55">
                 {w.free}
               </span>
             </p>
@@ -220,7 +220,7 @@ export function InventoryHome({ locale, dict }: { locale: Locale; dict: Dictiona
                 <dd className="tabular font-display text-2xl font-bold leading-none text-white sm:text-3xl">
                   {num.format(r.value)}
                 </dd>
-                <dt className="mt-2.5 text-[0.65rem] uppercase tracking-label text-white/45">
+                <dt className="mt-2.5 text-[0.65rem] text-white/45">
                   {r.label}
                 </dt>
               </div>
@@ -247,7 +247,7 @@ export function InventoryHome({ locale, dict }: { locale: Locale; dict: Dictiona
                   <span className="block font-display text-lg font-bold leading-snug text-ink transition-transform duration-500 ease-premium group-hover:translate-x-1">
                     {p.name[locale]}
                   </span>
-                  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.65rem] uppercase tracking-label">
+                  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.65rem]">
                     <span className="text-muted">{p.district[locale]}</span>
                     <span
                       className={cn(
@@ -267,7 +267,7 @@ export function InventoryHome({ locale, dict }: { locale: Locale; dict: Dictiona
         <div className="mt-8">
           <Link
             href={routes.projects(locale)}
-            className="link-underline text-sm font-semibold uppercase tracking-label text-ink"
+            className="link-underline text-sm font-semibold text-ink"
           >
             {dict.common.viewAllProjects}
           </Link>
@@ -302,7 +302,7 @@ export function InventoryHome({ locale, dict }: { locale: Locale; dict: Dictiona
             >
               {contact.primaryPhone}
             </a>
-            <p className="text-[0.65rem] uppercase tracking-label text-white/45">
+            <p className="text-[0.65rem] text-white/45">
               {contact.hours[locale]}
             </p>
             <Button href={routes.contacts(locale)} arrow>

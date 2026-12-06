@@ -76,11 +76,11 @@ export function buildPlanSvg(
 
   // Header.
   out.push(
-    `<text x="${M}" y="${M + 12}" font-size="13" letter-spacing="2.2" fill="${MUTED}">${esc(text.project.toUpperCase())}</text>`,
+    `<text x="${M}" y="${M + 12}" font-size="14" fill="${MUTED}">${esc(text.project)}</text>`,
     `<text x="${M}" y="${M + 72}" font-size="52" font-weight="300" letter-spacing="-1.5" fill="${INK}">${esc(text.title)}</text>`,
     `<text x="${M}" y="${M + 110}" font-size="18" fill="${INK}">${esc(text.subtitle)}</text>`,
     `<line x1="${M}" y1="${M + 140}" x2="${W - M}" y2="${M + 140}" stroke="${HAIR}" stroke-width="1"/>`,
-    `<text x="${W / 2}" y="${top - 18}" font-size="11" letter-spacing="2" fill="${MUTED}" text-anchor="middle">${esc(text.facade.toUpperCase())}</text>`,
+    `<text x="${W / 2}" y="${top - 18}" font-size="12" fill="${MUTED}" text-anchor="middle">${esc(text.facade)}</text>`,
   );
 
   // Plan, drawn in metres inside a scaled group.
@@ -139,7 +139,7 @@ export function buildPlanSvg(
     const [cx, cy] = [px(center[0]), py(center[1])];
     if (mode === 'full') {
       out.push(
-        `<text x="${cx}" y="${n2(cy - 4)}" font-size="11" letter-spacing="1.6" fill="${MUTED}" text-anchor="middle" ${halo}>${esc(name.toUpperCase())}</text>`,
+        `<text x="${cx}" y="${n2(cy - 4)}" font-size="12" fill="${MUTED}" text-anchor="middle" ${halo}>${esc(name)}</text>`,
         `<text x="${cx}" y="${n2(cy + 17)}" font-size="17" font-weight="300" fill="${INK}" text-anchor="middle" ${halo}>${esc(area)}</text>`,
       );
     } else if (mode === 'area') {
@@ -154,7 +154,7 @@ export function buildPlanSvg(
   }
   if (g.door) {
     out.push(
-      `<text x="${px(g.door.label[0])}" y="${n2(py(g.door.label[1]) + 4)}" font-size="10" letter-spacing="1.6" fill="${MUTED}" text-anchor="middle">${esc(text.entrance.toUpperCase())}</text>`,
+      `<text x="${px(g.door.label[0])}" y="${n2(py(g.door.label[1]) + 4)}" font-size="11" fill="${MUTED}" text-anchor="middle">${esc(text.entrance)}</text>`,
     );
   }
 
@@ -172,7 +172,7 @@ export function buildPlanSvg(
   const ny = sy + 8;
   out.push(
     `<g transform="translate(${n2(nx)} ${n2(ny)}) rotate(${orientation.northDeg})"><circle r="12" fill="none" stroke="${INK}" stroke-opacity="0.4"/><path d="M0 -9 3.5 2H-3.5Z" fill="${INK}"/><path d="M0 9V2" stroke="${INK}"/></g>`,
-    `<text x="${n2(nx)}" y="${n2(ny - 18)}" font-size="10" letter-spacing="1.6" fill="${MUTED}" text-anchor="middle">${esc(text.north)}</text>`,
+    `<text x="${n2(nx)}" y="${n2(ny - 18)}" font-size="11" fill="${MUTED}" text-anchor="middle">${esc(text.north)}</text>`,
   );
 
   // Explication in two columns.
@@ -181,7 +181,7 @@ export function buildPlanSvg(
   const perCol = Math.ceil(rows.length / 2);
   const colW = (A - 48) / 2;
   out.push(
-    `<text x="${M}" y="${n2(ey)}" font-size="11" letter-spacing="2" fill="${MUTED}">${esc(text.explication.toUpperCase())}</text>`,
+    `<text x="${M}" y="${n2(ey)}" font-size="13" fill="${MUTED}">${esc(text.explication)}</text>`,
     `<text x="${W - M}" y="${n2(ey)}" font-size="13" fill="${MUTED}" text-anchor="end">${esc(text.indoorTotal)}  <tspan font-size="17" fill="${INK}">${esc(formatArea(apartment.area, locale))} ${esc(text.metre)}²</tspan></text>`,
     `<line x1="${M}" y1="${n2(ey + 14)}" x2="${W - M}" y2="${n2(ey + 14)}" stroke="${HAIR}"/>`,
   );
@@ -201,7 +201,7 @@ export function buildPlanSvg(
   // Footer.
   const fy = ey + 44 + perCol * 34 + 36;
   out.push(`<line x1="${M}" y1="${n2(fy)}" x2="${W - M}" y2="${n2(fy)}" stroke="${HAIR}"/>`);
-  out.push(`<text x="${M}" y="${n2(fy + 28)}" font-size="12" letter-spacing="1.2" fill="${INK}">${esc(text.footer)}</text>`);
+  out.push(`<text x="${M}" y="${n2(fy + 28)}" font-size="12" fill="${INK}">${esc(text.footer)}</text>`);
   text.notes.forEach((note, i) => {
     out.push(`<text x="${M}" y="${n2(fy + 52 + i * 20)}" font-size="12" fill="${MUTED}">${esc(note)}</text>`);
   });
@@ -245,7 +245,7 @@ export function printablePage(
   const href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   const button =
     'display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid black;background:white;color:black;' +
-    'font-family:inherit;font-size:12px;font-weight:500;line-height:1;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer';
+    'font-family:inherit;font-size:14px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer';
   return (
     `<!doctype html><html lang="${esc(text.lang)}"><head><meta charset="utf-8">` +
     `<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(text.title)}</title>` +

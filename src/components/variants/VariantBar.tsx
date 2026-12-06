@@ -13,7 +13,7 @@ export function VariantBar({ current, locale }: { current: VariantKey; locale: L
   return (
     <div className="border-b border-white/10 bg-graphite-900 text-white">
       <div className="container flex flex-wrap items-center gap-x-6 gap-y-3 py-3">
-        <span className="text-[0.65rem] font-semibold uppercase tracking-label text-brand">
+        <span className="text-[0.65rem] font-semibold text-brand">
           {locale === 'ru' ? 'Превью дизайна' : 'Previzualizare design'}
         </span>
 
@@ -37,6 +37,8 @@ export function VariantBar({ current, locale }: { current: VariantKey; locale: L
         </nav>
 
         <p className="ml-auto max-w-lg text-[0.7rem] leading-snug text-white/45">
+          {/* A label, so the line reads as an answer to a stated question. */}
+          <span className="block font-semibold text-white/70">{locale === 'ru' ? 'Что нужно' : 'Ce este necesar'}</span>
           {active.needs[locale]}
         </p>
       </div>

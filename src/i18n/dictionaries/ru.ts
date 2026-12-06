@@ -1,4 +1,5 @@
 import { inventoryRu } from './inventory';
+import { newsRu } from './news';
 
 /** Russian UI strings. This file is the source of truth for the Dictionary shape. */
 export const ru = {
@@ -6,7 +7,7 @@ export const ru = {
     titleSuffix: 'Pamir Construct',
     defaultTitle: 'Pamir Construct — строительство жилых комплексов в Кишинёве',
     defaultDescription:
-      'Pamir Construct — надёжный застройщик из Кишинёва. Строим современные жилые комплексы: качество, продуманные планировки, комфорт и развитая инфраструктура.',
+      'Pamir Construct строит жилые комплексы в Кишинёве. Проекты компании, планировки квартир и контакты отдела продаж.',
   },
   common: {
     learnMore: 'Подробнее',
@@ -23,7 +24,7 @@ export const ru = {
     close: 'Закрыть',
     loading: 'Загрузка…',
     status: { construction: 'В строительстве', completed: 'Сдан' },
-    filters: { all: 'Все проекты', construction: 'В строительстве', completed: 'Завершённые' },
+    filters: { all: 'Все проекты', construction: 'В строительстве', completed: 'Сданные' },
     district: 'Район',
     address: 'Адрес',
     scrollHint: 'Листайте вниз',
@@ -33,17 +34,16 @@ export const ru = {
   },
   hero: {
     badge: 'Застройщик · Кишинёв',
-    title: 'Строим пространство для жизни',
+    title: 'Жилые комплексы в Кишинёве',
     subtitle:
-      'Современные жилые комплексы, созданные с вниманием к архитектуре, качеству и комфорту.',
+      'Pamir Construct — строительство современных домов с продуманными планировками и вниманием к качеству.',
     ctaProjects: 'Смотреть проекты',
-    ctaContact: 'Связаться с отделом продаж',
+    ctaContact: 'Связаться с нами',
   },
   about: {
-    eyebrow: 'О компании',
-    title: 'Надёжность, подтверждённая построенными объектами',
-    body:
-      'Pamir Construct создаёт жилые проекты, сочетая качество строительства, надёжность, функциональность, эстетику и комфорт. Мы отвечаем за результат на каждом этапе — от проектирования до сдачи дома.',
+    title: 'О компании',
+    /** Home «О компании»: one short paragraph. */
+    lead: 'Pamir Construct — строительная компания из Кишинёва. Ведём полный цикл строительства жилых комплексов: от проектирования до сдачи дома в эксплуатацию.',
     cta: 'Подробнее о компании',
   },
   stats: {
@@ -53,13 +53,15 @@ export const ru = {
   },
   featured: {
     eyebrow: 'Проекты',
-    title: 'Избранные жилые комплексы',
+    title: 'Наши проекты',
     subtitle: 'Реализованные и строящиеся проекты Pamir Construct в Кишинёве.',
     cta: 'Все проекты',
+    /** Link line on each home project card. */
+    more: 'Подробнее о проекте',
   },
   why: {
     eyebrow: 'Почему Pamir Construct',
-    title: 'Причины доверять нам',
+    title: 'Почему Pamir Construct',
   },
   quality: {
     eyebrow: 'Качество строительства',
@@ -70,53 +72,60 @@ export const ru = {
   steps: {
     eyebrow: 'Этапы работы',
     title: 'Путь от выбора до ключей',
+    /** Home: the three-step «how to choose» block. */
+    chooseTitle: 'Как выбрать квартиру',
   },
   lead: {
     eyebrow: 'Заявка',
-    title: 'Подберём квартиру под ваши требования',
-    subtitle:
-      'Оставьте номер телефона — специалист отдела продаж свяжется с вами и расскажет о доступных квартирах.',
+    title: 'Связаться с отделом продаж',
+    subtitle: 'Менеджер ответит на вопросы о квартирах, ценах и записи на просмотр.',
   },
   contactBlock: {
-    eyebrow: 'Контакты',
-    title: 'Свяжитесь с нами',
-    hoursLabel: 'График работы',
     routeCta: 'Построить маршрут',
+    /** Caption of the sales number in the contact block (the whole line is a tel: link). */
+    call: 'Позвонить в отдел продаж',
   },
   form: {
-    name: 'Имя',
+    nameOptional: 'Имя (необязательно)',
     namePlaceholder: 'Как к вам обращаться',
     phone: 'Телефон',
     phonePlaceholder: '+373 __ ___ ___',
     email: 'Email',
     emailOptional: 'Email (необязательно)',
-    project: 'Интересующий проект',
-    projectAny: 'Любой / не выбран',
-    contactMethod: 'Удобный способ связи',
-    methods: { phone: 'Звонок', whatsapp: 'WhatsApp', telegram: 'Telegram' },
-    subject: 'Тема обращения',
-    comment: 'Комментарий',
+    project: 'Проект (необязательно)',
+    projectAny: 'Любой проект',
+    subject: 'Тема (необязательно)',
     commentPlaceholder: 'Опишите ваш вопрос',
-    message: 'Сообщение',
-    consent: 'Я согласен с обработкой персональных данных и политикой конфиденциальности',
-    submit: 'Получить консультацию',
+    message: 'Сообщение (необязательно)',
+    consent: 'Даю согласие на обработку персональных данных в соответствии с политикой конфиденциальности',
+    submit: 'Перезвоните мне',
     submitContact: 'Отправить сообщение',
     submitting: 'Отправляем…',
-    successTitle: 'Заявка отправлена',
-    success: 'Спасибо! Специалист отдела продаж свяжется с вами в ближайшее время.',
+    successTitle: 'Сообщение отправлено',
+    success: 'Спасибо! Менеджер отдела продаж свяжется с вами по указанному номеру.',
     error: 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.',
+    /** Static build (no backend): shown under the button before anyone types, followed by the sales number. */
+    offlineNote: 'Онлайн-заявки на этой версии сайта пока не принимаются. Позвоните в отдел продаж:',
+    /** Static build: shown after a valid submit instead of any success, followed by the sales number. */
+    offlineStatus: 'Заявка не отправлена: онлайн-заявки на этой версии сайта пока не принимаются. Позвоните в отдел продаж:',
     errors: {
-      name: 'Укажите имя',
-      phone: 'Укажите корректный номер телефона',
-      consent: 'Необходимо согласие с политикой конфиденциальности',
+      phone: 'Укажите номер в формате +373 XX XXX XXX',
+      email: 'Проверьте адрес почты или оставьте поле пустым',
+      consent: 'Отметьте согласие на обработку персональных данных',
     },
   },
   projectsPage: {
     eyebrow: 'Проекты',
     title: 'Жилые комплексы Pamir Construct',
+    /** Document title: the layout's template adds the brand after it. */
+    metaTitle: 'Жилые комплексы в Кишинёве',
     subtitle:
-      'Реализованные и строящиеся проекты компании в Кишинёве. Выберите комплекс, чтобы узнать характеристики, посмотреть галерею и планировки.',
+      'Строящиеся и сданные дома компании в Кишинёве. Откройте проект, чтобы посмотреть характеристики, фото и расположение.',
     empty: 'В этой категории пока нет проектов.',
+    /** Accessible name of the status tabs. */
+    filterLabel: 'Проекты по статусу',
+    /** The link line at the foot of every project row. */
+    cardCta: 'Подробнее о проекте',
   },
   projectDetail: {
     aboutTitle: 'О проекте',
@@ -156,62 +165,87 @@ export const ru = {
     close: 'Закрыть',
     prevPlan: 'Предыдущая планировка',
     nextPlan: 'Следующая планировка',
+    /** Gallery viewer arrows (followed by the picture's number). */
+    prevImage: 'Предыдущее изображение',
+    nextImage: 'Следующее изображение',
+    /** Corner tag on a schematic (placeholder) plan drawing. */
+    planDemoTag: 'Демо',
+    /** Plans lead-in on a project with an apartment selector. */
+    floorplansSchemeNote: 'Площадь, этаж и цену конкретной квартиры смотрите на схеме комплекса.',
   },
   companyPage: {
     eyebrow: 'О компании',
-    title: 'Строим надёжное жильё в Кишинёве',
-    historyTitle: 'История и философия',
-    principlesTitle: 'Наши принципы',
-    valuesTitle: 'Ценности',
+    title: 'Строим жилые комплексы в Кишинёве',
+    historyTitle: 'Коротко о компании',
+    factsCompleted: 'Сданные объекты',
+    factsConstruction: 'В строительстве',
+    factsDistricts: 'Районы',
+    approachTitle: 'Как мы работаем',
+    approachLead: 'Правила, которым мы следуем в каждом проекте.',
+    servicesLink: 'Смотреть услуги',
+    qualityTitle: 'Качество и инженерные решения',
+    qualityLead:
+      'Решения, которые мы применяем в своих домах. Что есть в конкретном комплексе, уточняйте в отделе продаж.',
     projectsTitle: 'Реализованные проекты',
-    qualityTitle: 'Качество и технологии',
-    contactTitle: 'Готовы обсудить ваш будущий дом?',
+    contactTitle: 'Свяжитесь с отделом продаж',
+    contactSubtitle: 'Расскажем о проектах и свободных квартирах, ответим на вопросы о покупке.',
   },
   servicesPage: {
     eyebrow: 'Услуги',
-    title: 'Что мы делаем',
+    title: 'Строим дома и помогаем с покупкой',
     subtitle:
-      'Полный спектр работ по строительству жилья — от проектирования до сопровождения сделки. Итоговый перечень уточняется.',
-    ctaTitle: 'Нужна консультация по услугам?',
+      'Полный цикл строительства жилых комплексов и помощь покупателю — от выбора квартиры до получения ключей.',
+    buildTitle: 'Строительство',
+    buildLead: 'Работы на каждом этапе — от проекта до благоустроенного двора.',
+    buyersTitle: 'Покупателям',
+    buyersLead: 'Помогаем выбрать квартиру и оформить сделку.',
+    stepsTitle: 'Как проходит покупка',
+    ctaTitle: 'Задайте вопрос отделу продаж',
+    ctaSubtitle: 'Позвоните или напишите нам — расскажем об услугах и проектах.',
   },
   faqPage: {
-    eyebrow: 'FAQ',
-    title: 'Частые вопросы',
-    subtitle: 'Коротко о покупке квартиры, ипотеке и работе с Pamir Construct.',
+    eyebrow: 'Покупка квартиры',
+    title: 'Вопросы и ответы',
+    subtitle: 'Коротко о выборе квартиры, ценах, документах и просмотрах.',
     ctaTitle: 'Не нашли ответ?',
-    ctaSubtitle: 'Задайте вопрос напрямую — специалист отдела продаж поможет.',
+    ctaSubtitle: 'Позвоните в отдел продаж или напишите нам — ответим на ваш вопрос.',
   },
   contactsPage: {
     eyebrow: 'Контакты',
     title: 'Свяжитесь с Pamir Construct',
-    subtitle: 'Отдел продаж, администрация и офис в Кишинёве.',
-    phonesTitle: 'Телефоны',
+    subtitle: 'Позвоните в отдел продаж, приезжайте в офис или напишите нам.',
     officeTitle: 'Офис',
     hoursTitle: 'График работы',
     formTitle: 'Написать нам',
+    formLead: 'Оставьте телефон и вопрос — менеджер отдела продаж перезвонит вам.',
     social: 'Мы в соцсетях',
+    mapTitle: 'Офис на карте',
   },
   privacyPage: {
     eyebrow: 'Документы',
     title: 'Политика конфиденциальности',
     updated: 'Обновлено',
+    contents: 'Содержание',
   },
   thankYou: {
-    title: 'Спасибо за обращение!',
-    subtitle: 'Ваша заявка принята. Специалист отдела продаж свяжется с вами в ближайшее время.',
+    title: 'Спасибо, заявка отправлена',
+    subtitle: 'Менеджер отдела продаж перезвонит вам по указанному номеру.',
+    /** Static build (no backend): the page never confirms a request it could not receive. */
+    offlineTitle: 'Онлайн-заявки пока не принимаются',
+    offlineSubtitle: 'На этой версии сайта форма не отправляет данные. Позвоните в отдел продаж — менеджер ответит на ваши вопросы.',
     backHome: 'На главную',
     viewProjects: 'Смотреть проекты',
   },
   notFound: {
     title: 'Страница не найдена',
-    subtitle: 'Возможно, страница была перемещена или больше не существует.',
+    subtitle: 'Возможно, в адресе ошибка или страница была перемещена. Начните с главной или перейдите к проектам.',
     backHome: 'На главную',
   },
   footer: {
-    tagline: 'Строим современные жилые комплексы в Кишинёве — с вниманием к качеству и комфорту.',
+    tagline: 'Застройщик жилых комплексов в Кишинёве.',
     nav: 'Навигация',
-    projects: 'Проекты',
     contacts: 'Контакты',
+    office: 'Офис',
     hours: 'График работы',
     rights: 'Все права защищены.',
     privacy: 'Политика конфиденциальности',
@@ -219,15 +253,23 @@ export const ru = {
   },
   /** Strings introduced by the architectural redesign (2026-09). */
   design: {
+    /** Premium homepage (2026-12). */
+    home: {
+      /** The hero title in two lines; the second one is set in italic. */
+      titleLines: ['Жилые комплексы', 'в Кишинёве'],
+      aboutEyebrow: 'О компании',
+      projectsEyebrow: 'Проекты',
+      selectorEyebrow: 'Выбор квартиры онлайн',
+      whyEyebrow: 'Преимущества',
+      stepsEyebrow: 'Покупка',
+      contactEyebrow: 'Контакты',
+      /** The bubble that follows the pointer over a project picture. */
+      viewCursor: 'Смотреть',
+    },
     render: 'Визуализация',
     photo: 'Фото',
     onImage: 'На изображении',
-    spotlightEyebrow: 'Проект в фокусе',
-    moreEyebrow: 'Другие проекты',
-    moreTitle: 'Дома, в которых уже живут',
     moreSubtitle: 'Сданные комплексы Pamir Construct в секторе Ботаника.',
-    companyEyebrow: 'Компания',
-    numbersEyebrow: 'Преимущества',
     contactEyebrow: 'Связаться',
     projectsCount: 'проектов',
     menuTitle: 'Навигация',
@@ -247,18 +289,8 @@ export const ru = {
      * a project. Facts shown beside them come from src/content.
      */
     fill: {
-      /** Beside «Путь от выбора до ключей»: home Steps and the services buyer path. */
+      /** Beside «Путь от выбора до ключей»: the services buyer path. */
       stepsNote: 'Покупка квартиры проходит шаг за шагом, и на каждом этапе вам помогают специалисты компании.',
-      home: {
-        /** Label over the index of completed projects under 01 About. */
-        builtLabel: 'Сданные объекты',
-      },
-      company: {
-        principlesLead: 'Правила, которым мы следуем в каждом проекте.',
-        valuesLead: 'То, что мы вкладываем в каждый наш дом.',
-        /** Key-facts row label; the values are the project districts. */
-        districtsLabel: 'Районы',
-      },
       contacts: {
         nextTitle: 'Что дальше',
         next: [
@@ -279,26 +311,46 @@ export const ru = {
     title: 'Весь сайт по одной ссылке',
     subtitle:
       'Разделы и новые функции Pamir Construct в том порядке, в каком их удобно смотреть. Данные о квартирах и ценах — демонстрационные.',
-    sections: { site: 'Сайт', selector: 'Выбор квартиры', tools: 'Расчёты и подбор', variants: 'Варианты' },
+    sections: {
+      home: 'Главная страница',
+      site: 'Разделы сайта',
+      selector: 'Выбор квартиры',
+      tools: 'Расчёты и подбор',
+      variants: 'Варианты',
+    },
     items: {
-      home: { title: 'Главная', text: 'Первый экран, проекты, преимущества, компания, заявка.' },
-      catalog: { title: 'Каталог проектов', text: 'Все жилые комплексы ровной колонкой, фильтр по статусу.' },
-      project: { title: 'Страница проекта', text: 'Botanic Star 2 — блоки 3 и 4: кнопка «Выбрать квартиру», блок выбора, калькулятор.' },
+      homeHero: { title: 'Первый экран', text: 'Визуализация проекта, кто мы и где строим, телефон отдела продаж.' },
+      homeProjects: { title: 'Наши проекты', text: 'Строящиеся дома первыми, затем сданные.' },
+      homeSelector: { title: 'Выбор квартиры онлайн', text: 'Интерактивная схема комплекса — вход в выбор квартиры.' },
+      homeAbout: { title: 'О компании', text: 'Коротко о компании и её объекты в цифрах.' },
+      homeWhy: { title: 'Почему Pamir Construct', text: 'Почему выбирают Pamir Construct.' },
+      homeSteps: { title: 'Как выбрать квартиру', text: 'Три шага выбора квартиры.' },
+      homeContact: { title: 'Связаться', text: 'Форма заявки и телефон отдела продаж.' },
+      catalog: { title: 'Проекты', text: 'Все жилые комплексы Pamir Construct.' },
+      project: { title: 'Страница проекта', text: 'Botanic Star 2 — блоки 3 и 4: описание, выбор квартиры, калькулятор.' },
+      company: { title: 'О компании', text: 'Отдельная страница о компании.' },
+      services: { title: 'Услуги', text: 'Строительство, генеральный подряд и другие услуги.' },
+      faq: { title: 'Вопросы и ответы', text: 'Ответы на частые вопросы покупателей.' },
+      contacts: { title: 'Контакты', text: 'Телефоны, адрес офиса, график работы и карта.' },
+      news: { title: 'Новости', text: 'Ссылка на раздел есть в подвале сайта. Публикации — демонстрационные.' },
       selector: { title: 'Шаг 1 — корпус', text: 'Схема комплекса: наведите или нажмите на корпус.' },
       building: { title: 'Шаг 2 — этаж', text: 'Фасад блока 3: этажи с количеством свободных квартир.' },
-      floor: { title: 'Шаг 3 — квартира', text: 'План 7-го этажа: статусы и карточки квартир.' },
-      apartment: { title: 'Страница квартиры', text: 'Квартира №47: 2D-план с комнатами, цена, скачивание планировки.' },
-      calculator: { title: 'Калькулятор стоимости и рассрочки', text: 'Цена по параметрам и ежемесячный платёж.' },
-      recommend: { title: 'Подбор квартиры', text: 'Бюджет, комнаты, площадь, этаж — и лучшие совпадения.' },
-      company: { title: 'О компании', text: 'История, принципы, качество, сданные объекты.' },
+      floor: { title: 'Шаг 3 — квартира', text: 'План 7-го этажа: статусы и список квартир.' },
+      apartment: { title: 'Страница квартиры', text: 'Квартира №47: 2D-план, цена, скачивание планировки.' },
+      calculator: { title: 'Калькулятор стоимости', text: 'Стоимость по параметрам и пример расчёта рассрочки.' },
+      recommend: { title: 'Подбор квартиры', text: 'Бюджет, комнаты, площадь, этаж — и подходящие квартиры.' },
+      themeCurrent: { title: 'Тема Emerald & Brass', text: 'Текущая тема сайта: глубокий зелёный, светлые разделы и латунь. Вернуться к ней.' },
+      themeGreen: { title: 'Тема Deep Green', text: 'Предыдущая зелёная версия сайта.' },
+      themeDark: { title: 'Тема Premium Dark', text: 'Первая тёмная версия сайта.' },
       themeWarm: { title: 'Тема Warm Architectural', text: 'Светлая тёплая версия того же сайта.' },
       themeStone: { title: 'Тема Modern Stone', text: 'Светлая каменно-зелёная версия.' },
-      themeDark: { title: 'Тема Premium Dark', text: 'Текущая тема сайта — вернуться к ней.' },
       otherLocale: { title: 'Румынская версия', text: 'Тот же сайт на румынском языке.' },
     },
   },
   /** Apartment selector, calculators, recommendations — see src/i18n/dictionaries/inventory. */
   inventory: inventoryRu,
+  /** News section — see src/i18n/dictionaries/news. */
+  news: newsRu,
 };
 
 export type Dictionary = typeof ru;

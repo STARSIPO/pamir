@@ -61,11 +61,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const rangeCls = cn(
   'absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-none',
   '[&::-webkit-slider-runnable-track]:h-px [&::-webkit-slider-runnable-track]:bg-transparent',
-  '[&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:h-[15px] [&::-webkit-slider-thumb]:w-[15px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-ink [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-300 [&::-webkit-slider-thumb]:ease-premium',
+  '[&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:h-[15px] [&::-webkit-slider-thumb]:w-[15px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-accent-strong [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-300 [&::-webkit-slider-thumb]:ease-premium',
   '[&:hover::-webkit-slider-thumb]:scale-110 [&:active::-webkit-slider-thumb]:scale-125',
   '[&:focus-visible::-webkit-slider-thumb]:outline [&:focus-visible::-webkit-slider-thumb]:outline-2 [&:focus-visible::-webkit-slider-thumb]:outline-offset-4 [&:focus-visible::-webkit-slider-thumb]:outline-[rgb(var(--focus,var(--accent-strong)))]',
   '[&::-moz-range-track]:h-px [&::-moz-range-track]:bg-transparent',
-  '[&::-moz-range-thumb]:h-[15px] [&::-moz-range-thumb]:w-[15px] [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-ink',
+  '[&::-moz-range-thumb]:h-[15px] [&::-moz-range-thumb]:w-[15px] [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-accent-strong',
   '[&:focus-visible::-moz-range-thumb]:outline [&:focus-visible::-moz-range-thumb]:outline-2 [&:focus-visible::-moz-range-thumb]:outline-offset-4 [&:focus-visible::-moz-range-thumb]:outline-[rgb(var(--focus,var(--accent-strong)))]',
 );
 
@@ -351,7 +351,7 @@ export function RecommenderPanel({
         </p>
 
         <div className="flex items-center gap-4">
-          <h3 className="label shrink-0 text-muted">{data ? t.results.label : t.how.label}</h3>
+          <h3 className="kicker shrink-0 text-muted">{data ? t.results.label : t.how.label}</h3>
           <span aria-hidden="true" className="relative h-px flex-1 overflow-hidden bg-line/15">
             {busy && <span className="absolute inset-0 origin-left animate-line-in bg-accent" />}
           </span>
@@ -376,7 +376,7 @@ export function RecommenderPanel({
             <HowItWorks t={t} poolText={poolText} />
           ) : data.results.length === 0 ? (
             <Appear key={run} reduce={reduce} className="mt-10">
-              <p className="font-display text-display-md font-light text-balance text-ink">{t.empty.title}</p>
+              <p className="font-display text-display-md font-normal text-balance text-ink">{t.empty.title}</p>
               <p className="mt-5 max-w-[52ch] text-pretty text-base leading-relaxed text-muted md:text-[1.0625rem]">
                 {typo(t.empty.text)}
               </p>
@@ -483,7 +483,7 @@ function BudgetField({
       {/* The € sits tight to the number, as formatEUR writes every other
           price on the site ("€95 000"), so no gap here. */}
       <div className={cn('mt-2', fieldRule, 'gap-0')}>
-        <span aria-hidden="true" className="font-display text-display-md font-light text-muted">
+        <span aria-hidden="true" className="font-display text-display-md font-normal text-muted">
           €
         </span>
         <input
@@ -499,14 +499,14 @@ function BudgetField({
           }}
           onChange={(e) => onText(e.target.value.replace(/\D/g, '').slice(0, 7))}
           onBlur={onCommit}
-          className="w-full min-w-0 bg-transparent py-2 font-display text-display-md font-light tabular text-ink outline-none focus-visible:outline-none"
+          className="w-full min-w-0 bg-transparent py-2 font-display text-display-md font-normal tabular text-ink outline-none focus-visible:outline-none"
         />
       </div>
       <div className="relative mt-3 h-11">
         <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-line/25" />
         <span
           aria-hidden="true"
-          className="absolute left-0 top-1/2 h-px bg-accent"
+          className="absolute left-0 top-1/2 h-px bg-accent-strong"
           style={{ width: `calc(${p} * (100% - ${THUMB}px) + ${THUMB / 2}px)` }}
         />
         <input
@@ -555,7 +555,7 @@ function Choice({
           'label inline-flex h-11 min-w-11 items-center justify-center whitespace-nowrap border px-4 transition-colors duration-500 ease-premium',
           fill && 'w-full sm:w-auto',
           'border-line/20 text-muted hover:border-ink hover:text-ink',
-          'peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas',
+          'peer-checked:border-accent-strong peer-checked:bg-accent-strong peer-checked:text-on-accent',
           'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[rgb(var(--focus,var(--accent-strong)))]',
         )}
       >
@@ -576,7 +576,7 @@ function Choice({
 function HowItWorks({ t, poolText }: { t: T; poolText: string }) {
   return (
     <div className="mt-10">
-      <p className="max-w-[30ch] font-display text-display-sm font-light text-pretty text-ink">{typo(t.how.lead)}</p>
+      <p className="max-w-[30ch] font-display text-display-sm font-normal text-pretty text-ink">{typo(t.how.lead)}</p>
       <p className="label mt-5 text-muted">{poolText}</p>
       <ol className="mt-10 border-b border-line/15">
         {t.how.factors.map((f, i) => (
@@ -584,7 +584,7 @@ function HowItWorks({ t, poolText }: { t: T; poolText: string }) {
             key={f.title}
             className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-t border-line/15 py-5 sm:grid-cols-[2.5rem_8.5rem_minmax(0,1fr)] sm:gap-x-6"
           >
-            <span className="label tabular pt-1 text-muted">{pad(i + 1)}</span>
+            <span className="pt-0.5 font-display text-[1.25rem] italic leading-none tabular text-accent">{pad(i + 1)}</span>
             <span className="text-base text-ink">{f.title}</span>
             <span className="col-start-2 mt-1 text-pretty text-sm leading-relaxed text-muted sm:col-start-3 sm:mt-0 sm:pt-0.5">
               {typo(f.text)}
@@ -722,10 +722,10 @@ function BestMatch(props: CardProps) {
           <PlanThumb plan={r.apartment.plan2D} />
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="font-display text-display-md font-light text-ink">{d.title}</span>
+          <span className="font-display text-display-md font-normal text-ink">{d.title}</span>
           <span className="mt-3 block text-base text-muted">{d.meta}</span>
           <span className="label mt-2 block text-muted">{d.place}</span>
-          <span className="mt-7 block font-display text-display-md font-light tabular text-ink">{d.price}</span>
+          <span className="mt-7 block font-display text-display-md font-normal tabular text-ink">{d.price}</span>
           <span className="mt-1 block text-sm tabular text-muted">{d.perSqm}</span>
           <Chips r={r} budget={budget} t={t} common={common} className="mt-6" />
           <ArrowLabel className="mt-8 text-ink">{t.results.view}</ArrowLabel>
@@ -746,19 +746,19 @@ function MatchRow(props: CardProps & { rank: number }) {
       aria-label={`${d.title}, ${d.meta}, ${d.place}. ${d.price}. ${t.results.match} ${d.percent}%`}
       className="group grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-start gap-x-4 border-t border-line/15 py-6 transition-colors duration-500 ease-premium hover:border-line/40 sm:gap-x-6 md:grid-cols-[1.75rem_5.5rem_minmax(0,1fr)_auto]"
     >
-      <span className="label tabular pt-2 text-muted">{pad(rank)}</span>
+      <span className="pt-1.5 font-display text-[1.25rem] italic leading-none tabular text-accent">{pad(rank)}</span>
       <span className="hidden aspect-square border border-line/15 bg-surface p-2 text-ink/55 transition-colors duration-500 ease-premium group-hover:border-line/40 group-hover:text-ink/80 md:block">
         <PlanThumb plan={r.apartment.plan2D} />
       </span>
       <span className="min-w-0">
-        <span className="block font-display text-display-sm font-light text-ink">{d.title}</span>
+        <span className="block font-display text-display-sm font-normal text-ink">{d.title}</span>
         <span className="mt-1.5 block text-sm leading-relaxed text-muted">
           {d.meta} · {d.place}
         </span>
         <Chips r={r} budget={budget} t={t} common={common} max={3} className="mt-4" />
       </span>
       <span className="flex flex-col items-end text-right">
-        <span className="font-display text-display-sm font-light tabular text-ink">{d.price}</span>
+        <span className="font-display text-display-sm font-normal tabular text-ink">{d.price}</span>
         <span className="label mt-2 tabular text-muted">
           <span className="max-sm:sr-only">{t.results.match} </span>
           {d.percent}%

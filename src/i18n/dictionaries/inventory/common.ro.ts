@@ -2,7 +2,7 @@ import type { commonRu } from './common.ru';
 
 /** Shared inventory vocabulary (RO). Must match the RU shape. */
 export const commonRo: typeof commonRu = {
-  cta: 'Alege apartamentul',
+  cta: 'Alegeți apartamentul',
   selectorTitle: 'Alegerea apartamentului',
   demoNotice:
     'Date demonstrative: numărul de etaje, planurile, prețurile și statusurile apartamentelor sunt fictive și arată funcționarea serviciului. Disponibilitatea reală se precizează la departamentul de vânzări.',
@@ -25,6 +25,8 @@ export const commonRo: typeof commonRu = {
   rooms: { 1: '1 cameră', 2: '2 camere', 3: '3 camere', 4: '4 camere' },
   status: { available: 'Disponibil', reserved: 'Rezervat', sold: 'Vândut' },
   statusPlural: { available: 'Disponibile', reserved: 'Rezervate', sold: 'Vândute' },
+  /** On the floor plan: a slot has room for one short word. */
+  statusShort: { available: 'Disponibil', reserved: 'Rezervat', sold: 'Vândut' },
   type: { standard: 'Standard', corner: 'De colț', penthouse: 'Penthouse' },
   outdoor: { none: 'Nu', balcony: 'Balcon', terrace: 'Terasă' },
   room: {
@@ -53,9 +55,7 @@ export const commonRo: typeof commonRu = {
   backToProject: 'La proiect',
   allProjects: 'Proiecte',
   // Integration: project page, lead form.
-  viewOnFloorPlan: 'Vezi toate apartamentele pe planul etajului',
+  viewOnFloorPlan: 'Vedeți toate apartamentele pe planul etajului',
   leadContext: 'Cerere pentru apartament',
-  viewOnScheme: 'Vezi apartamentele pe schema complexului',
-  plansSubtitle:
-    'Tipurile de apartamente după numărul de camere. Suprafața și prețul fiecărui apartament — în selectorul de pe schemă, calculul cu plata în rate — în calculatorul de mai jos.',
+  viewOnScheme: 'Vedeți apartamentele pe schema complexului',
 };

@@ -9,7 +9,11 @@ export interface PolicySection {
   body: Localized[];
 }
 
-export const privacyUpdated = '2025-01-01'; // TODO:CONFIRM effective date
+/**
+ * Effective date of the policy (YYYY-MM-DD). TODO:CONFIRM — set the real date
+ * from the company; until then the page shows no date rather than a guessed one.
+ */
+export const privacyUpdated: string | null = null;
 
 export const privacySections: PolicySection[] = [
   {

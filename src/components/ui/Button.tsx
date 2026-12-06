@@ -2,15 +2,16 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 /**
- * Buttons are rectangles with a tracked uppercase label and a thin arrow.
- * No radius, no shadow — the hover is a fill change and a 4px arrow shift.
+ * Buttons are pills with a small tracked-capital label and a thin arrow —
+ * the premium redesign (2026-12). No shadow; the hover is a fill change, a
+ * 4px arrow shift and a 1px press.
  *
- *  primary       solid ink → accent on hover. The one strong action per view.
- *  outline       hairline border → fills with ink on hover.
- *  ghost         text + arrow with a standing underline. Secondary actions.
+ *  primary       solid --cta (brass on the green, deep green on paper). The one strong action per view.
+ *  outline       hairline pill → fills with ink on hover.
+ *  ghost         sentence-case text + arrow with a standing underline. Secondary actions.
  *  inverse       for the dark band (CTA, footer): solid band-fg.
- *  light         on photographs: solid white, near-black (scrim) label.
- *  outlineLight  on photographs: white hairline.
+ *  light         on photographs: solid ivory, near-black (scrim) label.
+ *  outlineLight  on photographs: a frosted hairline pill.
  */
 type Variant = 'primary' | 'outline' | 'ghost' | 'inverse' | 'light' | 'outlineLight';
 type Size = 'md' | 'lg';
@@ -19,24 +20,29 @@ type Size = 'md' | 'lg';
 // clear of the button, accent on light grounds and white over photographs.
 // A ring with a transparent offset painted a solid 5px slab instead.
 const base =
-  'group relative inline-flex items-center justify-center gap-3 whitespace-nowrap text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-[background-color,color,border-color] duration-500 ease-premium disabled:pointer-events-none disabled:opacity-50';
+  'group relative inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-300 ease-premium active:translate-y-px disabled:pointer-events-none';
 
-// Hovers fill with accent-strong: the 12px uppercase label keeps AA on it in
-// every theme (warm white on the plain accent was 3.65:1). On dark grounds
-// globals.css re-points accent-strong / on-accent to a light fill + dark text.
+// Hovers fill with accent-strong: the label keeps AA on it in every theme
+// (warm white on the plain accent was 3.65:1). On dark grounds globals.css
+// re-points accent-strong / on-accent to a light fill + dark text.
+//
+// Disabled ("Отправка…" while a form sends) is a quiet tinted plane with
+// muted text, never a half-transparent button: opacity 50% dropped the label
+// to ~2.5:1. muted on ink/10 stays ≥4.5:1 on the dark and the light grounds.
+const disabledFill = 'disabled:bg-ink/10 disabled:text-muted';
 const variants: Record<Variant, string> = {
-  primary: 'bg-ink text-canvas hover:bg-accent-strong hover:text-on-accent',
-  outline: 'border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-canvas',
-  ghost: 'text-ink',
-  inverse: 'bg-band-fg text-band hover:bg-accent-strong hover:text-on-accent',
-  light: 'bg-white text-scrim hover:bg-accent-strong hover:text-on-accent focus-visible:outline-white',
+  primary: cn('bg-cta text-cta-fg hover:bg-cta-hover hover:text-cta-fg-hover', disabledFill),
+  outline: 'border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-canvas disabled:border-ink/15 disabled:text-muted',
+  ghost: 'rounded-none text-[0.9375rem] font-medium normal-case tracking-normal text-ink active:translate-y-0 disabled:text-muted',
+  inverse: 'bg-band-fg text-band hover:bg-accent-strong hover:text-on-accent disabled:bg-band-fg/15 disabled:text-band-muted',
+  light: 'bg-band-fg text-scrim hover:bg-accent-strong hover:text-on-accent focus-visible:outline-white disabled:opacity-70',
   outlineLight:
-    'border border-white/40 text-white hover:border-white hover:bg-white hover:text-scrim focus-visible:outline-white',
+    'border border-white/35 bg-white/[0.06] text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-scrim focus-visible:outline-white disabled:opacity-70',
 };
 
 const sizes: Record<Size, string> = {
-  md: 'h-12 px-6',
-  lg: 'h-14 px-8',
+  md: 'h-12 px-7',
+  lg: 'h-14 px-9',
 };
 
 /** Thin long arrow, drawn to sit on the label's x-height. */
@@ -47,7 +53,7 @@ export function Arrow({ className }: { className?: string }) {
       fill="none"
       aria-hidden="true"
       className={cn(
-        'h-3 w-6 shrink-0 transition-transform duration-500 ease-premium group-hover:translate-x-1',
+        'h-3 w-6 shrink-0 transition-transform duration-300 ease-premium group-hover:translate-x-1',
         className,
       )}
     >
@@ -114,14 +120,15 @@ export function Button(props: ButtonProps | AnchorProps) {
 }
 
 /**
- * The "View project →" line used inside cards. Not a link itself — the card is
- * the link — so it renders a span and reacts to the card's `group` hover.
+ * The "Подробнее о проекте →" line used inside cards. Not a link itself — the
+ * card is the link — so it renders a span and reacts to the card's `group`
+ * hover. Sentence case, with the standing accent underline of a ghost link.
  */
 export function ArrowLabel({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-3 text-[0.75rem] font-medium uppercase tracking-[0.14em]',
+        'inline-flex items-center gap-3 text-[0.9375rem] font-medium',
         className,
       )}
     >

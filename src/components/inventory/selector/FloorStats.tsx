@@ -16,7 +16,7 @@ export function FloorStats({
       {items.map((it, i) => (
         <div key={it.label} className={cn('min-w-0', i > 0 && 'sm:border-l sm:border-line/15 sm:pl-7')}>
           <dt className="label text-muted">{it.label}</dt>
-          <dd className="mt-2 whitespace-nowrap font-display text-display-sm font-light tabular text-ink">{it.value}</dd>
+          <dd className="mt-2 whitespace-nowrap font-display text-display-sm font-normal tabular text-ink">{it.value}</dd>
         </div>
       ))}
     </dl>

@@ -74,18 +74,13 @@ export function Media({
         <Placeholder alt={alt} label={label} seed={seed} showTag={showTag} />
       )}
       {src && caption && (
-        <>
-          {/* Local scrim: the caption is the honesty label for renders and has
-              to stay legible over pale pavement and sky. Only the bottom
-              corner is shaded, so the photograph itself keeps its light. */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-0 z-[1] h-24 w-full bg-gradient-to-t from-scrim/55 via-scrim/20 to-transparent md:h-28 md:w-2/3 md:bg-[radial-gradient(120%_100%_at_0%_100%,rgb(var(--scrim)/0.55),rgb(var(--scrim)/0.18)_45%,transparent_75%)]"
-          />
-          <span className="label pointer-events-none absolute bottom-4 left-4 z-[2] text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.5)]">
-            {caption}
-          </span>
-        </>
+        // The caption is the honesty label for renders and has to stay legible
+        // over pale pavement, sky and white facades. A small plate behind the
+        // words (scrim at 72%: white text ≥6:1 even over a white photo) does
+        // that without shading the photograph itself.
+        <span className="label pointer-events-none absolute bottom-3 left-3 z-[2] bg-scrim/[0.72] px-2 py-1 text-white md:bottom-4 md:left-4">
+          {caption}
+        </span>
       )}
     </div>
   );

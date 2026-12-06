@@ -62,7 +62,7 @@ export function ApartmentHoverCard({
             <span className="label text-muted">{t.price}</span>
             <span
               className={cn(
-                'whitespace-nowrap font-display text-display-sm font-light tabular',
+                'whitespace-nowrap font-display text-display-sm font-normal tabular',
                 available ? 'text-ink' : 'text-muted',
               )}
             >

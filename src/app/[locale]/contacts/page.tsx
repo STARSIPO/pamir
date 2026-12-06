@@ -6,7 +6,7 @@ import { contact, social } from '@/content/site';
 import { PageHero } from '@/components/shared/PageHero';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
-import { ArrowLabel } from '@/components/ui/Button';
+import { Arrow, Button } from '@/components/ui/Button';
 import { ContactInfo, mapLinks } from '@/components/shared/ContactInfo';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { splitWords, typo } from '@/lib/text';
@@ -23,13 +23,12 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
 /**
  * Contacts.
  *
- *   PageHero
- *   ┌ contact rows (phones, office + route, hours, email) ┐  ┌ write to us ──────┐
- *   │ social row                                           │  │ title, lead, form │
- *   │ what happens next (1280–1468px only)                 │  │                   │
- *   └──────────────────────────────────────────────────────┘  └───────────────────┘
- *   ┌ map, wide letterbox ─────────────────────────────────────────────────────────┐
- *   └──────────────────────────────────────────────────────────────────────────────┘
+ *   PageHero                                                   (canvas)
+ *   ┌ contact rows: phones (sales first), office + route, ┐  ┌ write to us ─────┐
+ *   │ hours, email; social row; what happens next (lg+)   │  │ light panel:     │ (canvas)
+ *   └─────────────────────────────────────────────────────┘  │ title, lead, form│
+ *                                                            └──────────────────┘
+ *   Офис на карте: address, route link, the map            (light)
  *
  * No CtaBand: the footer (band) follows directly.
  */
@@ -37,19 +36,21 @@ export default async function ContactsPage(props: { params: Promise<{ locale: st
   const params = await props.params;
   const locale = (isLocale(params.locale) ? params.locale : 'ru') as Locale;
   const dict = getDictionary(locale);
+  const t = dict.contactsPage;
+  const next = dict.design.fill.contacts;
 
   return (
     <>
-      <PageHero eyebrow={dict.contactsPage.eyebrow} title={dict.contactsPage.title} subtitle={dict.contactsPage.subtitle} />
+      <PageHero eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
       <Section spacing="none" className="pb-section">
-        <div className="grid gap-y-20 lg:grid-cols-12 lg:gap-x-gutter">
-          {/* Contact rows — the map lives in its own band below. */}
+        <div className="grid gap-y-14 lg:grid-cols-12 lg:gap-x-gutter">
+          {/* Contact rows — the map has its own light band below. */}
           <Reveal className="lg:col-span-6">
             <ContactInfo locale={locale} dict={dict} withMap={false} />
             {social.length > 0 && (
               <div className="grid gap-x-gutter gap-y-2 border-b border-line/15 py-6 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:items-baseline md:py-7">
-                <p className="label text-muted">{dict.contactsPage.social}</p>
+                <p className="label text-muted">{t.social}</p>
                 <ul className="flex flex-wrap gap-x-8 gap-y-2">
                   {social.map((s) => (
                     <li key={s.name}>
@@ -57,61 +58,71 @@ export default async function ContactsPage(props: { params: Promise<{ locale: st
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex min-h-11 items-center text-ink"
+                        className="group inline-flex min-h-11 items-center gap-3 text-lead text-ink"
                       >
-                        <ArrowLabel>{s.name}</ArrowLabel>
+                        <span className="link-rule pb-1">{s.name}</span>
+                        <Arrow />
                       </a>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
-            {/* What happens after a request, on the same 11rem legend column
-                as the rows above. It fills the height the form panel has
-                over the rows (~285–290px) only while the form's field pairs
-                stack (the form's own container query, 28rem): from 1469px
-                they sit side by side, the panel gets shorter, and the list
-                steps aside. Not below xl: at 1024–1279 the text column is
-                too narrow, the lines wrap to three and the list runs past
-                the panel. The spacing is tight (mt-8, py-3.5) for the same
-                reason. The label sits on the first item's baseline. */}
-            <div className="mt-8 hidden gap-x-gutter xl:grid xl:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] xl:items-baseline min-[1469px]:hidden">
-              <p className="label text-muted">{dict.design.fill.contacts.nextTitle}</p>
-              <ol className="border-b border-line/15">
-                {dict.design.fill.contacts.next.map((t, i) => (
+            {/* What happens after a request — from lg, where the rows column
+                is shorter than the form panel beside it. On phones the form
+                follows the rows directly. */}
+            <div className="mt-10 hidden lg:block">
+              <p className="kicker text-muted">{next.nextTitle}</p>
+              <ol className="mt-4 border-b border-line/15">
+                {next.next.map((line, i) => (
                   <li key={i} className="flex items-baseline gap-4 border-t border-line/15 py-3.5">
-                    <span className="label tabular w-6 shrink-0 text-muted">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="text-pretty text-base leading-relaxed text-ink">{typo(t)}</span>
+                    <span className="w-7 shrink-0 font-display text-[1.125rem] italic leading-none tabular text-accent">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-pretty text-base leading-relaxed text-ink">{typo(line)}</span>
                   </li>
                 ))}
               </ol>
             </div>
           </Reveal>
 
-          {/* Write to us — a raised plane beside the rows. */}
-          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-            <div className="bg-surface px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+          {/* Write to us — a light panel on the dark ground: the form reads
+              dark-on-light and stands out as the page's one form. */}
+          <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
+            <div className="surface-light bg-canvas px-5 py-8 text-ink sm:px-8 sm:py-10 lg:px-10 lg:py-12">
               <Reveal stagger>
-                <h2 className="font-display text-display-md font-light text-balance text-ink">
-                  {splitWords(dict.contactsPage.formTitle)}
+                <h2 className="font-display text-display-md font-normal text-balance text-ink">
+                  {splitWords(t.formTitle)}
                 </h2>
               </Reveal>
-              <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted md:text-[1.0625rem]">
-                {typo(dict.lead.subtitle)}
-              </p>
-              <div className="mt-10">
+              <p className="mt-3 max-w-md text-pretty text-base leading-relaxed text-muted">{typo(t.formLead)}</p>
+              <div className="mt-8">
                 <LeadForm locale={locale} dict={dict} variant="contact" tone="dark" />
               </div>
             </div>
           </Reveal>
         </div>
+      </Section>
 
-        {/* The map on its own: the address and the route link already sit in
-            the office row above, so nothing is repeated under it. */}
-        <Reveal className="relative mt-section-sm aspect-[4/3] overflow-hidden bg-canvas-alt md:aspect-[16/9] lg:aspect-[21/8]">
+      {/* ── The office on the map (light ground: the map is greyed, not
+          inverted, here) ─────────────────────────────────────────────── */}
+      <Section tone="light" spacing="sm" aria-labelledby="contacts-map">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-gutter">
+          <div>
+            <h2 id="contacts-map" className="font-display text-display-sm font-normal text-ink">
+              {t.mapTitle}
+            </h2>
+            {/* Already tied with no-break spaces in content: no typo(). */}
+            <p className="mt-2 text-pretty text-base leading-relaxed text-muted">{contact.address[locale]}</p>
+          </div>
+          <Button href={mapLinks.route} variant="ghost" arrow className="self-start md:self-auto">
+            {dict.contactBlock.routeCta}
+          </Button>
+        </div>
+        <Reveal className="relative mt-6 aspect-[4/3] overflow-hidden bg-canvas-alt md:aspect-[16/9] lg:aspect-[21/8]">
+          {/* hl: the map's own controls follow the page language, not the
+              visitor's browser. */}
           <iframe
             title={contact.address[locale]}
-            src={mapLinks.embed}
+            src={`${mapLinks.embed}&hl=${locale}`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="map-treat absolute inset-0 h-full w-full"

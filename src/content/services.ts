@@ -1,9 +1,13 @@
-import type { Service } from './types';
+import type { Localized, Service } from './types';
 
 /**
  * Services. NOTE: the old site mistakenly referenced another company
  * ("Construct Invest Garant Grup"). Every entry here uses Pamir Construct only.
  * The final list must be confirmed by the owner (see PLACEHOLDERS.md).
+ *
+ * The former "mortgage and Prima Casă support" entry is left out: mortgage
+ * help and state programmes are not confirmed, so the site does not promise
+ * them. Payment questions go to the sales team (see `purchase-consulting`).
  */
 export const services: Service[] = [
   {
@@ -11,13 +15,12 @@ export const services: Service[] = [
     icon: 'building',
     title: { ru: 'Строительство жилых комплексов', ro: 'Construcția complexelor rezidențiale' },
     summary: {
-      ru: 'Полный цикл возведения жилых комплексов — от котлована до сдачи дома в эксплуатацию.',
-      ro: 'Ciclu complet de construcție a complexelor rezidențiale — de la fundație până la darea în exploatare.',
+      ru: 'Полный цикл: от котлована до сдачи дома в эксплуатацию.',
+      ro: 'Ciclu complet: de la fundație până la darea blocului în exploatare.',
     },
     points: [
       { ru: 'Монолитно-каркасное и кирпичное строительство', ro: 'Construcție monolit-cadru și din cărămidă' },
-      { ru: 'Контроль качества на каждом этапе', ro: 'Control al calității la fiecare etapă' },
-      { ru: 'Соблюдение сроков строительства', ro: 'Respectarea termenelor de construcție' },
+      { ru: 'Контроль качества на каждом этапе', ro: 'Controlul calității la fiecare etapă' },
     ],
   },
   {
@@ -25,12 +28,12 @@ export const services: Service[] = [
     icon: 'hard-hat',
     title: { ru: 'Генеральный подряд', ro: 'Antrepriză generală' },
     summary: {
-      ru: 'Управление проектом и подрядчиками, единая ответственность за результат и сроки.',
-      ro: 'Gestionarea proiectului și a subantreprenorilor, responsabilitate unică pentru rezultat și termene.',
+      ru: 'Управляем проектом и подрядчиками и отвечаем за результат и сроки.',
+      ro: 'Gestionăm proiectul și subantreprenorii și răspundem pentru rezultat și termene.',
     },
     points: [
       { ru: 'Координация всех участников стройки', ro: 'Coordonarea tuturor participanților la construcție' },
-      { ru: 'Прозрачное планирование и отчётность', ro: 'Planificare și raportare transparentă' },
+      { ru: 'Прозрачное планирование и отчётность', ro: 'Planificare și raportare transparente' },
     ],
   },
   {
@@ -39,11 +42,11 @@ export const services: Service[] = [
     title: { ru: 'Строительно-монтажные работы', ro: 'Lucrări de construcții-montaj' },
     summary: {
       ru: 'Общестроительные, монтажные и инженерные работы силами собственной команды.',
-      ro: 'Lucrări generale de construcție, montaj și inginerie realizate de echipa proprie.',
+      ro: 'Lucrări generale de construcție, montaj și inginerie, realizate de echipa proprie.',
     },
     points: [
-      { ru: 'Инженерные системы и коммуникации', ro: 'Sisteme inginerești și comunicații' },
-      { ru: 'Фасадные и отделочные работы', ro: 'Lucrări de fațadă și finisaj' },
+      { ru: 'Инженерные системы и коммуникации', ro: 'Sisteme inginerești și rețele' },
+      { ru: 'Фасадные и отделочные работы', ro: 'Lucrări de fațadă și finisaje' },
     ],
   },
   {
@@ -51,12 +54,12 @@ export const services: Service[] = [
     icon: 'ruler',
     title: { ru: 'Проектирование', ro: 'Proiectare' },
     summary: {
-      ru: 'Архитектурное и инженерное проектирование жилых объектов.',
-      ro: 'Proiectare arhitecturală și inginerească a obiectelor rezidențiale.',
+      ru: 'Архитектурное и инженерное проектирование жилых домов.',
+      ro: 'Proiectarea arhitecturală și inginerească a blocurilor de locuit.',
     },
     points: [
-      { ru: 'Продуманные планировки квартир', ro: 'Planuri de apartamente bine gândite' },
-      { ru: 'Инженерные разделы проекта', ro: 'Secțiuni inginerești ale proiectului' },
+      { ru: 'Планировки квартир', ro: 'Planurile apartamentelor' },
+      { ru: 'Инженерные разделы проекта', ro: 'Secțiunile inginerești ale proiectului' },
     ],
   },
   {
@@ -64,38 +67,25 @@ export const services: Service[] = [
     icon: 'trees',
     title: { ru: 'Благоустройство территории', ro: 'Amenajarea teritoriului' },
     summary: {
-      ru: 'Закрытые дворы, озеленение, детские площадки и удобные пешеходные зоны.',
-      ro: 'Curți închise, spații verzi, locuri de joacă și zone pietonale comode.',
+      ru: 'Закрытые дворы, озеленение и пешеходные зоны.',
+      ro: 'Curți închise, spații verzi și zone pietonale.',
     },
     points: [
-      { ru: 'Озеленение и малые архитектурные формы', ro: 'Spații verzi și forme arhitecturale mici' },
-      { ru: 'Детские и рекреационные зоны', ro: 'Zone pentru copii și recreere' },
-    ],
-  },
-  {
-    slug: 'mortgage-support',
-    icon: 'wallet',
-    title: { ru: 'Помощь с ипотекой и Prima Casă', ro: 'Asistență ipotecă și Prima Casă' },
-    summary: {
-      ru: 'Сопровождение при оформлении ипотеки и участии в государственной программе Prima Casă.',
-      ro: 'Asistență la perfectarea ipotecii și participarea în programul de stat Prima Casă.',
-    },
-    points: [
-      { ru: 'Подбор банковской программы', ro: 'Selectarea programului bancar' },
-      { ru: 'Помощь со сбором документов', ro: 'Asistență la colectarea documentelor' },
+      { ru: 'Детские площадки и зоны отдыха', ro: 'Locuri de joacă și zone de odihnă' },
+      { ru: 'Малые архитектурные формы', ro: 'Forme arhitecturale mici' },
     ],
   },
   {
     slug: 'purchase-consulting',
     icon: 'handshake',
-    title: { ru: 'Консультации по покупке квартиры', ro: 'Consultanță la achiziția apartamentului' },
+    title: { ru: 'Консультации по покупке квартиры', ro: 'Consultanță la cumpărarea apartamentului' },
     summary: {
-      ru: 'Помощь в выборе квартиры, планировки и способа оплаты под ваши задачи.',
-      ro: 'Asistență în alegerea apartamentului, a planului și a modului de plată potrivit nevoilor dvs.',
+      ru: 'Помогаем выбрать комплекс, квартиру и планировку под ваш бюджет.',
+      ro: 'Vă ajutăm să alegeți complexul, apartamentul și planul potrivit bugetului dvs.',
     },
     points: [
-      { ru: 'Подбор по бюджету и параметрам', ro: 'Selecție după buget și parametri' },
-      { ru: 'Индивидуальные условия оплаты', ro: 'Condiții de plată individuale' },
+      { ru: 'Подбор по бюджету, площади и этажу', ro: 'Selecție după buget, suprafață și etaj' },
+      { ru: 'Ответы на вопросы об оплате', ro: 'Răspunsuri la întrebările despre plată' },
     ],
   },
   {
@@ -103,12 +93,53 @@ export const services: Service[] = [
     icon: 'scale',
     title: { ru: 'Юридическое сопровождение', ro: 'Asistență juridică' },
     summary: {
-      ru: 'Оформление сделки и документов на квартиру под ключ.',
-      ro: 'Perfectarea tranzacției și a documentelor pentru apartament la cheie.',
+      ru: 'Оформление сделки и документов на квартиру.',
+      ro: 'Perfectarea tranzacției și a actelor pentru apartament.',
     },
     points: [
-      { ru: 'Проверка и подготовка документов', ro: 'Verificarea și pregătirea documentelor' },
+      { ru: 'Проверка и подготовка документов', ro: 'Verificarea și pregătirea actelor' },
       { ru: 'Сопровождение до получения ключей', ro: 'Asistență până la primirea cheilor' },
     ],
+  },
+];
+
+/** Services 01–05 are building work; the rest accompany the buyer. */
+export const BUILD_SERVICES = 5;
+
+export interface PurchaseStep {
+  title: Localized;
+  text: Localized;
+}
+
+/**
+ * The buyer's path, shown on the services page. Copied from the homepage
+ * steps (content/home.ts) so the page does not depend on homepage blocks.
+ * Step 04 names no payment schemes: mortgage, Prima Casă and instalments are
+ * not confirmed, so the step only says the terms are discussed.
+ */
+export const purchaseSteps: PurchaseStep[] = [
+  {
+    title: { ru: 'Выбор комплекса', ro: 'Alegerea complexului' },
+    text: { ru: 'Знакомитесь с проектами и выбираете подходящий.', ro: 'Vă familiarizați cu proiectele și îl alegeți pe cel potrivit.' },
+  },
+  {
+    title: { ru: 'Консультация', ro: 'Consultația' },
+    text: { ru: 'Менеджер отвечает на вопросы и подбирает варианты.', ro: 'Managerul răspunde la întrebări și vă propune variante.' },
+  },
+  {
+    title: { ru: 'Выбор квартиры', ro: 'Alegerea apartamentului' },
+    text: { ru: 'Определяетесь с планировкой, этажом и площадью.', ro: 'Alegeți planul, etajul și suprafața.' },
+  },
+  {
+    title: { ru: 'Условия оплаты', ro: 'Condițiile de plată' },
+    text: { ru: 'Обсуждаете с менеджером, как будете платить.', ro: 'Discutați cu managerul cum veți achita.' },
+  },
+  {
+    title: { ru: 'Оформление', ro: 'Perfectarea actelor' },
+    text: { ru: 'Готовим и подписываем документы по сделке.', ro: 'Pregătim și semnăm actele tranzacției.' },
+  },
+  {
+    title: { ru: 'Получение ключей', ro: 'Primirea cheilor' },
+    text: { ru: 'Получаете ключи от своей квартиры.', ro: 'Primiți cheile apartamentului dvs.' },
   },
 ];

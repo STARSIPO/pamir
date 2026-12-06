@@ -111,7 +111,7 @@ function Pill({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'rounded-full border px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-label transition-colors duration-300 ease-premium',
+        'rounded-full border px-3 py-1.5 text-[0.7rem] font-semibold transition-colors duration-300 ease-premium',
         active
           ? 'border-graphite-900 bg-graphite-900 text-white'
           : 'border-line/25 bg-white text-muted hover:border-ink hover:text-ink',
@@ -163,7 +163,7 @@ export function InventoryTool({
       {/* ---------- FILTERS: dim, never remove — the building keeps its shape. */}
       <div className="flex flex-col gap-4 border-b border-line/15 pb-5 sm:flex-row sm:flex-wrap sm:gap-x-10 sm:gap-y-4">
         <div role="group" aria-label={labels.filterRooms}>
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-label text-muted">
+          <span className="block text-[0.65rem] font-semibold text-muted">
             {labels.filterRooms}
           </span>
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -179,7 +179,7 @@ export function InventoryTool({
         </div>
 
         <div role="group" aria-label={labels.filterStatus}>
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-label text-muted">
+          <span className="block text-[0.65rem] font-semibold text-muted">
             {labels.filterStatus}
           </span>
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -198,7 +198,7 @@ export function InventoryTool({
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8">
         {/* ---------- THE FAÇADE: schematic elevation drawn from the data. */}
         <div>
-          <span className="mb-2.5 block text-[0.62rem] font-semibold uppercase tracking-label text-muted">
+          <span className="mb-2.5 block text-[0.62rem] font-semibold text-muted">
             {labels.floor}
           </span>
           <div
@@ -253,7 +253,7 @@ export function InventoryTool({
                 <div
                   style={{ gridColumn: `span ${columns.length}` }}
                   className={cn(
-                    'flex h-8 items-center justify-center overflow-hidden border px-2 text-[0.58rem] font-semibold uppercase tracking-label text-graphite sm:h-10 sm:text-[0.62rem]',
+                    'flex h-8 items-center justify-center overflow-hidden border px-2 text-[0.58rem] font-semibold text-graphite sm:h-10 sm:text-[0.62rem]',
                     SURFACE.unknown,
                   )}
                 >
@@ -272,7 +272,7 @@ export function InventoryTool({
 
           {/* ---------- LEGEND: neither reference site has one. */}
           <div className="mt-6 border-t border-line/15 pt-5">
-            <span className="block text-[0.65rem] font-semibold uppercase tracking-label text-muted">
+            <span className="block text-[0.65rem] font-semibold text-muted">
               {labels.legend}
             </span>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2.5">
@@ -295,7 +295,7 @@ export function InventoryTool({
           aria-live="polite"
           className="self-start border-t border-line/15 pt-5 lg:sticky lg:top-28 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
         >
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-label text-muted">
+          <span className="block text-[0.65rem] font-semibold text-muted">
             {active ? labels.selection : labels.summary}
           </span>
 
@@ -304,7 +304,7 @@ export function InventoryTool({
               <p className="mt-3 font-display text-display-md font-bold leading-none tracking-[-0.03em] text-ink">
                 <span className="tabular">{active.numberLabel}</span>
               </p>
-              <p className="mt-2 text-xs uppercase tracking-label text-muted">
+              <p className="mt-2 text-xs text-muted">
                 <span className="tabular">{active.floorLabel}</span>
               </p>
               <dl className="mt-5 divide-y divide-line/15 border-t border-line/15">

@@ -16,22 +16,23 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * Full-screen menu below `lg`.
+ * Full-screen menu below `lg`, on the dark-green canvas.
  *
- *   ▲ PAMIR                                        ╳
- *   НАВИГАЦИЯ ─────────────────────────────────────
- *   01   О компании                               →
- *   02   Проекты                                  →
+ *   ▲ PAMIR                               RU / RO   ╳
+ *   ──────────────────────────────────────────────────
+ *   О компании                                      →
+ *   Проекты                                         ■   (current page: accent + square)
  *   …
- *   ОТДЕЛ ПРОДАЖ
+ *   Отдел продаж
  *   +373 76 007 007
- *   office@… · Кишинёв, ул. Дечебал 139/5
- *   RU / RO                                 Facebook
- *   [ СВЯЗАТЬСЯ С НАМИ → ]
+ *   office@… · Кишинёв, ул. Дечебал 139/5 · Пн–Сб …
+ *   [ Связаться с нами → ]
+ *   Facebook ↗
  *
  * Always mounted so it can fade both ways; `inert` + visibility keep it out of
- * the tab order and the accessibility tree while closed. Links arrive one by
- * one (CSS transitions, 60ms ladder); reduced motion collapses the ladder.
+ * the tab order and the accessibility tree while closed. Focus is trapped
+ * inside while open and Escape closes it. Rows arrive on a short ladder
+ * (CSS transitions, 40ms steps); reduced motion collapses it.
  */
 export function MobileMenu({
   open,
@@ -104,14 +105,15 @@ export function MobileMenu({
 
   const salesPhone = contact.phones.find((p) => p.number === contact.primaryPhone) ?? contact.phones[0];
 
-  // Entrance ladder: each step fades up once the panel is open.
+  // Entrance ladder: each step fades up 12px once the panel is open.
   const step = (i: number) => ({
     className: cn(
-      'transition-[opacity,transform] duration-700 ease-premium motion-reduce:![transition-delay:0ms]',
-      open ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0',
+      'transition-[opacity,transform] duration-400 ease-premium motion-reduce:![transition-delay:0ms]',
+      open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
     ),
-    style: { transitionDelay: open ? `${120 + i * 60}ms` : '0ms' },
+    style: { transitionDelay: open ? `${60 + i * 40}ms` : '0ms' },
   });
+  const tail = step(primaryNav.length + 1);
 
   return (
     <div
@@ -130,90 +132,86 @@ export function MobileMenu({
       // frame) and only after the fade on close.
       style={{
         transition: open
-          ? 'opacity 500ms var(--ease-premium), visibility 0s'
-          : 'opacity 500ms var(--ease-premium), visibility 0s linear 500ms',
+          ? 'opacity 300ms var(--ease-premium), visibility 0s'
+          : 'opacity 300ms var(--ease-premium), visibility 0s linear 300ms',
       }}
     >
-      {/* Top bar mirrors the header, so opening the menu reads as one surface. */}
+      {/* Top bar mirrors the header (logo left, language beside the button),
+          so opening the menu reads as one surface. */}
       <div
         className={cn(
-          'container flex shrink-0 items-center justify-between',
+          'container flex shrink-0 items-center justify-between gap-3',
           'h-[var(--header-h-compact)]',
           !compact && 'md:h-[var(--header-h)]',
         )}
       >
-        <Link href={routes.home(locale)} onClick={onClose} aria-label={companyLegalName} className="-my-2 py-2">
+        <Link href={routes.home(locale)} onClick={onClose} aria-label={companyLegalName} className="-my-2 shrink-0 py-2">
           <Logo />
         </Link>
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label={dict.common.close}
-          className="group relative -mr-2.5 flex h-11 w-11 items-center justify-center"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute h-px w-6 rotate-45 bg-current transition-transform duration-500 ease-premium group-hover:rotate-[135deg]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute h-px w-6 -rotate-45 bg-current transition-transform duration-500 ease-premium group-hover:rotate-45"
-          />
-        </button>
+        <div className="flex items-center gap-1.5">
+          <LanguageSwitcher current={locale} tone="dark" label={dict.footer.langLabel} />
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label={dict.common.close}
+            className="group relative -mr-2.5 flex h-11 w-11 items-center justify-center"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute h-px w-6 rotate-45 bg-current transition-transform duration-300 ease-premium group-hover:rotate-[135deg]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute h-px w-6 -rotate-45 bg-current transition-transform duration-300 ease-premium group-hover:rotate-45"
+            />
+          </button>
+        </div>
       </div>
 
-      <div className="container flex flex-1 flex-col pb-8 pt-6 md:pb-12 md:pt-10">
-        <div {...step(0)}>
-          <div className="flex items-center gap-4">
-            <span className="label shrink-0 text-muted">{dict.design.menuTitle}</span>
-            <span aria-hidden="true" className="h-px flex-1 bg-line/15" />
-          </div>
-        </div>
-
-        <nav aria-label={dict.design.menuTitle} className="mt-3 md:mt-6">
-          <ol>
+      <div className="container flex flex-1 flex-col pb-8 pt-4 md:pb-12 md:pt-8">
+        <nav aria-label={dict.design.menuTitle}>
+          <ul className="border-t border-line/15">
             {primaryNav.map((item, i) => {
               const active = parsed?.key === item.route;
-              const s = step(i + 1);
+              const s = step(i);
               return (
                 <li key={item.route} className={cn('border-b border-line/15', s.className)} style={s.style}>
                   <Link
                     href={routes[item.route](locale)}
                     onClick={onClose}
                     aria-current={active ? 'page' : undefined}
-                    className="group flex items-center gap-5 py-4 md:gap-8 md:py-5"
+                    className={cn(
+                      'group flex min-h-16 items-baseline gap-4 py-3 md:min-h-20 md:gap-6',
+                      active ? 'text-accent' : 'text-ink',
+                    )}
                   >
-                    {/* The <ol> already announces the position; the index is
-                        decoration, not part of the link's name. */}
-                    <span aria-hidden="true" className="label w-6 shrink-0 tabular text-muted">
+                    {/* The chapter number, as on every section opener. */}
+                    <span aria-hidden="true" className="w-7 shrink-0 font-display text-[1.0625rem] italic tabular text-accent md:w-9">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="min-w-0 flex-1 font-display text-display-lg font-light md:text-display-xl">
+                    <span className="min-w-0 flex-1 font-display text-display-lg font-normal">
                       {item.label[locale]}
                     </span>
                     {active ? (
-                      <span aria-hidden="true" className="mr-2 h-1.5 w-1.5 shrink-0 bg-accent" />
+                      <span aria-hidden="true" className="mr-2 h-2 w-2 shrink-0 self-center bg-accent" />
                     ) : (
-                      <Arrow className="text-muted transition-[transform,color] group-hover:text-ink" />
+                      <Arrow className="self-center text-muted transition-[transform,color] group-hover:text-ink" />
                     )}
                   </Link>
                 </li>
               );
             })}
-          </ol>
+          </ul>
         </nav>
 
-        <div
-          className={cn('mt-auto pt-12 md:pt-16', step(primaryNav.length + 1).className)}
-          style={step(primaryNav.length + 1).style}
-        >
-          <div className="grid gap-6 sm:grid-cols-2 sm:items-end sm:gap-gutter">
+        <div className={cn('mt-auto pt-10 md:pt-14', tail.className)} style={tail.style}>
+          <div className="grid gap-5 sm:grid-cols-2 sm:items-end sm:gap-gutter">
             <div>
-              <p className="label text-muted">{salesPhone.label[locale]}</p>
+              <p className="kicker text-muted">{salesPhone.label[locale]}</p>
               <a
                 href={telHref(salesPhone.number)}
-                className="group mt-2 inline-flex min-h-11 items-center font-display text-display-md font-light tabular"
+                className="group mt-2 inline-flex min-h-11 items-center whitespace-nowrap font-display text-display-md font-normal tabular"
               >
                 <span className="link-line">{salesPhone.number}</span>
               </a>
@@ -223,28 +221,8 @@ export function MobileMenu({
                 <span className="link-line">{contact.email}</span>
               </a>
               <p>{contact.address[locale]}</p>
+              <p>{contact.hours[locale]}</p>
             </div>
-          </div>
-
-          <div className="mt-8 flex items-center justify-between border-t border-line/15 pt-2">
-            <LanguageSwitcher current={locale} tone="dark" label={dict.footer.langLabel} className="-ml-3" />
-            {social.length > 0 && (
-              <ul className="flex items-center gap-6">
-                {social.map((s) => (
-                  <li key={s.name}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group label inline-flex h-11 items-center gap-2 text-muted transition-colors duration-500 hover:text-ink"
-                    >
-                      <span className="link-line pb-0.5">{s.name}</span>
-                      <Arrow className="w-4 -rotate-45 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
 
           <Button
@@ -252,11 +230,29 @@ export function MobileMenu({
             variant="primary"
             size="lg"
             arrow
-            className="mt-4 w-full"
+            className="mt-6 w-full"
             onClick={onClose}
           >
             {dict.common.contactUs}
           </Button>
+
+          {social.length > 0 && (
+            <ul className="mt-3 flex items-center gap-6">
+              {social.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex h-11 items-center gap-2 text-[0.875rem] font-medium text-muted transition-colors duration-300 hover:text-ink"
+                  >
+                    <span className="link-line pb-0.5">{s.name}</span>
+                    <Arrow className="w-4 -rotate-45 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>

@@ -6,8 +6,8 @@ import { projects } from '@/content/projects';
 import { PageHero } from '@/components/shared/PageHero';
 import { Section } from '@/components/ui/Section';
 import { ProjectsExplorer } from '@/components/projects/ProjectsExplorer';
+import { confirmedAvailability } from '@/components/projects/availability';
 import { CtaBand } from '@/components/shared/CtaBand';
-import { catalogueAvailability } from '@/lib/inventory/availability';
 
 export async function generateMetadata(
   props: {
@@ -20,24 +20,28 @@ export async function generateMetadata(
   return buildMetadata({
     locale,
     routeKey: 'projects',
-    title: dict.projectsPage.title,
+    // Brandless: the layout's title template adds «— Pamir Construct», and
+    // projectsPage.title (the h1) already names the company.
+    title: dict.projectsPage.metaTitle,
     description: dict.projectsPage.subtitle,
   });
 }
 
 /**
- * Project catalogue: a typographic opening, then the portfolio itself —
- * filter tabs over one even column of framed project rows — and the closing
- * CTA on the band, which runs straight into the band footer.
+ * Project catalogue, three grounds: the typographic opening on the dark
+ * green, the portfolio itself — status tabs over one even column of framed
+ * project rows — on the light ground, and the closing CTA on the band, which
+ * runs straight into the band footer.
  *
- * Availability for projects with an apartment selector is computed here, on
- * the server, so the inventory never ships in the catalogue's client bundle.
+ * Stock figures reach a row only from a real (non-demo) inventory; see
+ * confirmedAvailability(). They are computed here, on the server, so the
+ * inventory never ships in the catalogue's client bundle.
  */
 export default async function ProjectsPage(props: { params: Promise<{ locale: string }> }) {
   const params = await props.params;
   const locale = (isLocale(params.locale) ? params.locale : 'ru') as Locale;
   const dict = getDictionary(locale);
-  const availability = catalogueAvailability();
+  const availability = confirmedAvailability();
 
   return (
     <>
@@ -46,7 +50,7 @@ export default async function ProjectsPage(props: { params: Promise<{ locale: st
         title={dict.projectsPage.title}
         subtitle={dict.projectsPage.subtitle}
       />
-      <Section spacing="none" className="pb-section">
+      <Section tone="light" spacing="sm">
         {/* Keeps the outline h1 → h2 → h3 (card names) without a visible heading. */}
         <h2 className="sr-only">{dict.common.viewAllProjects}</h2>
         <ProjectsExplorer projects={projects} locale={locale} dict={dict} showFilters availability={availability} />

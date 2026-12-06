@@ -62,8 +62,10 @@ export function typesetName(text: string): string {
 }
 
 /**
- * Wrap each word of a heading in `<span class="word" style="--i: n">` so CSS can
- * stagger them in.
+ * Wrap each word of a heading in
+ * `<span class="word" style="--i: n"><span class="word-i">word</span></span>`
+ * so CSS can stagger them in: the outer span is the mask (it clips), the inner
+ * one rises into it (see `.word` / `.word-i` in globals.css).
  *
  * Runs on the server: the complete heading ships in the HTML, so crawlers and
  * screen readers get ordinary text and no reflow happens when Manrope swaps in.
@@ -90,10 +92,11 @@ export function splitWords(text: ReactNode): ReactNode {
     if (part.length === 0) return null;
     if (/^[^\S  ]+$/.test(part)) return createElement(Fragment, { key: i }, part);
     const index = wordIndex++;
+    // Outer span clips, inner span travels (the mask rise, see globals.css).
     return createElement(
       'span',
       { key: i, className: 'word', style: { '--i': index } as React.CSSProperties },
-      part,
+      createElement('span', { className: 'word-i' }, part),
     );
   });
 }

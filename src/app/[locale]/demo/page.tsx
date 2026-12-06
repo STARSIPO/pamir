@@ -20,6 +20,22 @@ const BUILDING = 'b3';
 const FLOOR = 7;
 const APARTMENT = 'b3-47';
 
+/**
+ * Anchors of the homepage chapters (src/app/[locale]/page.tsx), in page
+ * order: first screen, «Наши проекты», the apartment selector, «О компании»,
+ * «Почему Pamir Construct», «Как выбрать квартиру», contact. An empty anchor
+ * opens the page at the top — used for a block that has no id of its own.
+ */
+const HOME_ANCHORS = {
+  hero: '',
+  projects: '#projects',
+  selector: '#selector',
+  about: '#about',
+  why: '#why',
+  steps: '#steps',
+  contact: '#contact',
+} as const;
+
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const params = await props.params;
   const locale = (isLocale(params.locale) ? params.locale : 'ru') as Locale;
@@ -40,14 +56,30 @@ export default async function DemoHubPage(props: { params: Promise<{ locale: str
   const h = dict.demoHub;
   const other: Locale = locale === 'ru' ? 'ro' : 'ru';
 
+  const home = routes.home(locale);
   const groups: { title: string; items: { key: ItemKey; href: string }[] }[] = [
+    {
+      title: h.sections.home,
+      items: [
+        { key: 'homeHero', href: home + HOME_ANCHORS.hero },
+        { key: 'homeProjects', href: home + HOME_ANCHORS.projects },
+        { key: 'homeSelector', href: home + HOME_ANCHORS.selector },
+        { key: 'homeAbout', href: home + HOME_ANCHORS.about },
+        { key: 'homeWhy', href: home + HOME_ANCHORS.why },
+        { key: 'homeSteps', href: home + HOME_ANCHORS.steps },
+        { key: 'homeContact', href: home + HOME_ANCHORS.contact },
+      ],
+    },
     {
       title: h.sections.site,
       items: [
-        { key: 'home', href: routes.home(locale) },
         { key: 'catalog', href: routes.projects(locale) },
         { key: 'project', href: routes.project(locale, PROJECT) },
         { key: 'company', href: routes.company(locale) },
+        { key: 'services', href: routes.services(locale) },
+        { key: 'faq', href: routes.faq(locale) },
+        { key: 'contacts', href: routes.contacts(locale) },
+        { key: 'news', href: routes.news(locale) },
       ],
     },
     {
@@ -62,16 +94,19 @@ export default async function DemoHubPage(props: { params: Promise<{ locale: str
     {
       title: h.sections.tools,
       items: [
-        { key: 'calculator', href: `${routes.project(locale, PROJECT)}#calculator` },
+        // The apartment page always carries the calculator (preset to it).
+        { key: 'calculator', href: `${routes.apartment(locale, PROJECT, APARTMENT)}#calculator` },
         { key: 'recommend', href: `${routes.selector(locale, PROJECT)}#recommend` },
       ],
     },
     {
       title: h.sections.variants,
       items: [
-        { key: 'themeWarm', href: `${routes.home(locale)}?theme=warm` },
-        { key: 'themeStone', href: `${routes.home(locale)}?theme=stone` },
-        { key: 'themeDark', href: `${routes.home(locale)}?theme=reset` },
+        { key: 'themeCurrent', href: `${home}?theme=reset` },
+        { key: 'themeGreen', href: `${home}?theme=green` },
+        { key: 'themeDark', href: `${home}?theme=dark` },
+        { key: 'themeWarm', href: `${home}?theme=warm` },
+        { key: 'themeStone', href: `${home}?theme=stone` },
         { key: 'otherLocale', href: `/${other}/demo` },
       ],
     },
@@ -81,12 +116,12 @@ export default async function DemoHubPage(props: { params: Promise<{ locale: str
   return (
     <>
       <PageHero eyebrow={h.eyebrow} title={h.title} subtitle={h.subtitle} />
-      <Section spacing="none" className="pb-section">
+      <Section tone="light" spacing="none" className="pb-section pt-10 md:pt-14">
         <div className="flex flex-col gap-section-sm">
           {groups.map((g) => (
             <div key={g.title}>
               <div className="flex items-center gap-4">
-                <h2 className="label shrink-0 text-muted">{g.title}</h2>
+                <h2 className="kicker shrink-0 text-muted">{g.title}</h2>
                 <span aria-hidden="true" className="h-px flex-1 bg-line/15" />
               </div>
               <ul role="list" className="mt-6 grid grid-cols-1 gap-4 md:mt-8 md:grid-cols-2 md:gap-6">
@@ -98,11 +133,11 @@ export default async function DemoHubPage(props: { params: Promise<{ locale: str
                       <Reveal className="h-full">
                         <Link
                           href={it.href}
-                          className="group flex h-full min-h-[8.5rem] flex-col justify-between gap-6 border border-line/15 p-6 transition-colors duration-500 ease-premium hover:border-accent/60 focus-visible:border-accent md:p-8"
+                          className="group flex h-full min-h-[8.5rem] flex-col justify-between gap-6 border border-line/15 bg-surface p-6 transition-colors duration-500 ease-premium hover:border-accent/60 focus-visible:border-accent md:p-8"
                         >
                           <span className="flex items-start justify-between gap-6">
-                            <span className="font-display text-display-sm font-light text-ink">{item.title}</span>
-                            <span aria-hidden="true" className="label tabular pt-1 text-muted">
+                            <span className="font-display text-display-sm font-normal text-ink">{item.title}</span>
+                            <span aria-hidden="true" className="font-display text-[1.25rem] italic leading-none tabular text-accent">
                               {String(n).padStart(2, '0')}
                             </span>
                           </span>

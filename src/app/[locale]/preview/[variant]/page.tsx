@@ -40,12 +40,17 @@ export default async function PreviewPage(props: {
   const dict = getDictionary(locale);
   const variant: VariantKey = params.variant;
 
+  // The directions were drawn for a light ground (white cards, ink type):
+  // under the green theme they render on its light surface, so they stay
+  // readable as the historical comparison they are.
   return (
     <>
       <VariantBar current={variant} locale={locale} />
-      {variant === 'catalog' && <CatalogHome locale={locale} dict={dict} />}
-      {variant === 'facade' && <FacadeHome locale={locale} dict={dict} />}
-      {variant === 'inventory' && <InventoryHome locale={locale} dict={dict} />}
+      <div className="surface-light bg-canvas text-ink" data-surface="light">
+        {variant === 'catalog' && <CatalogHome locale={locale} dict={dict} />}
+        {variant === 'facade' && <FacadeHome locale={locale} dict={dict} />}
+        {variant === 'inventory' && <InventoryHome locale={locale} dict={dict} />}
+      </div>
     </>
   );
 }

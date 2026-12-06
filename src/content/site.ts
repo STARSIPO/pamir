@@ -15,7 +15,7 @@ export interface PhoneEntry {
 export const contact = {
   phones: [
     {
-      label: { ru: 'Отдел продаж', ro: 'Departament vânzări' },
+      label: { ru: 'Отдел продаж', ro: 'Departamentul de vânzări' },
       number: '+373 76 007 007', // CONFIRMED
     },
     {
@@ -76,12 +76,22 @@ export interface NavItem {
   label: Localized;
 }
 
+/** Header and mobile menu, in this order (client brief 2026-10-31). */
 export const primaryNav: NavItem[] = [
   { route: 'company', label: { ru: 'О компании', ro: 'Despre companie' } },
   { route: 'projects', label: { ru: 'Проекты', ro: 'Proiecte' } },
   { route: 'services', label: { ru: 'Услуги', ro: 'Servicii' } },
-  { route: 'faq', label: { ru: 'FAQ', ro: 'Întrebări' } },
+  { route: 'faq', label: { ru: 'Вопросы и ответы', ro: 'Întrebări frecvente' } },
   { route: 'contacts', label: { ru: 'Контакты', ro: 'Contacte' } },
+];
+
+/**
+ * Footer navigation: the header items plus the news section, which stays
+ * reachable from the footer but is kept out of the header and the home page.
+ */
+export const footerNav: NavItem[] = [
+  ...primaryNav,
+  { route: 'news', label: { ru: 'Новости', ro: 'Noutăți' } },
 ];
 
 export const companyLegalName = 'Pamir Construct';

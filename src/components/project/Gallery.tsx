@@ -17,7 +17,10 @@ interface Tile {
   sizes: string;
 }
 
-const STAGGER = 'md:mt-[clamp(4rem,9vw,9rem)]';
+const STAGGER = 'md:mt-[clamp(2.5rem,6vw,6rem)]';
+
+/** Viewer strings; `prev`/`next` name the arrows, with the target's number after them. */
+type GalleryLabels = { close: string; title: string; prev: string; next: string };
 
 /**
  * Editorial rhythm instead of a uniform grid:
@@ -74,7 +77,7 @@ export function Gallery({
   name: string;
   /** "Визуализация" when the pictures are renders. */
   caption?: string;
-  labels: { close: string; title: string };
+  labels: GalleryLabels;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -88,7 +91,7 @@ export function Gallery({
 
   return (
     <>
-      <div className="grid-12 gap-y-[clamp(2.5rem,6vw,6rem)]">
+      <div className="grid-12 gap-y-[clamp(1.75rem,4vw,4rem)]">
         {images.map((src, i) => {
           const t = tileFor(i, count);
           const alt = `${name} — ${pad(i + 1)} / ${pad(count)}`;
@@ -110,7 +113,7 @@ export function Gallery({
               </button>
               {/* Hierarchy by tone, not by fading: the index in ink, the total
                   in the full muted grey (AA on canvas and canvas-alt). */}
-              <figcaption className="label mt-4 flex items-center justify-between gap-4 text-muted">
+              <figcaption className="label mt-3 flex items-center justify-between gap-4 text-muted">
                 <span className="tabular">
                   <span className="text-ink">{pad(i + 1)}</span> / {pad(count)}
                 </span>
@@ -160,7 +163,7 @@ function Lightbox({
   index: number;
   name: string;
   caption?: string;
-  labels: { close: string; title: string };
+  labels: GalleryLabels;
   /** The tile that opened the viewer; focus goes back there on close. */
   returnFocus: React.RefObject<HTMLElement | null>;
   onIndex: (i: number) => void;
@@ -288,7 +291,7 @@ function Lightbox({
       >
         {count > 1 ? (
           <CtrlButton
-            label={`${name} — ${pad(prevIndex + 1)}`}
+            label={`${labels.prev} — ${pad(prevIndex + 1)} / ${pad(count)}`}
             onClick={(e) => {
               e.stopPropagation();
               prev();
@@ -302,7 +305,7 @@ function Lightbox({
         {caption && <span className="label text-white/60">{caption}</span>}
         {count > 1 ? (
           <CtrlButton
-            label={`${name} — ${pad(nextIndex + 1)}`}
+            label={`${labels.next} — ${pad(nextIndex + 1)} / ${pad(count)}`}
             onClick={(e) => {
               e.stopPropagation();
               next();

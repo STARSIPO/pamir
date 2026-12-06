@@ -54,7 +54,7 @@ export function SimilarApartments({
     <div className={cn('mt-10', className)}>
       <p className="border-l border-accent/60 pl-4 text-pretty text-sm leading-relaxed text-muted">{typo(note)}</p>
 
-      <h3 className="label mt-10 text-muted">{labels.title}</h3>
+      <h3 className="kicker mt-10 text-muted">{labels.title}</h3>
       {items.length > 0 ? (
         <ul className="mt-4 border-b border-line/15">
           {items.map((a) => {
@@ -73,7 +73,7 @@ export function SimilarApartments({
                   <span className="flex min-w-0 flex-col gap-1">
                     <span className="flex items-center gap-3">
                       <StatusMark status={a.status} />
-                      <span className="font-display text-display-sm font-light tabular text-ink">
+                      <span className="font-display text-display-sm font-normal tabular text-ink">
                         {fill(labels.number, { n: a.number })}
                       </span>
                     </span>
@@ -100,7 +100,7 @@ export function SimilarApartments({
           <Link
             key={l.href}
             href={l.href}
-            className="group inline-flex min-h-11 items-center gap-3 text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink"
+            className="group inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-ink"
           >
             <span className="link-rule pb-1">{l.label}</span>
             <Arrow />

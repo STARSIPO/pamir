@@ -1,71 +1,95 @@
 import type { Localized } from './types';
 
-/** "About company" content — rewritten from the old site, not copied verbatim. */
+/*
+ * ── Company page (/company) ─────────────────────────────────────────────
+ * "About company" content — rewritten from the old site, not copied verbatim.
+ */
 
-export const companyIntro: Localized[] = [
+/**
+ * The short story beside the key facts. Facts only from src/content/projects.ts:
+ * Botanic Star named the "Botanic" line; blocks 3–4 are the final blocks of
+ * Botanic Star 2; Eco House stands in Telecentru. Update the second paragraph
+ * when a project changes status.
+ */
+export const companyStory: Localized[] = [
   {
-    ru: 'Pamir Construct — строительная компания из Кишинёва, которая создаёт жилые комплексы полного цикла: от проектирования до сдачи дома в эксплуатацию. Мы отвечаем за качество, надёжность и сроки на каждом этапе.',
-    ro: 'Pamir Construct este o companie de construcții din Chișinău care creează complexe rezidențiale la cheie: de la proiectare până la darea în exploatare. Răspundem pentru calitate, fiabilitate și termene la fiecare etapă.',
+    ru: 'Pamir Construct — строительная компания из Кишинёва. Мы ведём жилой проект целиком: проектируем дом, строим его, благоустраиваем двор и сдаём дом в эксплуатацию.',
+    ro: 'Pamir Construct este o companie de construcții din Chișinău. Realizăm proiectul rezidențial de la început până la sfârșit: proiectăm blocul, îl construim, amenajăm curtea și îl dăm în exploatare.',
   },
   {
-    ru: 'Наши проекты — это не только стены, но и продуманная среда для жизни: закрытые дворы, инженерные системы, парковки и инфраструктура рядом с домом. Мы строим так, чтобы жильё оставалось комфортным и через годы.',
-    ro: 'Proiectele noastre înseamnă nu doar pereți, ci un mediu de viață bine gândit: curți închise, sisteme inginerești, parcări și infrastructură lângă casă. Construim astfel încât locuința să rămână confortabilă și peste ani.',
+    ru: 'Botanic Star дал название целой линейке наших проектов в секторе Ботаника. Сейчас мы достраиваем квартал Botanic Star 2 и строим Eco House на Телецентре.',
+    ro: 'Botanic Star a dat numele unei întregi linii de proiecte ale noastre din sectorul Botanica. Acum finalizăm cvartalul Botanic Star 2 și construim Eco House la Telecentru.',
   },
 ];
 
-export const companyQuote: Localized = {
-  ru: 'Дом — это крепость.',
-  ro: 'Casa este o cetate.',
-};
-
-export interface Principle {
-  icon: string;
+export interface ApproachItem {
   title: Localized;
   text: Localized;
 }
 
-export const principles: Principle[] = [
+/**
+ * How the company works — the former principles and the homepage advantages
+ * merged into one list without repeats.
+ */
+export const approach: ApproachItem[] = [
   {
-    icon: 'shield-check',
-    title: { ru: 'Качество и надёжность', ro: 'Calitate și fiabilitate' },
-    text: {
-      ru: 'Контроль на каждом этапе строительства и внимание к деталям — от фундамента до отделки.',
-      ro: 'Control la fiecare etapă a construcției și atenție la detalii — de la fundație până la finisaj.',
-    },
-  },
-  {
-    icon: 'layers',
     title: { ru: 'Полный цикл', ro: 'Ciclu complet' },
     text: {
-      ru: 'Проектирование, строительство и благоустройство — в рамках единой ответственности компании.',
-      ro: 'Proiectare, construcție și amenajare — sub responsabilitatea unică a companiei.',
+      ru: 'Проектирование, строительство и благоустройство — под единой ответственностью компании.',
+      ro: 'Proiectarea, construcția și amenajarea — sub responsabilitatea unică a companiei.',
     },
   },
   {
-    icon: 'ruler',
-    title: { ru: 'Продуманная архитектура', ro: 'Arhitectură bine gândită' },
+    title: { ru: 'Контроль качества', ro: 'Controlul calității' },
     text: {
-      ru: 'Функциональные планировки, эстетичные фасады и удобная среда для повседневной жизни.',
-      ro: 'Planuri funcționale, fațade estetice și un mediu comod pentru viața de zi cu zi.',
+      ru: 'Проверяем материалы и работы на каждом этапе — от фундамента до отделки.',
+      ro: 'Verificăm materialele și lucrările la fiecare etapă — de la fundație până la finisaje.',
     },
   },
   {
-    icon: 'clock',
+    title: { ru: 'Продуманные планировки', ro: 'Planuri bine gândite' },
+    text: {
+      ru: 'Функциональные квартиры, в которых удобно жить каждый день.',
+      ro: 'Apartamente funcționale, comode pentru viața de zi cu zi.',
+    },
+  },
+  {
     title: { ru: 'Соблюдение сроков', ro: 'Respectarea termenelor' },
     text: {
-      ru: 'Мы планируем работы так, чтобы сдавать объекты в согласованные сроки.',
-      ro: 'Planificăm lucrările astfel încât să predăm obiectele în termenele stabilite.',
+      ru: 'Планируем работы так, чтобы сдавать дома в согласованные сроки.',
+      ro: 'Planificăm lucrările astfel încât să predăm blocurile în termenele convenite.',
     },
   },
 ];
 
-export const values: Localized[] = [
-  { ru: 'Качество', ro: 'Calitate' },
-  { ru: 'Надёжность', ro: 'Fiabilitate' },
-  { ru: 'Профессионализм', ro: 'Profesionalism' },
-  { ru: 'Эстетика', ro: 'Estetică' },
-  { ru: 'Комфорт', ro: 'Confort' },
-  { ru: 'Внимание к деталям', ro: 'Atenție la detalii' },
-  { ru: 'Долговечность', ro: 'Durabilitate' },
-  { ru: 'Соблюдение стандартов', ro: 'Respectarea standardelor' },
+export interface QualityGroup {
+  title: Localized;
+  items: { icon: string; label: Localized }[];
+}
+
+/**
+ * Engineering and material solutions, copied from the homepage quality block
+ * (content/home.ts `qualityFeatures`) and grouped. They describe the
+ * company's general approach: what a given complex has is confirmed per
+ * project by the sales team (the lead says so).
+ */
+export const qualityGroups: QualityGroup[] = [
+  {
+    title: { ru: 'Конструкции и инженерия', ro: 'Structură și inginerie' },
+    items: [
+      { icon: 'seismic', label: { ru: 'Сейсмостойкие конструкции', ro: 'Structuri antiseismice' } },
+      { icon: 'insulation', label: { ru: 'Теплоизоляция', ro: 'Izolație termică' } },
+      { icon: 'heating', label: { ru: 'Автономное отопление', ro: 'Încălzire autonomă' } },
+      { icon: 'warm-floor', label: { ru: 'Тёплые полы', ro: 'Pardoseli calde' } },
+    ],
+  },
+  {
+    title: { ru: 'Дом и двор', ro: 'Blocul și curtea' },
+    items: [
+      { icon: 'facade', label: { ru: 'Качественные фасады', ro: 'Fațade de calitate' } },
+      { icon: 'closed-yard', label: { ru: 'Закрытые дворы', ro: 'Curți închise' } },
+      { icon: 'parking', label: { ru: 'Подземные парковки', ro: 'Parcări subterane' } },
+      { icon: 'video', label: { ru: 'Видеонаблюдение', ro: 'Supraveghere video' } },
+    ],
+  },
 ];

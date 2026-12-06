@@ -4,13 +4,12 @@ import { getDictionary } from '@/i18n/dictionaries';
 import { buildMetadata } from '@/lib/seo';
 import { routes } from '@/i18n/routing';
 import { telHref } from '@/lib/utils';
-import { typo } from '@/lib/text';
 import { faq } from '@/content/faq';
 import { contact } from '@/content/site';
 import { PageHero } from '@/components/shared/PageHero';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
-import { ArrowLabel, Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { Accordion } from '@/components/shared/Accordion';
 import { mapLinks } from '@/components/shared/ContactInfo';
 import { CtaBand } from '@/components/shared/CtaBand';
@@ -23,10 +22,10 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
 }
 
 /**
- * FAQ: the questions take the wide right column; on large screens a small
- * sales block (number, contact link, office address and route) stays pinned
- * on the left while the list scrolls. On phones and tablets that block is
- * left out — the CtaBand below carries the same number.
+ * FAQ on a light ground: the questions take the wide right column; from lg a
+ * small sales block (number, contacts link, office address and route) stays
+ * pinned on the left while the list scrolls. Below lg that block is left
+ * out — the CtaBand right under the list carries the same number.
  */
 export default async function FaqPage(props: { params: Promise<{ locale: string }> }) {
   const params = await props.params;
@@ -48,27 +47,19 @@ export default async function FaqPage(props: { params: Promise<{ locale: string 
     <>
       <PageHero eyebrow={dict.faqPage.eyebrow} title={dict.faqPage.title} subtitle={dict.faqPage.subtitle} />
 
-      <Section spacing="none" className="pb-section">
-        <div className="grid gap-y-16 lg:grid-cols-12 lg:gap-x-gutter">
+      <Section tone="light">
+        <div className="grid gap-y-12 lg:grid-cols-12 lg:gap-x-gutter">
           <aside className="hidden lg:col-span-3 lg:block" aria-label={sales.label[locale]}>
-            <Reveal className="sticky top-32 border-t border-line/15 pt-7">
+            <Reveal className="sticky top-32 border-t border-line/15 pt-6">
               <p className="label text-muted">{sales.label[locale]}</p>
-              <p className="mt-10 max-w-[30ch] text-pretty text-base leading-relaxed text-muted">
-                {typo(dict.faqPage.ctaSubtitle)}
-              </p>
-              {/* A 44px-tall hit area (tablets in landscape reach lg); the
-                  underline stays on the number itself. */}
+              {/* A 44px-tall hit area; the underline stays on the number. */}
               <a
                 href={telHref(sales.number)}
-                className="group mt-6 inline-flex min-h-11 items-center font-display text-display-sm font-light tabular text-ink"
+                className="group mt-3 inline-flex min-h-11 items-center font-display text-display-sm font-normal tabular text-ink"
               >
                 <span className="link-line">{sales.number}</span>
               </a>
-              {/* The block's label already names the sales team, so the link
-                  keeps the short "contact us" wording — "contact the sales
-                  department" ran past three columns in RO/RU. whitespace-normal
-                  lets any longer label wrap inside the column, arrow last. */}
-              <div className="mt-10">
+              <div className="mt-4">
                 <Button
                   href={routes.contacts(locale)}
                   variant="ghost"
@@ -79,22 +70,16 @@ export default async function FaqPage(props: { params: Promise<{ locale: string 
                 </Button>
               </div>
               {/* The office and a route to it: the standing answer to "where
-                  is the sales department?" (Q09). The address is already tied
-                  with no-break spaces in content, so it is not run through
-                  typo(). No hours: they are not confirmed yet. */}
-              <div className="mt-12 border-t border-line/15 pt-7">
+                  is the sales department?". The address is already tied with
+                  no-break spaces in content, so it is not run through typo(). */}
+              <div className="mt-8 border-t border-line/15 pt-6">
                 <p className="label text-muted">{dict.contactsPage.officeTitle}</p>
-                <p className="mt-4 max-w-[30ch] text-pretty text-base leading-relaxed text-ink">
+                <p className="mt-3 max-w-[30ch] text-pretty text-base leading-relaxed text-ink">
                   {contact.address[locale]}
                 </p>
-                <a
-                  href={mapLinks.route}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-2 inline-flex min-h-11 items-center"
-                >
-                  <ArrowLabel>{dict.contactBlock.routeCta}</ArrowLabel>
-                </a>
+                <Button href={mapLinks.route} variant="ghost" arrow className="mt-2">
+                  {dict.contactBlock.routeCta}
+                </Button>
               </div>
             </Reveal>
           </aside>

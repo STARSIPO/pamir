@@ -48,7 +48,7 @@ export function Recommender({
   id?: string;
   /** Section number beside the eyebrow ("05"), when the host numbers its sections. */
   index?: string;
-  tone?: 'canvas' | 'alt' | 'surface';
+  tone?: 'canvas' | 'alt' | 'surface' | 'light';
   /** Skip the <Section> wrapper (heading, panel and notice only). */
   bare?: boolean;
   leadHref?: string;
@@ -73,7 +73,7 @@ export function Recommender({
 
   const content = (
     <>
-      <SectionHeading index={index} eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} size="lg" />
+      <SectionHeading index={index} eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} size="md" />
       <RecommenderPanel
         locale={locale}
         t={t}

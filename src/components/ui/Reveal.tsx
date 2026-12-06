@@ -12,7 +12,7 @@ import { usePrefersReducedMotion } from '@/lib/useReducedMotion';
  * If JS never runs, content simply shows — it can never get stuck invisible.
  *
  * Variants
- *  - `fade`  (default) — fade-up by `y` px. Text, rows, small blocks.
+ *  - `fade`  (default) — 0.5s fade-up by `y` px (≤16). Text, rows, small blocks.
  *  - `mask`  — the frame opens from its bottom edge while the image inside
  *              settles from a slight zoom. Photos only; never the LCP image.
  *  - `stagger` — like fade, but `.word` children (see splitWords) arrive one
@@ -24,10 +24,16 @@ import { usePrefersReducedMotion } from '@/lib/useReducedMotion';
  */
 type State = 'init' | 'hidden' | 'shown';
 
+/** Seconds. */
+const DURATION = 0.5;
+const MAX_DELAY = 0.3;
+/** Pixels. */
+const MAX_TRAVEL = 16;
+
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = MAX_TRAVEL,
   className,
   style: styleProp,
   once = true,
@@ -86,16 +92,19 @@ export function Reveal({
     data = { 'data-mask': state === 'init' ? undefined : state };
     // The clip and its transition live on the child (see globals.css), so the
     // delay travels down as a custom property.
-    if (delay) style = { ...style, ['--mask-delay' as string]: `${delay}s` };
+    if (delay) style = { ...style, ['--mask-delay' as string]: `${Math.min(delay, MAX_DELAY)}s` };
   } else if (stagger) {
     data = { 'data-reveal': state === 'init' ? undefined : state };
   } else {
-    const t = `opacity 0.9s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 0.9s cubic-bezier(0.22,1,0.36,1) ${delay}s`;
+    // Short and quiet: 0.5s over at most 16px, ladders capped at 0.3s, so a
+    // block never trails in long after the reader has arrived.
+    const d = Math.min(delay, MAX_DELAY);
+    const t = `opacity ${DURATION}s cubic-bezier(0.22,1,0.36,1) ${d}s, transform ${DURATION}s cubic-bezier(0.22,1,0.36,1) ${d}s`;
     style = {
       ...style,
       transition: t,
       ...(animating || state === 'hidden' ? { willChange: 'opacity, transform' } : null),
-      ...(state === 'hidden' && { opacity: 0, transform: `translate3d(0, ${y}px, 0)` }),
+      ...(state === 'hidden' && { opacity: 0, transform: `translate3d(0, ${Math.min(y, MAX_TRAVEL)}px, 0)` }),
       ...(state === 'shown' && { opacity: 1, transform: 'translate3d(0, 0, 0)' }),
     };
   }

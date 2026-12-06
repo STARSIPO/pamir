@@ -1,27 +1,31 @@
 import { isLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import { Hero } from '@/components/home/Hero';
-import { AboutBrief } from '@/components/home/AboutBrief';
-import { FeaturedProjects } from '@/components/home/FeaturedProjects';
-import { Spotlight } from '@/components/home/Spotlight';
-import { Advantages } from '@/components/home/Advantages';
-import { Quality } from '@/components/home/Quality';
-import { MoreProjects } from '@/components/home/MoreProjects';
-import { CompanyBrief } from '@/components/home/CompanyBrief';
+import { ProjectMarquee } from '@/components/home/ProjectMarquee';
+import { HomeProjects } from '@/components/home/HomeProjects';
+import { HomeSelector } from '@/components/home/HomeSelector';
+import { HomeAbout } from '@/components/home/HomeAbout';
+import { HomeWhy } from '@/components/home/HomeWhy';
 import { Steps } from '@/components/home/Steps';
 import { LeadSection } from '@/components/home/LeadSection';
 
 /**
- * Homepage — architecture first.
+ * Homepage — the premium redesign (2026-12). Six numbered chapters after the
+ * first screen, deep green and ivory paper in turn.
  *
- *   Hero            full-screen photograph, slogan, one action
- *   01 AboutBrief   one large statement
- *   02 Featured     two projects in alternating large rows
- *      Spotlight    one project, full-bleed
- *   03 Advantages   numbers + four reasons, then construction quality
- *   04 More         the remaining projects in an asymmetric grid
- *   05 Company      photograph + quote + text, then the path to the keys
- *   06 Lead         contact CTA on the dark band, flowing into the footer
+ * The order keeps the client brief of 2026-10-31: the projects straight after
+ * the first screen, then the company and why it is chosen, the three steps,
+ * the contact block. The interactive selector follows the projects, since it
+ * is the way into them. News stays off the homepage (the footer links it).
+ *
+ *   Hero          full-bleed render, the title rising out of its mask
+ *   Marquee       the complexes' names, a slow serif band (decorative)
+ *   01 Projects   full-screen plates that stack as the page scrolls
+ *   02 Selector   the interactive apartment selector, on paper
+ *   03 About      a scroll-lit statement, the company's figures
+ *   04 Why        pinned heading and picture, the reasons scroll past
+ *   05 Steps      «Как выбрать квартиру», on paper
+ *   06 Contact    LeadSection, #contact — the hero's «Связаться» lands here
  */
 export default async function HomePage(props: { params: Promise<{ locale: string }> }) {
   const params = await props.params;
@@ -31,15 +35,13 @@ export default async function HomePage(props: { params: Promise<{ locale: string
   return (
     <>
       <Hero locale={locale} dict={dict} />
-      <AboutBrief locale={locale} dict={dict} />
-      <FeaturedProjects locale={locale} dict={dict} />
-      <Spotlight locale={locale} dict={dict} />
-      <Advantages locale={locale} dict={dict} />
-      <Quality locale={locale} dict={dict} />
-      <MoreProjects locale={locale} dict={dict} />
-      <CompanyBrief locale={locale} dict={dict} />
+      <ProjectMarquee />
+      <HomeProjects locale={locale} dict={dict} />
+      <HomeSelector locale={locale} dict={dict} />
+      <HomeAbout locale={locale} dict={dict} />
+      <HomeWhy locale={locale} dict={dict} />
       <Steps locale={locale} dict={dict} />
-      <LeadSection locale={locale} dict={dict} />
+      <LeadSection locale={locale} dict={dict} id="contact" index="06" />
     </>
   );
 }

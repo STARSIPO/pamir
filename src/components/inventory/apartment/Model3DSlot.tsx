@@ -7,7 +7,9 @@ import { cn } from '@/lib/utils';
 import styles from './plan.module.css';
 
 /**
- * Where the 3D apartment viewer mounts — today a quiet "3D — скоро" plate.
+ * Where the 3D apartment viewer mounts — today a quiet "no 3D model" plate.
+ * PlanViewer offers 3D only for an apartment with a `model3D`, so the plate
+ * shows only while such a model has no registered scene.
  *
  * The 3D scene implements the SAME contract as the 2D plan
  * (`ApartmentViewProps`: apartment, locale, activeRoomId, onHoverRoom,
@@ -31,7 +33,7 @@ import styles from './plan.module.css';
  *        };
  *
  *   4. Give apartments a `model3D` ref in the inventory data. Apartments
- *      without one keep showing the plate below when 3D is picked.
+ *      without one show the 2D plan alone (PlanViewer hides the switch).
  *
  * Nothing heavy is imported here today: no three.js, no canvas, no WebGL.
  */
@@ -61,12 +63,12 @@ export function Model3DSlot({
       )}
     >
       <span aria-hidden="true" className="h-10 w-px bg-accent/60" />
-      <p className="font-display text-display-sm font-light text-balance text-ink">{labels.title}</p>
+      <p className="font-display text-display-sm font-normal text-balance text-ink">{labels.title}</p>
       <p className="max-w-[44ch] text-pretty text-sm leading-relaxed text-muted">{typo(labels.text)}</p>
       <button
         type="button"
         onClick={onBack}
-        className="group inline-flex min-h-11 items-center gap-3 text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink"
+        className="group inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-ink"
       >
         <span className="link-rule pb-1">{labels.back}</span>
       </button>

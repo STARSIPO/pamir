@@ -26,18 +26,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
  *   [ ВЫБРАТЬ КВАРТИРУ → ]
  *
  * Section content only — the page wraps it in its Section and label row, so
- * the headline is an h3. Renders nothing for a project without inventory.
+ * the headline is an h3 by default. The homepage, whose section opener is a
+ * label row only, passes `headingAs="h2"`: the teaser title is then the
+ * section's heading. Renders nothing for a project without inventory.
  */
 export function SelectorTeaser({
   locale,
   dict,
   projectSlug,
   className,
+  headingAs: Heading = 'h3',
+  headingId,
 }: {
   locale: Locale;
   dict: Dictionary;
   projectSlug: string;
   className?: string;
+  headingAs?: 'h2' | 'h3';
+  headingId?: string;
 }) {
   const inventory = getInventory(projectSlug);
   if (!inventory) return null;
@@ -79,9 +85,9 @@ export function SelectorTeaser({
           </Reveal>
         )}
         <Reveal stagger className={cn(inventory.demo && 'mt-6')}>
-          <h3 className="font-display text-display-lg font-light text-balance text-ink">
+          <Heading id={headingId} className="font-display text-display-lg font-normal text-balance text-ink">
             {splitWords(t.teaser.title)}
-          </h3>
+          </Heading>
         </Reveal>
         <Reveal delay={0.08}>
           <p className="mt-6 max-w-[44ch] text-pretty text-base leading-relaxed text-muted md:text-[1.0625rem]">
@@ -103,7 +109,7 @@ export function SelectorTeaser({
             {facts.map((f) => (
               <div key={f.label} className="border-t border-line/15 pb-6 pt-4">
                 <dt className="label text-muted">{f.label}</dt>
-                <dd className="mt-3 font-display text-display-sm font-light tabular text-ink">{f.value}</dd>
+                <dd className="mt-3 font-display text-display-md font-normal tabular text-ink">{f.value}</dd>
               </div>
             ))}
           </dl>

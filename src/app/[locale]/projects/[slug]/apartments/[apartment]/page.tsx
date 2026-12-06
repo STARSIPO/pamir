@@ -35,6 +35,9 @@ import { fill } from '@/components/inventory/apartment/text';
 // id is a 404, never a runtime render.
 export const dynamicParams = false;
 
+/** Anchor of the phone copy of the demo notice (under the facts card). */
+const DEMO_PHONE_ID = 'apartment-demo';
+
 export function generateStaticParams() {
   return locales.flatMap((locale) => apartmentParams().map((p) => ({ locale, ...p })));
 }
@@ -161,7 +164,6 @@ export default async function ApartmentPage(props: { params: Promise<Params> }) 
     modeLabel: t.viewer.modeLabel,
     mode2d: t.viewer.mode2d,
     mode3d: t.viewer.mode3d,
-    soon: t.viewer.soon,
     explication: t.viewer.explication,
     indoorTotal: t.viewer.indoorTotal,
     model3d: { title: t.viewer.soonTitle, text: t.viewer.soonText, back: t.viewer.back2d },
@@ -221,8 +223,10 @@ export default async function ApartmentPage(props: { params: Promise<Params> }) 
   );
 
   // Below md the demo notice leaves the header for a place under the facts
-  // card, so a phone opens on the plan.
-  const demoBelowFacts = demo && <DemoNotice badge={demo.badge} text={demo.text} className="mt-10 md:hidden" />;
+  // card, so a phone opens on the plan; the shell's phone mark links to it.
+  const demoBelowFacts = demo && (
+    <DemoNotice id={DEMO_PHONE_ID} badge={demo.badge} text={demo.text} className="mt-10 md:hidden" />
+  );
 
   return (
     <>
@@ -245,7 +249,7 @@ export default async function ApartmentPage(props: { params: Promise<Params> }) 
         step="apartment"
         stepLabels={c.steps}
         stepHrefs={{ building: routes.selector(locale, slug), floor: buildingHref }}
-        demo={null}
+        demo={demo && { ...demo, phoneAnchor: DEMO_PHONE_ID }}
         aside={
           <ApartmentPager
             prev={neighbours.prev}
@@ -259,7 +263,6 @@ export default async function ApartmentPage(props: { params: Promise<Params> }) 
           />
         }
       >
-        {demo && <DemoNotice badge={demo.badge} text={demo.text} className="-mt-2 mb-10 max-md:hidden md:-mt-4 md:mb-14" />}
         <PlanViewer
           apartment={apartment}
           locale={locale}
@@ -301,8 +304,9 @@ export default async function ApartmentPage(props: { params: Promise<Params> }) 
       </SelectorShell>
       </div>
 
-      {/* The calculator draws no ground of its own: it sits on the alternate
-          tone, between the canvas of the plan and the band of the lead. */}
+      {/* The calculator draws no ground of its own: it sits on the dark
+          alternate plane, between the light plan above and the light lead
+          below (the sold page closes on the site LeadSection instead). */}
       {!sold && (
         <Section tone="alt">
           <CostCalculator

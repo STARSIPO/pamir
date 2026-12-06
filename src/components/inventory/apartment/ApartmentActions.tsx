@@ -91,8 +91,6 @@ export function ApartmentActions({
 
   const row =
     'group flex min-h-14 w-full items-center justify-between gap-4 border-b border-line/15 py-3 text-left transition-colors duration-500 ease-premium hover:text-ink';
-  // Hover and keyboard focus are one state for the lead bar.
-  const onAccent = 'group-hover:text-on-accent group-focus-visible:text-on-accent';
   const downloadHint = (
     <>
       <span className="hidden [@media(hover:hover)]:inline">{labels.downloadHint}</span>
@@ -106,33 +104,27 @@ export function ApartmentActions({
         <Link
           href="#lead"
           onClick={() => track('lead_open', { source: 'apartment_page', apartment: apartment.id, status: apartment.status })}
-          className="group relative flex min-h-16 w-full items-center justify-between gap-6 overflow-hidden bg-ink px-6 py-4 text-canvas md:min-h-[4.5rem] md:px-7"
+          // The page's one strong action: the brand green (--cta), a deeper
+          // green sweeping in on hover and keyboard focus. The light label
+          // holds AA on both fills in every ground.
+          className="group relative flex min-h-16 w-full items-center justify-between gap-6 overflow-hidden bg-cta px-6 py-4 text-cta-fg md:min-h-[4.5rem] md:px-7"
         >
           <span
             aria-hidden="true"
-            className="absolute inset-0 origin-left scale-x-0 bg-accent-strong transition-transform duration-700 ease-premium group-hover:scale-x-100 group-focus-visible:scale-x-100"
+            className="absolute inset-0 origin-left scale-x-0 bg-cta-hover transition-transform duration-500 ease-premium group-hover:scale-x-100 group-focus-visible:scale-x-100"
           />
-          <span className="relative flex flex-col gap-1.5">
-            <span className={cn('text-[0.8125rem] font-medium uppercase tracking-[0.14em] transition-colors duration-500', onAccent)}>
-              {leadLabel ?? labels.lead}
-            </span>
-            <span
-              className={cn(
-                'text-pretty text-xs leading-snug text-canvas/60 transition-colors duration-500',
-                'group-hover:text-on-accent/90 group-focus-visible:text-on-accent/90',
-              )}
-            >
-              {typo(labels.leadHint)}
-            </span>
+          <span className="relative flex flex-col gap-1">
+            <span className="text-base font-medium group-hover:text-cta-fg-hover">{leadLabel ?? labels.lead}</span>
+            <span className="text-pretty text-[0.8125rem] leading-snug opacity-90">{typo(labels.leadHint)}</span>
           </span>
-          <Arrow className={cn('relative w-8 transition-[transform,color] duration-500', onAccent)} />
+          <Arrow className="relative w-8" />
         </Link>
       )}
 
       <div className={cn(priceActions && 'mt-2')}>
         {priceActions && (
           <Link href="#calculator" className={cn(row, 'text-ink')}>
-            <span className="text-[0.75rem] font-medium uppercase tracking-[0.14em]">{labels.calculate}</span>
+            <span className="text-[0.9375rem] font-medium">{labels.calculate}</span>
             <span className="flex items-center gap-4 text-muted">
               <span className="hidden text-sm sm:inline">{labels.calculateHint}</span>
               <Arrow className="text-ink" />
@@ -141,7 +133,7 @@ export function ApartmentActions({
         )}
         <button type="button" onClick={download} className={cn(row, 'text-ink')}>
           <span className="flex flex-col gap-1">
-            <span className="text-[0.75rem] font-medium uppercase tracking-[0.14em]">{labels.download}</span>
+            <span className="text-[0.9375rem] font-medium">{labels.download}</span>
             {/* Phones: what the button gives, under the label (no room beside it). */}
             <span className="text-sm text-muted sm:hidden">{downloadHint}</span>
           </span>

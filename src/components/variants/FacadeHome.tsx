@@ -102,7 +102,7 @@ function FacadeHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               href={routes.projects(locale)}
               size="lg"
               arrow
-              className="rounded-none px-8 uppercase tracking-wider"
+              className="rounded-none px-8"
             >
               {dict.hero.ctaProjects}
             </Button>
@@ -117,7 +117,7 @@ function FacadeHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           {/* Meta line under a hairline — facts, not a stat block. The large
               numerals belong to the proof band and two sets would compete. */}
           <dl
-            className="mt-12 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-xs uppercase tracking-label text-white/45"
+            className="mt-12 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-xs text-white/45"
             style={{ animationDelay: '0.4s' }}
           >
             <Fact k={foundedCity[locale]} v={locale === 'ru' ? 'Город' : 'Oraș'} />
@@ -127,7 +127,7 @@ function FacadeHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
       </Container>
 
-      <span className="absolute bottom-6 right-6 z-10 hidden text-xs uppercase tracking-label text-white/35 lg:block">
+      <span className="absolute bottom-6 right-6 z-10 hidden text-xs text-white/35 lg:block">
         {dict.common.scrollHint}
       </span>
     </section>
@@ -164,7 +164,7 @@ function ProjectStrip({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
           <Link
             href={routes.projects(locale)}
-            className="link-underline inline-flex items-center gap-2 pb-1 text-xs font-semibold uppercase tracking-label text-white/70 transition-colors hover:text-brand"
+            className="link-underline inline-flex items-center gap-2 pb-1 text-xs font-semibold text-white/70 transition-colors hover:text-brand"
           >
             {dict.featured.cta}
             <ArrowRight className="h-3.5 w-3.5" />
@@ -196,7 +196,7 @@ function ProjectStrip({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-7">
               <span
                 className={cn(
-                  'text-[0.65rem] font-semibold uppercase tracking-label',
+                  'text-[0.65rem] font-semibold',
                   p.status === 'construction' ? 'text-brand' : 'text-brand/60',
                 )}
               >
@@ -237,7 +237,7 @@ function ProofBand({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 <Counter value={s.value} suffix={s.suffix} locale={locale} />
                 {s.placeholder && <span className="align-super text-brand/70 text-2xl">*</span>}
               </dd>
-              <dt className="mt-5 text-[0.7rem] font-semibold uppercase tracking-label text-white/40">
+              <dt className="mt-5 text-[0.7rem] font-semibold text-white/40">
                 {s.label[locale]}
               </dt>
             </div>
@@ -331,7 +331,7 @@ function ClosingLead({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 <Phone className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
                 {contact.primaryPhone}
               </a>
-              <p className="mt-4 text-xs uppercase tracking-label text-white/40">
+              <p className="mt-4 text-xs text-white/40">
                 {contact.hours[locale]}
               </p>
             </div>

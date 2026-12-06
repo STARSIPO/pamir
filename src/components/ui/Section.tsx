@@ -7,15 +7,17 @@ import { Container } from './Container';
  *   alt     — secondary background, used sparingly to group a band of content
  *   surface — raised plane (white in the light themes)
  *   band    — the contrast band: CTA and footer
+ *   light   — warm-neutral light section (green theme); same as canvas elsewhere
  * Legacy tone names from the first design map onto these.
  */
-type Tone = 'canvas' | 'alt' | 'surface' | 'band' | 'default' | 'sand' | 'stone' | 'dark' | 'graphite';
+type Tone = 'canvas' | 'alt' | 'surface' | 'band' | 'light' | 'default' | 'sand' | 'stone' | 'dark' | 'graphite';
 
 const toneClass: Record<Tone, string> = {
   canvas: 'bg-canvas text-ink',
   alt: 'bg-canvas-alt text-ink',
   surface: 'bg-surface text-ink',
   band: 'bg-band text-band-fg',
+  light: 'surface-light bg-canvas text-ink',
   default: 'bg-canvas text-ink',
   sand: 'bg-canvas text-ink',
   stone: 'bg-canvas-alt text-ink',
